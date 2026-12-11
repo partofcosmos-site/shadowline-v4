@@ -1,0 +1,247 @@
+{
+  "site": {
+    "name": "Connecting Ridge Crest Alpha",
+    "lat_deg": -89.45,
+    "lon_e_deg": 222.69,
+    "elev_km": 2.042
+  },
+  "horizons_config": "DE440/DE441, CENTER=coord@301, COORD_TYPE=GEODETIC, APPARENT=AIRLESS, QUANTITIES=4,13,20",
+  "checksums_sha256": {
+    "sun_summer_30d": "be70b50134cc89e46ec5eea4f89b24e835c24044196b0c5bee24db2d52dfe19a",
+    "earth_summer_30d": "3948ce062c1d0d741d0c611091b7838528ecdf3cb9100318d2333d8a6fd3b911",
+    "sun_winter_30d": "2b64965a2dcca07e27c8619488f11f387cb64723dabeb9dc1fe3767abb9f4ea0",
+    "earth_winter_30d": "328a9103a3b63f566481d9a557c7730fd17d4f1e2fb8ca99e7d4d95690a6d46f",
+    "sun_annual_365d": "67e5495b2b6c3246570af66a9fe1540b297414b7400d2214e3e67f81066deba0",
+    "earth_annual_365d": "ed3672de214c511cd093396f85eaea0551886e5684dc9cc35dddfd01fd908bd3"
+  },
+  "windows": {
+    "summer_synodic_30d": {
+      "window": "Summer Synodic (Nov 15\u2013Dec 15, 2026)",
+      "epochs": 721,
+      "step_h": 1.0,
+      "sun_el_min": 0.9909,
+      "sun_el_max": 2.0023,
+      "earth_el_min": -7.2735,
+      "earth_el_max": 5.8716,
+      "mast_results": {
+        "0": {
+          "ldem_sunlit_pct": 82.94,
+          "sdem_sunlit_pct": 81.55,
+          "mc_1sigma_pct": 0.47,
+          "mode_a_pct": 82.94,
+          "mode_b_vs_a_mae_flux": 0.00116,
+          "sloped_vs_flat_mae_flux": 1e-05,
+          "max_eclipse_ldem_h": 123.0,
+          "max_eclipse_sdem_h": 133.0,
+          "k3_pass_pct": 81.41,
+          "k3_fail_pct": 16.92,
+          "k3_unknown_pct": 1.66,
+          "k3_unknown_hours": 12.0,
+          "delta_ebatt_1p5kw_kwh": 18.0
+        },
+        "2": {
+          "ldem_sunlit_pct": 93.07,
+          "sdem_sunlit_pct": 93.2,
+          "mc_1sigma_pct": 0.48,
+          "mode_a_pct": 93.07,
+          "mode_b_vs_a_mae_flux": 0.00137,
+          "sloped_vs_flat_mae_flux": 2e-05,
+          "max_eclipse_ldem_h": 50.0,
+          "max_eclipse_sdem_h": 44.0,
+          "k3_pass_pct": 92.23,
+          "k3_fail_pct": 5.96,
+          "k3_unknown_pct": 1.8,
+          "k3_unknown_hours": 13.0,
+          "delta_ebatt_1p5kw_kwh": 19.5
+        },
+        "10": {
+          "ldem_sunlit_pct": 100.0,
+          "sdem_sunlit_pct": 100.0,
+          "mc_1sigma_pct": 0.0,
+          "mode_a_pct": 100.0,
+          "mode_b_vs_a_mae_flux": 0.0,
+          "sloped_vs_flat_mae_flux": 0.0,
+          "max_eclipse_ldem_h": 0.0,
+          "max_eclipse_sdem_h": 0.0,
+          "k3_pass_pct": 100.0,
+          "k3_fail_pct": 0.0,
+          "k3_unknown_pct": 0.0,
+          "k3_unknown_hours": 0.0,
+          "delta_ebatt_1p5kw_kwh": 0.0
+        }
+      },
+      "dte_masks": {
+        "0": {
+          "dte_uptime_pct": 33.84,
+          "dte_k3_unknown_pct": 0.42,
+          "max_dte_blackout_h": 387.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 26.07
+        },
+        "5": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.0,
+          "max_dte_blackout_h": 721.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        },
+        "10": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.0,
+          "max_dte_blackout_h": 721.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        }
+      }
+    },
+    "winter_synodic_30d": {
+      "window": "Winter Synodic (May 15\u2013Jun 14, 2026)",
+      "epochs": 721,
+      "step_h": 1.0,
+      "sun_el_min": -2.1268,
+      "sun_el_max": -0.8941,
+      "earth_el_min": -7.2269,
+      "earth_el_max": 5.8852,
+      "mast_results": {
+        "0": {
+          "ldem_sunlit_pct": 0.0,
+          "sdem_sunlit_pct": 0.0,
+          "mc_1sigma_pct": 0.0,
+          "mode_a_pct": 0.0,
+          "mode_b_vs_a_mae_flux": 0.0,
+          "sloped_vs_flat_mae_flux": 0.0,
+          "max_eclipse_ldem_h": 721.0,
+          "max_eclipse_sdem_h": 721.0,
+          "k3_pass_pct": 0.0,
+          "k3_fail_pct": 100.0,
+          "k3_unknown_pct": 0.0,
+          "k3_unknown_hours": 0.0,
+          "delta_ebatt_1p5kw_kwh": 0.0
+        },
+        "2": {
+          "ldem_sunlit_pct": 0.0,
+          "sdem_sunlit_pct": 0.0,
+          "mc_1sigma_pct": 0.02,
+          "mode_a_pct": 0.0,
+          "mode_b_vs_a_mae_flux": 0.0,
+          "sloped_vs_flat_mae_flux": 0.0,
+          "max_eclipse_ldem_h": 721.0,
+          "max_eclipse_sdem_h": 721.0,
+          "k3_pass_pct": 0.0,
+          "k3_fail_pct": 100.0,
+          "k3_unknown_pct": 0.0,
+          "k3_unknown_hours": 0.0,
+          "delta_ebatt_1p5kw_kwh": 0.0
+        },
+        "10": {
+          "ldem_sunlit_pct": 84.33,
+          "sdem_sunlit_pct": 82.66,
+          "mc_1sigma_pct": 0.44,
+          "mode_a_pct": 84.33,
+          "mode_b_vs_a_mae_flux": 0.00108,
+          "sloped_vs_flat_mae_flux": 1e-05,
+          "max_eclipse_ldem_h": 113.0,
+          "max_eclipse_sdem_h": 125.0,
+          "k3_pass_pct": 82.66,
+          "k3_fail_pct": 15.67,
+          "k3_unknown_pct": 1.66,
+          "k3_unknown_hours": 12.0,
+          "delta_ebatt_1p5kw_kwh": 18.0
+        }
+      },
+      "dte_masks": {
+        "0": {
+          "dte_uptime_pct": 42.72,
+          "dte_k3_unknown_pct": 0.55,
+          "max_dte_blackout_h": 413.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        },
+        "5": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.0,
+          "max_dte_blackout_h": 721.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        },
+        "10": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.0,
+          "max_dte_blackout_h": 721.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        }
+      }
+    },
+    "annual_365d": {
+      "window": "Full Annual Cycle (2026 UTC)",
+      "epochs": 1461,
+      "step_h": 6.0,
+      "sun_el_min": -2.1267,
+      "sun_el_max": 2.0625,
+      "earth_el_min": -7.5283,
+      "earth_el_max": 6.1342,
+      "mast_results": {
+        "0": {
+          "ldem_sunlit_pct": 37.03,
+          "sdem_sunlit_pct": 36.89,
+          "mc_1sigma_pct": 0.37,
+          "mode_a_pct": 37.03,
+          "mode_b_vs_a_mae_flux": 0.00151,
+          "sloped_vs_flat_mae_flux": 2e-05,
+          "max_eclipse_ldem_h": 4056.0,
+          "max_eclipse_sdem_h": 3528.0,
+          "k3_pass_pct": 35.66,
+          "k3_fail_pct": 61.74,
+          "k3_unknown_pct": 2.6,
+          "k3_unknown_hours": 228.0,
+          "delta_ebatt_1p5kw_kwh": 342.0
+        },
+        "2": {
+          "ldem_sunlit_pct": 50.99,
+          "sdem_sunlit_pct": 51.2,
+          "mc_1sigma_pct": 0.39,
+          "mode_a_pct": 50.99,
+          "mode_b_vs_a_mae_flux": 0.00154,
+          "sloped_vs_flat_mae_flux": 2e-05,
+          "max_eclipse_ldem_h": 2682.0,
+          "max_eclipse_sdem_h": 2598.0,
+          "k3_pass_pct": 49.56,
+          "k3_fail_pct": 47.36,
+          "k3_unknown_pct": 3.08,
+          "k3_unknown_hours": 270.0,
+          "delta_ebatt_1p5kw_kwh": 405.0
+        },
+        "10": {
+          "ldem_sunlit_pct": 96.3,
+          "sdem_sunlit_pct": 96.17,
+          "mc_1sigma_pct": 0.2,
+          "mode_a_pct": 96.3,
+          "mode_b_vs_a_mae_flux": 0.00043,
+          "sloped_vs_flat_mae_flux": 1e-05,
+          "max_eclipse_ldem_h": 108.0,
+          "max_eclipse_sdem_h": 120.0,
+          "k3_pass_pct": 95.96,
+          "k3_fail_pct": 3.49,
+          "k3_unknown_pct": 0.55,
+          "k3_unknown_hours": 48.0,
+          "delta_ebatt_1p5kw_kwh": 72.0
+        }
+      },
+      "dte_masks": {
+        "0": {
+          "dte_uptime_pct": 38.06,
+          "dte_k3_unknown_pct": 0.55,
+          "max_dte_blackout_h": 414.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 16.63
+        },
+        "5": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.41,
+          "max_dte_blackout_h": 8766.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        },
+        "10": {
+          "dte_uptime_pct": 0.0,
+          "dte_k3_unknown_pct": 0.0,
+          "max_dte_blackout_h": 8766.0,
+          "simultaneous_sun_and_dte_k3_pass_pct": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "intervals": 8760,
+  "checksums": {
+    "s1": "3d7e4ee3e9d6c3e3285fbd2e8736e317a00a8b7fe382502ab4c34799195f01a4",
+    "s2": "db8b268f5bcb6e17a3db4865c97b92c9b63c5a7f64bb69bbcde8a734cf6200ff",
+    "e1": "3f70a48d0a6822fc49e69af71d7d06461fe381db96edfa81b7995ed45da29ed7",
+    "e2": "10c1ccb75adaae60b3df6fcffbb155f9f32362c7b3c3cbddbd8b9e656b11137c"
+  },
+  "masts": {
+    "0": {
+      "ldem_pct": 80.22,
+      "sdem_pct": 80.37,
+      "mc_1sigma_pct": 0.11,
+      "max_ecl_ldem_h": 405.0,
+      "max_ecl_sdem_h": 390.0,
+      "max_ecl_k3_cons_h": 405.0,
+      "k3_pass_pct": 79.08,
+      "k3_unk_pct": 2.43,
+      "k3_fail_pct": 18.49,
+      "delta_ebatt_single_eclipse_kwh": 22.5
+    },
+    "2": {
+      "ldem_pct": 84.44,
+      "sdem_pct": 84.65,
+      "mc_1sigma_pct": 0.1,
+      "max_ecl_ldem_h": 214.0,
+      "max_ecl_sdem_h": 206.0,
+      "max_ecl_k3_cons_h": 214.0,
+      "k3_pass_pct": 83.78,
+      "k3_unk_pct": 1.53,
+      "k3_fail_pct": 14.69,
+      "delta_ebatt_single_eclipse_kwh": 12.0
+    },
+    "10": {
+      "ldem_pct": 93.71,
+      "sdem_pct": 93.24,
+      "mc_1sigma_pct": 0.07,
+      "max_ecl_ldem_h": 134.0,
+      "max_ecl_sdem_h": 135.0,
+      "max_ecl_k3_cons_h": 138.0,
+      "k3_pass_pct": 93.16,
+      "k3_unk_pct": 0.63,
+      "k3_fail_pct": 6.21,
+      "delta_ebatt_single_eclipse_kwh": 6.0
+    }
+  },
+  "dte": {
+    "0": {
+      "dte_geocenter_pct": 43.72,
+      "dte_dsn_range_pct": [
+        39.19,
+        48.26
+      ],
+      "max_dte_blackout_h": 374.0,
+      "sim_sun_and_dte_k3_pass_pct": 40.5
+    },
+    "5": {
+      "dte_geocenter_pct": 15.7,
+      "dte_dsn_range_pct": [
+        2.13,
+        22.66
+      ],
+      "max_dte_blackout_h": 562.0,
+      "sim_sun_and_dte_k3_pass_pct": 14.91
+    }
+  }
+}

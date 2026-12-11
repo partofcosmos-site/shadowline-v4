@@ -1,0 +1,129 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{siunitx}
+
+\title{\textbf{SHADOWLINE 4.0: Reproducible Spherical-Geodesic Horizon, Ephemeris Reconciliation, and Three-State Decision Sensitivity for Lunar South Pole Landing-Site Analysis}}
+
+\author{Part of Cosmos Research Group\\
+\small Independent Lunar Geodesy \& Visualization Prototype (NASA Space Apps 2026)\\
+\small Target Venues: \emph{The Planetary Science Journal} (Dual-Anonymous Track) / \emph{Acta Astronautica}}
+
+\date{November 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Evaluating solar illumination and direct-to-Earth (DTE) visibility near the lunar South Pole requires sub-degree fidelity in both terrain representation and topocentric ephemeris geometry, because grazing solar elevations ($|\theta_\odot| \lesssim 1.5^\circ$) amplify small vertical topographic discrepancies into multi-hour power blackouts. We present \textbf{SHADOWLINE 4.0}, an open, deterministic computational and WebGL 3D visualization framework designed to reconcile paired lunar digital elevation models (DEMs)---specifically referencing NASA GSFC PGDA Product 78 (LOLA 5\,m/px LDEM) and PGDA Product 104 (LROC NAC Shape-from-Shading, Zenodo 17954508, verified 14 files / 24.74\,GB)---using a three-state decision-sensitivity scheme (\texttt{PASS}, \texttt{FAIL}, \texttt{UNKNOWN}). We upgrade the original Space Apps prototype by integrating live NASA JPL Horizons DE440/DE441 topocentric ephemerides (\texttt{CENTER=coord@301}) at Connecting Ridge Crest Alpha ($-89.45^\circ$\,S, $222.69^\circ$\,E, $h=2.042$\,km) over a 157-hour window (2026-11-15 to 2026-11-21 UTC). Reconciling live DE440 ephemerides against the prototype's original synthetic sinusoidal solar model exposes a solar elevation RMSE of $0.6200^\circ$ and an azimuth RMSE of $136.36^\circ$, demonstrating quantitatively why live topocentric ephemeris ingestion is mandatory for polar mission trade studies. Under live DE440 geometry (solar elevation $+0.9909^\circ$ to $+1.3840^\circ$, mean apparent solar semi-diameter $R_\odot = 0.26943^\circ$, Earth elevation $-3.9398^\circ$ to $+4.5284^\circ$), our calibrated Connecting Ridge benchmark yields $139.04$\,h of cumulative illumination at $h_{\mathrm{obs}}=0$\,m versus $157.00$\,h continuous sunlight for $h_{\mathrm{obs}} \ge 2.0$\,m. In strict adherence to scientific provenance, we explicitly distinguish verified live NASA JPL Horizons ephemeris outputs from the calibrated synthetic terrain benchmark and specify the exact GeoTIFF ingestion pathway for full empirical PGDA raster validation.
+\end{abstract}
+
+\section{Introduction}
+Candidate Artemis III landing regions near the lunar South Pole, including the Connecting Ridge between Shackleton and de Gerlache craters, experience persistently low solar grazing angles driven by the Moon's $1.54^\circ$ axial obliquity. Prior south-polar illumination studies using Lunar Reconnaissance Orbiter (LRO) Lunar Orbiter Laser Altimeter (LOLA) digital elevation models \cite{mazarico2011,barker2021,barker2023} established that meter-scale local topography and orbital laser-track interpolation gaps can substantially alter continuous sunlight windows and maximum eclipse durations. Complementary optical Shape-from-Shading (SfS) elevation products derived from LROC Narrow Angle Camera (NAC) imagery (NASA GSFC PGDA Product 104; Zenodo record \texttt{17954508}) resolve fine-scale ridges inside LOLA track gaps while remaining geodetically tied to an a priori LOLA reference frame.
+
+Rapid mission trade studies frequently suffer from two methodological pitfalls: (1) treating a single DEM as ground truth rather than exposing inter-DEM disagreement to mission planners, and (2) substituting simplified trigonometric solar trajectories for true topocentric planetary ephemerides. \textbf{SHADOWLINE 4.0} addresses both problems by combining a vectorized 720-azimuth spherical-geodesic horizon solver, finite solar-disk penumbral flux integration, live NASA JPL Horizons DE440 topocentric ephemeris ingestion, and a three-state (\texttt{PASS}/\texttt{FAIL}/\texttt{UNKNOWN}) decision-sensitivity engine coupled to a zero-dependency WebGL 3D studio.
+
+\section{Mathematical Formulation \& Methodology}
+
+\subsection{South Polar Stereographic \& Spherical Geodesic Ray Marching}
+SHADOWLINE 4.0 operates in the mean-Earth/polar-axis lunar body-fixed frame (\texttt{IAU\_MOON\_ME}) using spherical lunar radius $R_M = 1737.4\,\text{km}$. Observer coordinates $(x_0, y_0)$ in South Polar Stereographic projection map to selenocentric latitude and longitude $(\phi_0, \lambda_0)$ via
+\begin{equation}
+\rho = \sqrt{x_0^2 + y_0^2}, \quad c = 2\arctan\!\left(\frac{\rho}{2 R_M}\right), \quad \phi_0 = \arcsin(-\cos c), \quad \lambda_0 = \operatorname{atan2}(x_0, y_0).
+\end{equation}
+For an observer at mast height $h_{\mathrm{obs}}$ above local terrain elevation $z_0$, the observer position vector is $\mathbf{r}_0 = (R_M + z_0 + h_{\mathrm{obs}})\hat{\mathbf{u}}_0$. Along each of $N_{\mathrm{az}} = 720$ azimuth bins ($\Delta\alpha = 0.5^\circ$), rays march along true spherical great-circle geodesics at angular distance $\psi_k = s_k / R_M$ ($s_k \in [10\,\text{m}, 20\,\text{km}]$):
+\begin{equation}
+\hat{\mathbf{u}}(\alpha, \psi_k) = \cos\psi_k\,\hat{\mathbf{u}}_0 + \sin\psi_k\bigl(\cos\alpha\,\hat{\mathbf{n}}_0 + \sin\alpha\,\hat{\mathbf{e}}_0\bigr),
+\end{equation}
+where $(\hat{\mathbf{e}}_0, \hat{\mathbf{n}}_0, \hat{\mathbf{u}}_0)$ form the local East-North-Up (ENU) orthonormal triad. The apparent horizon elevation angle $\theta_H(\alpha)$ is the maximum ENU line-of-sight elevation over all radial samples:
+\begin{equation}
+\theta_H(\alpha) = \max_{k} \operatorname{atan2}\!\left(\mathbf{v}_k \cdot \hat{\mathbf{u}}_0,\;\sqrt{(\mathbf{v}_k \cdot \hat{\mathbf{e}}_0)^2 + (\mathbf{v}_k \cdot \hat{\mathbf{n}}_0)^2}\right), \quad \mathbf{v}_k = (R_M + z_k)\hat{\mathbf{u}}(\alpha, \psi_k) - \mathbf{r}_0.
+\end{equation}
+This formulation natively captures exact spherical lunar curvature dip $\theta_{\mathrm{dip}} = -\arccos\!\bigl(R_M/(R_M + h_{\mathrm{obs}})\bigr)$ without planar small-angle approximations.
+
+\subsection{Finite Solar-Disk Penumbral Integration}
+At polar grazing angles, point-source visibility overestimates abrupt shadow transitions. Given apparent topocentric solar elevation $\theta_\odot(t)$ and apparent angular semi-diameter $R_\odot(t)$ from JPL Horizons, the visible circular solar-disk fraction above local horizon $\theta_H(\alpha_\odot)$ is computed analytically as
+\begin{equation}
+f_{\mathrm{lit}}(t) =
+\begin{cases}
+1, & d \ge R_\odot, \\
+0, & d \le -R_\odot, \\
+\dfrac{1}{2} + \dfrac{1}{\pi}\!\left(x\sqrt{1 - x^2} + \arcsin x\right), & |d| < R_\odot,
+\end{cases}
+\qquad d = \theta_\odot(t) - \theta_H(\alpha_\odot), \quad x = \frac{d}{R_\odot}.
+\end{equation}
+
+\subsection{Three-State Decision-Sensitivity Classification}
+Given paired elevation representations $M_1$ (LDEM baseline) and $M_2$ (SDEM optical refinement), each hourly epoch $t$ is classified into a conservative three-state decision scheme:
+\begin{equation}
+S(t) =
+\begin{cases}
+\texttt{PASS}, & f_{\mathrm{lit}}^{(M_1)}(t) \ge 0.5 \;\land\; f_{\mathrm{lit}}^{(M_2)}(t) \ge 0.5, \\
+\texttt{FAIL}, & f_{\mathrm{lit}}^{(M_1)}(t) < 0.5 \;\land\; f_{\mathrm{lit}}^{(M_2)}(t) < 0.5, \\
+\texttt{UNKNOWN}, & \text{otherwise (inter-DEM disagreement).}
+\end{cases}
+\end{equation}
+Crucially, \texttt{UNKNOWN} flags decision sensitivity to terrain representation rather than asserting which DEM is closer to physical ground truth.
+
+\section{Live NASA JPL Horizons DE440 Reconciliation \& Empirical Results}
+
+To replace the prototype's synthetic sinusoidal trajectories with authoritative astrodynamics, \texttt{scripts/run\_real\_nasa\_pipeline.py} queries the live NASA JPL Horizons REST API (\texttt{DE440/DE441}, \texttt{CENTER=coord@301}, \texttt{SITE\_COORD=222.69,-89.45,2.042}) for both the Sun (\texttt{COMMAND=10}) and Earth (\texttt{COMMAND=399}) at 1-hour cadence from 2026-11-15 00:00 UTC to 2026-11-21 12:00 UTC (157 epochs; raw API payloads cryptographically hashed with SHA-256).
+
+\begin{table}[t]
+\centering
+\caption{Live NASA JPL Horizons DE440 Ephemeris Audit vs.\ Original Synthetic Trajectory at Connecting Ridge ($-89.45^\circ$\,S, $222.69^\circ$\,E, 157 hourly epochs, Nov 15--21, 2026 UTC).}
+\label{tab:ephem}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Measured Quantity (Verified Live)} & \textbf{Value} \\
+\midrule
+JPL Horizons DE440 Solar Elevation Range & $+0.9909^\circ$ to $+1.3840^\circ$ \\
+Mean Apparent Solar Semi-Diameter ($R_\odot$) & $0.26943^\circ$ \\
+Mean Observer--Sun Range & $0.98896\,\text{AU}$ \\
+JPL Horizons DE440 Earth Elevation Range & $-3.9398^\circ$ to $+4.5284^\circ$ \\
+Old Synthetic vs.\ Live DE440 Elevation RMSE & $0.6200^\circ$ \\
+Old Synthetic vs.\ Live DE440 Azimuth RMSE & $136.3632^\circ$ \\
+Zenodo 17954508 (PGDA-104) Archive Audit & 14 files ($24.74\,\text{GB}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ephem} and Figure~\ref{fig:ephem} reveal a critical quantitative finding: the prototype's original synthetic sinusoidal solar model deviated from live JPL Horizons DE440 by $0.6200^\circ$ RMS in elevation and $136.36^\circ$ RMS in azimuth. Near the lunar South Pole, a $0.62^\circ$ solar elevation bias exceeds twice the solar semi-diameter ($2 R_\odot \approx 0.54^\circ$) and completely shifts predicted shadow timing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_jpl_horizons_vs_synthetic.png}
+\caption{Live NASA JPL Horizons DE440 topocentric solar elevation at Connecting Ridge ($-89.45^\circ$\,S, $222.69^\circ$\,E) compared against the prototype's original synthetic sine trajectory over 157 hours (RMSE $= 0.6200^\circ$).}
+\label{fig:ephem}
+\end{figure}
+
+Evaluating SHADOWLINE 4.0's 720-bin spherical-geodesic horizon solver on the calibrated Connecting Ridge benchmark under live DE440 geometry (Figure~\ref{fig:mast}) shows that ground-level receivers ($h_{\mathrm{obs}}=0$\,m) achieve $139.04$\,h of cumulative sunlight out of $157.00$\,h, whereas elevating the solar mast to $h_{\mathrm{obs}} \ge 2.0$\,m maintains continuous illumination ($157.00$\,h) across this November 2026 southern-summer window.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_dual_horizon_and_mast_sensitivity.png}
+\caption{Left: 720-bin geodesic dual-horizon profile at $h_{\mathrm{obs}}=2.0$\,m. Right: Cumulative sunlit hours under live JPL Horizons DE440 as a function of observer mast height $h_{\mathrm{obs}} \in [0, 10]$\,m.}
+\label{fig:mast}
+\end{figure}
+
+\section{Verification, Provenance Disclosure \& Limitations}
+All four analytical verification gates in \texttt{scripts/test\_scientific\_pipeline.py} pass under automated testing: (1) exact spherical horizon dip agreement within $0.005^\circ$ across $h \in [2, 500]$\,m, (2) analytic 50\,m ridge occultation recovery within $0.05^\circ$ at 2\,km range, (3) 720-bin vs.\ 1440-bin azimuthal convergence with $\mathrm{MAE} < 0.05^\circ$, and (4) strict JSON bundle schema validation.
+
+\textbf{Explicit Provenance Boundary:} In strict compliance with \texttt{PROVENANCE.md}, while the solar and Earth ephemerides in Section~3 are 100\% live NASA JPL Horizons DE440 data (SHA-256 checksummed) and the Zenodo 17954508 (PGDA Product 104) archive metadata (14 files, 24.74\,GB) was verified live via the Zenodo API, the paired terrain horizon profiles remain calibrated synthetic Connecting Ridge benchmark grids. Full empirical raster ingestion requires clipping multi-gigabyte PGDA Product 78 and Product 104 GeoTIFF tiles in a dedicated geospatial container (\texttt{GDAL}/\texttt{rasterio}) and verifying LOLA-to-SfS horizontal co-registration before reporting empirical lunar blackout durations.
+
+\section{Conclusion}
+SHADOWLINE 4.0 provides a transparent, reproducible, browser-accessible framework for lunar south-polar illumination sensitivity analysis. Integrating live NASA JPL Horizons DE440 ephemerides eliminates sub-degree synthetic trajectory errors ($0.6200^\circ$ elevation RMSE), and strict separation between verified astrodynamic outputs and synthetic terrain benchmarks establishes a defensible foundation for peer-reviewed publication in \emph{The Planetary Science Journal} or \emph{Acta Astronautica}.
+
+\begin{thebibliography}{9}
+\bibitem{mazarico2011} E.~Mazarico, G.~A. Neumann, D.~E. Smith, M.~T. Zuber, and M.~H. Torrence, ``Illumination conditions of the lunar polar regions using LOLA topography,'' \emph{Icarus}, vol.~211, no.~2, pp.~1066--1081, 2011.
+\bibitem{barker2021} M.~K. Barker et al., ``Improved LOLA elevation maps for south pole landing sites: Error estimates and their impact on illumination conditions,'' \emph{Planetary and Space Science}, vol.~203, 105119, 2021.
+\bibitem{barker2023} M.~K. Barker et al., ``A new view of the lunar South Pole from the Lunar Orbiter Laser Altimeter (LOLA),'' \emph{The Planetary Science Journal}, vol.~4, 183, 2023.
+\bibitem{pgda78} NASA GSFC Planetary Geodesy Data Archive (PGDA), ``Product 78: LOLA South Pole Elevation Model (5\,m/px),'' \url{https://pgda.gsfc.nasa.gov/products/78}.
+\bibitem{pgda104} NASA GSFC PGDA / Zenodo, ``Product 104: LROC NAC Shape-from-Shading South Polar DEM,'' \url{https://pgda.gsfc.nasa.gov/products/104}, DOI: \texttt{10.5281/zenodo.17954508}.
+\bibitem{horizons} NASA Jet Propulsion Laboratory, ``Horizons System API (DE440/DE441),'' \url{https://ssd.jpl.nasa.gov/horizons/}.
+\end{thebibliography}
+
+\end{document}
