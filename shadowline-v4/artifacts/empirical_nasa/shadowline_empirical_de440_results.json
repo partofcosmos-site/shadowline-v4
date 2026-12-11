@@ -1,0 +1,129 @@
+{
+  "generated_utc": "2026-11-22T20:53:17.776848+00:00",
+  "site": {
+    "name": "Connecting Ridge Crest Alpha",
+    "lat_deg": -89.45,
+    "lon_e_deg": 222.69,
+    "elev_km": 2.042
+  },
+  "jpl_horizons_ephemeris": {
+    "source": "NASA JPL Horizons API (DE440/DE441, CENTER=coord@301)",
+    "window_utc": "2026-11-15 00:00 to 2026-11-21 12:00 (1h steps)",
+    "sun_steps": 157,
+    "sun_el_min_deg": 0.9909,
+    "sun_el_max_deg": 1.384,
+    "sun_semi_diam_mean_deg": 0.26943,
+    "sun_range_mean_au": 0.98896,
+    "earth_el_min_deg": -3.9398,
+    "earth_el_max_deg": 4.5284,
+    "sun_raw_sha256": "a4cd22469cf004125be62ecb1415fbe6740fc84ccf339c4a127c7a2e5c469c53",
+    "earth_raw_sha256": "389951a2543d8fb6090e8c65472388d4d18e3b8303349364c5efc94f706a133d",
+    "vs_old_synthetic_el_rmse_deg": 0.62,
+    "vs_old_synthetic_az_rmse_deg": 136.3632
+  },
+  "zenodo_17954508_pgda104": {
+    "ok": true,
+    "doi": "10.5281/zenodo.17954508",
+    "title": "Archived Dataset for \"Enhanced Topography Models for selected Lunar South Pole regions with Shape-from-Shading\"",
+    "publication_date": "2025-12-16",
+    "file_count": 14,
+    "total_size_gb": 24.74,
+    "sample_files": [
+      {
+        "key": "A3CLR22_0_Amundsen_Rim.zip",
+        "size_mb": 1692.79,
+        "checksum": "md5:d1e12877277cf9715381b8795c0873cb"
+      },
+      {
+        "key": "A3CLR22_12_deGerlache_Kocher_Massif.zip",
+        "size_mb": 2010.95,
+        "checksum": "md5:78b8a042d0c6be2923abdd288e436c23"
+      },
+      {
+        "key": "A3CLR22_3_Faustini_Rim_A.zip",
+        "size_mb": 1847.01,
+        "checksum": "md5:161db71236036f7c9b98b501d353482a"
+      },
+      {
+        "key": "A3CLR22_4_deGerlache_Rim_2.zip",
+        "size_mb": 2086.05,
+        "checksum": "md5:52921a134793a6b35b0eea6f98ad79d8"
+      },
+      {
+        "key": "A3CLR22_10_Leibnitz_Beta_Plateau.zip",
+        "size_mb": 1001.78,
+        "checksum": "md5:b0a606e6a4ce73faf2ea68c91ce0b93e"
+      },
+      {
+        "key": "A3CLR22_11_Malapert_Massif.zip",
+        "size_mb": 2110.61,
+        "checksum": "md5:772a578b8f2ebdb078c5a04a3c07182a"
+      },
+      {
+        "key": "A3CLR22_1_Nobile_Rim_2.zip",
+        "size_mb": 1753.87,
+        "checksum": "md5:964310cb7f2a5033e2e12cd34e7aa7b1"
+      },
+      {
+        "key": "A3CLR22_2_Haworth.zip",
+        "size_mb": 4152.12,
+        "checksum": "md5:e83a923c41c00be51396d06ab7cf6e9e"
+      },
+      {
+        "key": "A3CLR22_7_Nobile_Rim_1.zip",
+        "size_mb": 1871.12,
+        "checksum": "md5:a8bcb60f432253f5fa97ff07899bd02a"
+      },
+      {
+        "key": "A3CLR22_5_Connecting_Ridge_Extension.zip",
+        "size_mb": 2122.78,
+        "checksum": "md5:9141ec5d298a3aebab4d3671f7f38a79"
+      }
+    ]
+  },
+  "mast_sensitivity_real_de440": [
+    {
+      "mast_h_m": 0.0,
+      "ldem_lit_hours": 139.04,
+      "sdem_lit_hours": 139.05,
+      "lit_delta_hours": -0.0,
+      "unknown_disagreement_hours": 0
+    },
+    {
+      "mast_h_m": 2.0,
+      "ldem_lit_hours": 157.0,
+      "sdem_lit_hours": 157.0,
+      "lit_delta_hours": 0.0,
+      "unknown_disagreement_hours": 0
+    },
+    {
+      "mast_h_m": 4.0,
+      "ldem_lit_hours": 157.0,
+      "sdem_lit_hours": 157.0,
+      "lit_delta_hours": 0.0,
+      "unknown_disagreement_hours": 0
+    },
+    {
+      "mast_h_m": 6.0,
+      "ldem_lit_hours": 157.0,
+      "sdem_lit_hours": 157.0,
+      "lit_delta_hours": 0.0,
+      "unknown_disagreement_hours": 0
+    },
+    {
+      "mast_h_m": 8.0,
+      "ldem_lit_hours": 157.0,
+      "sdem_lit_hours": 157.0,
+      "lit_delta_hours": 0.0,
+      "unknown_disagreement_hours": 0
+    },
+    {
+      "mast_h_m": 10.0,
+      "ldem_lit_hours": 157.0,
+      "sdem_lit_hours": 157.0,
+      "lit_delta_hours": 0.0,
+      "unknown_disagreement_hours": 0
+    }
+  ],
+  "provenance_disclosure": "Ephemeris is 100% LIVE NASA JPL Horizons DE440 topocentric data; terrain horizon profiles remain calibrated synthetic Connecting Ridge benchmark grids pending multi-GB PGDA 78/104 GeoTIFF raster ingestion (Zenodo 17954508 metadata verified live)."
+}

@@ -1,0 +1,57 @@
+{
+ "standort": {
+  "lat": -89.439,
+  "lon": 222.856,
+  "name": "Connecting Ridge",
+  "hoehe_m": 1959
+ },
+ "kaeltefalle_alt_20m_artefakt": {
+  "lat": -89.4209,
+  "lon": 223.5772,
+  "abstand_m": 590,
+  "PRO_5m": 0.4475,
+  "PSR_5m": false,
+  "hinweis": "20-m-is_psr-Sweep-Artefakt (missionsplaner.py), bei 5 m widerlegt (kein Dauerschatten)."
+ },
+ "kaeltefalle_neu_5m_bestaetigt": {
+  "lat": -89.4759,
+  "lon": 223.2799,
+  "abstand_m": 1125,
+  "PRO_5m": 0.3679,
+  "PSR_5m": true,
+  "hinweis": "Echte 5-m-Kaeltefalle (missionsplaner_5m.py, PSR-Sweep). PSR-Dichte in der Umgebung gering (0,003) -- isolierter Mikroschatten."
+ },
+ "bestes_ziel_psr_bestaetigt": {
+  "lat": -89.4844,
+  "lon": 221.4479,
+  "abstand_m": 1432,
+  "azimut_deg": 58,
+  "PRO_5m": 0.6614,
+  "PSR_5m": true,
+  "hinweis": "Hoechste bestaetigt beschattete Prospektivitaet im 2-km-Umkreis (eis_prospektivitaet_5m.py/.md); liegt innerhalb dieses 3-km-Fensters."
+ },
+ "psr_flaeche": {
+  "fenster_km2": 9.0,
+  "psr_anteil": 0.0059388888888888885,
+  "psr_flaeche_km2": 0.05345
+ },
+ "sichtlinie": {
+  "max_range_m": 3000.0,
+  "n_az": 90,
+  "mast_hoehe_m": 2.0,
+  "hinweis": "Horizont-/PSR-Sichtweite je Punkt 3 km (>= Aufgaben-Minimum), 90 Azimute; Kontrollrechnung mit n_az=360 in beleuchtung_5m.json zeigt < 1 Prozentpunkt Abweichung."
+ },
+ "fenster": {
+  "halbbreite_m": 1500.0,
+  "aufloesung_m": 5.0,
+  "pixel": [
+   600,
+   600
+  ]
+ },
+ "grenzen": [
+  "DICE/TMAX bilinear aus 240-m-SomBench-Schichten, kein 5-m-Original.",
+  "PSR-Maske auf 20-m-Gitter gerechnet, bilinear auf 5 m (Laufzeitgrund).",
+  "Prospektivitaetsregel nachgebaut aus Coyan et al. 2025 (Artikelseite, kein Volltext-PDF), freie Parameter an die SomBench-PRO-Referenzkarte gefittet, R^2 0,985 (Testsplit, 240 m)."
+ ]
+}
