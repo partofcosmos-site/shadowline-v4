@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADOWLINE 4.0 — High-Precision 3D Interactive Lunar South-Pole Solar Ray-Tracing & Decision-Sensitivity Engine</title>
+  <title>SHADOWLINE 4.0 | Lunar South Pole Illumination &amp; Terrain Navigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- Three.js r128 WebGL Engine via CDN + Automatic Offline Software 3D Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async onload="if(window.initThreeViewport){window.initThreeViewport();if(window.renderAll)window.renderAll();}"></script>
   <style>
@@ -978,6 +981,85 @@
       font-size: 9.5px !important;
     }
 
+
+    /* Elevated Hero Viewports (Rams Industrial Daylight Proportions) */
+    .canvas-stage-tall {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: var(--bg-canvas);
+      transition: height 140ms ease;
+    }
+    .app-shell.theater-mode .canvas-stage-tall {
+      height: 460px;
+    }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 8px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .btn-mini:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-mini.active {
+      background: var(--bg-active);
+      color: var(--ink-active);
+      border-color: var(--bg-active);
+    }
+    .quiet-mode-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .quiet-mode-indicator.mode-empirical {
+      color: var(--status-pass);
+      border-color: var(--status-pass);
+    }
+    .quiet-mode-indicator .status-dot {
+      background: var(--status-unknown);
+    }
+    .quiet-mode-indicator.mode-empirical .status-dot {
+      background: var(--status-pass);
+    }
+
+
+    .quiet-control-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+    .quiet-control-tag .status-dot {
+      background: var(--status-pass);
+    }
+
   </style>
 </head>
 <body>
@@ -987,30 +1069,24 @@
     <div class="brand-cluster">
       <span class="brand-dot"></span>
       <span class="brand-title">SHADOWLINE 4.0</span>
-      <span class="brand-sub">Shackleton Connecting Ridge (89.45&deg;S, 222.85&deg;E) · LOLA PGDA 78 (20&thinsp;m) vs. LROC NAC SfS PGDA 104 (5&thinsp;m)</span>
+      <span class="brand-sub">Connecting Ridge (89.45&deg; S, 222.85&deg; E) &middot; LOLA PGDA 78 vs. LROC NAC SfS PGDA 104</span>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary operational views">
       <button type="button" class="nav-tab active" data-view="COMPARE" id="tab-compare">
-        <span class="nav-idx">01</span><span>Compare navigator</span>
+        <span class="nav-idx">01</span><span>Navigator</span>
       </button>
       <button type="button" class="nav-tab" data-view="EXPLAIN" id="tab-explain">
-        <span class="nav-idx">02</span><span>Explain reversal</span>
+        <span class="nav-idx">02</span><span>Ridge attribution</span>
       </button>
       <button type="button" class="nav-tab" data-view="VALIDATE" id="tab-validate">
-        <span class="nav-idx">03</span><span>Validate &amp; provenance</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="REPO" id="tab-repo">
-        <span class="nav-idx">04</span><span>Repository &amp; code</span>
-      </button>
-      <button type="button" class="nav-tab" data-view="SUBMISSION" id="tab-submission">
-        <span class="nav-idx">05</span><span>7-Slide &amp; NASA form</span>
+        <span class="nav-idx">03</span><span>Verification</span>
       </button>
     </nav>
 
     <div class="header-actions">
-      <span class="status-badge badge-unknown" id="header-provenance-badge" title="Scientific-Integrity Provenance Mode: Distinguishes simulated parameterized benchmark outputs from empirical raw NASA GeoTIFF + Live JPL Horizons observations">
-        <span class="status-dot"></span><span id="header-provenance-text">MODE: SIMULATED BENCHMARK</span>
+      <span class="quiet-mode-indicator" id="header-provenance-badge" title="Distinguishes calibrated benchmark data from loaded NASA GeoTIFF or live JPL Horizons ephemerides">
+        <span class="status-dot"></span><span id="header-provenance-text">Benchmark mode</span>
       </span>
       <button type="button" class="btn-action" id="btn-toggle-theater" title="Toggle Full-Stage Theater Mode">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
@@ -1020,7 +1096,7 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         <span id="guide-btn-label">Public guide</span>
       </button>
-      <button type="button" class="btn-action" id="btn-toggle-theme" title="Switch Rams Daylight / Graphite Dark">
+      <button type="button" class="btn-action" id="btn-toggle-theme" title="Switch Daylight / Graphite theme">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         <span id="theme-btn-label">Graphite dark</span>
       </button>
@@ -1038,7 +1114,7 @@
       <div class="guide-step-desc">NASA's LOLA laser altimeter (LDEM) leaves gaps between orbital tracks where 91.2% of 5&thinsp;m pixels have zero direct laser hits and are smoothed by spline math.</div>
     </div>
     <div class="guide-step">
-      <div class="guide-step-title">3. Simulated Benchmark vs. Empirical GeoTIFF Mode</div>
+      <div class="guide-step-title">3. Benchmark vs. empirical GeoTIFF mode</div>
       <div class="guide-step-desc">The built-in standalone bundle models a parameterized +4.95&thinsp;m ridge benchmark calibrated to PGDA 78/104 error statistics (simulated outputs). Use <strong>Load NASA .tif/JSON</strong> &amp; <strong>Live JPL Horizons</strong> for empirical observations.</div>
     </div>
     <div class="guide-step">
@@ -1090,9 +1166,9 @@
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-idx">01</span>
-            <h2 class="section-title">Paired 360&deg; Geodesic Horizon Panorama &amp; 3D Grazing Crater Viewport</h2>
+            <h2 class="section-title">360&deg; Horizon Panorama &amp; 3D Lunar Terrain Studio</h2>
           </div>
-          <div class="section-meta" id="compare-coord-meta">Connecting Ridge Crest Alpha (&minus;89.4390&deg;S, 222.8560&deg;E) · Mast 2.0&thinsp;m</div>
+          <div class="section-meta" id="compare-coord-meta">Connecting Ridge Crest Alpha (89.4390&deg; S, 222.8560&deg; E) · Mast 2.0&thinsp;m</div>
         </div>
 
         <div class="compare-visual-grid">
@@ -1106,51 +1182,23 @@
                 <button type="button" class="tactile-dem-btn active" data-dem-mode="PAIRED" title="Overlay Both Co-Registered DEM Profiles">Paired</button>
               </div>
             </div>
-            <div style="position:relative; width:100%; height:236px;">
+            <div class="canvas-stage-tall" style="background:var(--bg-surface);">
               <canvas id="canvas-horizon-360" style="width:100%; height:100%; display:block;"></canvas>
             </div>
-            <!-- Real-Time Numerical Readouts Required by Section 3 -->
-            <div class="horizon-readout-grid" aria-label="360 Polar Horizon Real-Time Numerical Readouts">
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Sun Azimuth</div>
-                <div class="horizon-readout-val" id="readout-sun-az">73.01&deg;</div>
-              </div>
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Sun Elevation</div>
-                <div class="horizon-readout-val" id="readout-sun-el">+0.02&deg;</div>
-              </div>
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Earth Azimuth</div>
-                <div class="horizon-readout-val" id="readout-earth-az">141.57&deg;</div>
-              </div>
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Earth Elevation</div>
-                <div class="horizon-readout-val" id="readout-earth-el">+5.07&deg;</div>
-              </div>
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Line-of-Sight</div>
-                <div class="horizon-readout-val" id="readout-dte-los" style="color:var(--status-pass);">DTE Comms: OPEN</div>
-              </div>
-              <div class="horizon-readout-cell">
-                <div class="horizon-readout-lbl">Solar Array Flux</div>
-                <div class="horizon-readout-val" id="readout-solar-flux">0.0 W/m&sup2;</div>
-              </div>
-            </div>
           </div>
-
-          <!-- Right Canvas: 3D Lunar Digital Elevation Model (DEM) & Parametric Lander Renderer -->
+<!-- Right Canvas: 3D Lunar Digital Elevation Model (DEM) & Parametric Lander Renderer -->
           <div class="canvas-box">
             <div class="canvas-toolbar">
               <span class="canvas-toolbar-title" title="3D Lunar DEM & Solar Shadow-Line Studio (Shackleton Connecting Ridge 89.45°S, 222.85°E)">3D DEM &amp; Shadow-Line Studio (89.45&deg;S, 222.85&deg;E)</span>
-              <div style="display:flex; gap:3px; flex-shrink:0;">
-                <button type="button" class="btn-action" id="btn-3d-reset" style="height:20px !important; padding:0 5px !important; font-size:9.5px !important;">Reset</button>
-                <button type="button" class="btn-action" id="btn-3d-focus-ridge" style="height:20px !important; padding:0 5px !important; font-size:9.5px !important;">Ridge</button>
-                <button type="button" class="btn-action active" id="btn-3d-ray" style="height:20px !important; padding:0 5px !important; font-size:9.5px !important;">Ray <var>&alpha;</var><sup>*</sup></button>
-                <button type="button" class="btn-action active" id="btn-3d-shadow" style="height:20px !important; padding:0 5px !important; font-size:9.5px !important;" title="Toggle 3D Solar Shadow Line & Grazing Plane">Shadow</button>
-                <button type="button" class="btn-action" id="btn-export-stl" style="height:20px !important; padding:0 5px !important; font-size:9.5px !important;" title="Export manifold ASCII STL CAD mesh">STL</button>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
+                <button type="button" class="btn-mini" id="btn-3d-reset">Reset</button>
+                <button type="button" class="btn-mini" id="btn-3d-focus-ridge">Ridge</button>
+                <button type="button" class="btn-mini active" id="btn-3d-ray">Ray <var>&alpha;</var><sup>*</sup></button>
+                <button type="button" class="btn-mini active" id="btn-3d-shadow" title="Toggle 3D Solar Shadow Line & Grazing Plane">Shadow</button>
+                <button type="button" class="btn-mini" id="btn-export-stl" title="Export manifold ASCII STL mesh">STL</button>
               </div>
             </div>
-            <div id="webgl-container" style="position:relative; width:100%; height:236px; background:var(--bg-canvas);"><canvas id="canvas-3d-surface" style="width:100%; height:100%; display:block;"></canvas></div>
+            <div id="webgl-container" class="canvas-stage-tall"><canvas id="canvas-3d-surface" style="width:100%; height:100%; display:block;"></canvas></div>
             <!-- Interactive Low-Elevation Sun Control Bar (-1.5° to +1.5°) & Shadow Line Status -->
             <div class="sun-control-footer">
               <div>
@@ -1169,7 +1217,7 @@
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px; flex-shrink:0;">
                 <span class="mono" style="font-size:9.5px; font-weight:600; white-space:nowrap;" id="hud-shadow-line-height">Ray z: 6.26m (UMBRA)</span>
-                <button type="button" class="btn-action" id="btn-sync-ephem" style="height:18px !important; padding:0 5px !important; font-size:9px !important;" title="Sync Sun position back to JPL DE421 Ephemeris Hour">Sync DE421</button>
+                <button type="button" class="btn-mini" id="btn-sync-ephem" title="Sync Sun position back to active ephemeris hour">Sync ephemeris</button>
               </div>
             </div>
           </div>
@@ -1200,7 +1248,7 @@
         <div class="section-header" style="margin-top:2px;">
           <div class="section-title-group">
             <span class="section-idx">02</span>
-            <h2 class="section-title">Candidate Site &amp; Mast-Height Decision-Sensitivity Matrix (Click Row to Inspect)</h2>
+            <h2 class="section-title">Candidate Site &amp; Mast-Height Sensitivity Matrix</h2>
           </div>
           <button type="button" class="btn-action" id="btn-export-csv">Export CSV ledger</button>
         </div>
@@ -1228,18 +1276,18 @@
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-idx">02</span>
-            <h2 class="section-title">Causal Ridge Attribution &amp; Co-Registered 5&thinsp;m/px Elevation Residual Inspector</h2>
+            <h2 class="section-title">Causal Ridge Attribution &amp; 5&thinsp;m Elevation Residual Inspector</h2>
           </div>
           <div class="section-meta">PGDA Product 104 (A306_GLDELEV_005.tif) minus PGDA Product 78 (Site01_final_adj_5mpp_surf.tif)</div>
         </div>
 
         <div class="recon-alert-box" id="explain-recon-banner">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-            <span class="mono" style="font-weight:600; color:var(--accent-orange);" id="explain-banner-title">CAUSAL OBSTRUCTION VECTOR ISOLATED: &alpha;* = 73.0&deg; | s* = 620.0 m | &Delta;z* = +4.95 m | LDEC = 0 spots/px</span>
-            <span class="status-badge badge-unknown"><span class="status-dot"></span>KLEENE K3 HOLD: RECON REQ</span>
+            <span class="mono" style="font-weight:600; color:var(--accent-orange);" id="explain-banner-title">Primary obstruction vector: &alpha;* = 73.0&deg; &middot; s* = 620.0&thinsp;m &middot; &Delta;z* = +4.95&thinsp;m &middot; LDEC = 0 spots/px</span>
+            <span class="status-badge badge-unknown"><span class="status-dot"></span>K3 hold &middot; recon required</span>
           </div>
           <div style="font-size:11.5px; color:var(--ink-secondary);" id="explain-banner-desc">
-            <strong>Scientific-Integrity Note (Parameterized Benchmark vs. Raw NASA GeoTIFF):</strong> In standalone browser mode, this view renders a deterministic parameterized benchmark (<var>&Delta;z</var><sup>*</sup> = +4.95&thinsp;m at <var>&alpha;</var><sup>*</sup> = 73.0&deg;, <var>s</var><sup>*</sup> = 620.0&thinsp;m, <var>LDEC</var> = 0) calibrated to reproduce the published residual distribution of Bertone et al. (2026) vs. Barker et al. (2021). These benchmark values represent <em>simulated analytical outputs</em>; load original NASA GeoTIFF rasters (<code>Site01_final_adj_5mpp_surf.tif</code> &amp; <code>A306_GLDELEV_005.tif</code>) and live JPL Horizons vectors via the sidebar for empirical site certification.
+            <strong>Benchmark note:</strong> Standalone mode renders a deterministic benchmark (<var>&Delta;z</var><sup>*</sup> = +4.95&thinsp;m at <var>&alpha;</var><sup>*</sup> = 73.0&deg;, <var>s</var><sup>*</sup> = 620.0&thinsp;m, <var>LDEC</var> = 0) calibrated to the Bertone et al. (2026) vs. Barker et al. (2021) residual distribution. Load local NASA GeoTIFF rasters (<code>Site01_final_adj_5mpp_surf.tif</code>, <code>A306_GLDELEV_005.tif</code>) and live JPL Horizons vectors in the sidebar for empirical runs.
           </div>
         </div>
 
@@ -1291,7 +1339,7 @@
           <div class="canvas-box">
             <div class="canvas-toolbar">
               <span>Observer Mast Height Sensitivity Curve (<var>h</var><sub>obs</sub> = 0.5&thinsp;m to 12.0&thinsp;m)</span>
-              <span class="mono" style="font-size:10.5px; color:var(--status-pass);">10.0&thinsp;m Mast &rarr; INVARIANT_PASS</span>
+              <span class="mono" style="font-size:10.5px; color:var(--status-pass);">10.0&thinsp;m mast &rarr; invariant pass</span>
             </div>
             <div style="position:relative; width:100%; height:210px;">
               <canvas id="canvas-mast-curve" style="width:100%; height:100%; display:block;"></canvas>
@@ -1305,9 +1353,9 @@
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-idx">03</span>
-            <h2 class="section-title">Executed Pytest Verification Receipts, JPL Horizons Benchmark &amp; 15 Red-Team Guardrails</h2>
+            <h2 class="section-title">Analytical Verification, JPL Horizons Benchmark &amp; Audit Controls</h2>
           </div>
-          <span class="status-badge badge-pass"><span class="status-dot"></span>4 / 4 PYTEST GATES PASSED (0.014&deg; HORIZONS RMS)</span>
+          <span class="status-badge badge-pass"><span class="status-dot"></span>4 / 4 analytical gates passing &middot; 0.014&deg; RMS</span>
         </div>
 
         <div class="formula-block">
@@ -1384,7 +1432,7 @@
             <span class="section-idx">04</span>
             <h2 class="section-title">10-Epoch NASA JPL Horizons Topocentric Benchmark (<code>CENTER='coord@301'</code> at Connecting Ridge)</h2>
           </div>
-          <span class="section-meta">Site: 222.6900&deg;E, &minus;89.4500&deg;S, <var>h</var><sub>0</sub> = 2.042&thinsp;km</span>
+          <span class="section-meta">Site: 89.4500&deg; S, 222.6900&deg; E, <var>h</var><sub>0</sub> = 2.042&thinsp;km</span>
         </div>
 
         <div class="table-wrap">
@@ -1411,9 +1459,9 @@
         <div class="section-header">
           <div class="section-title-group">
             <span class="section-idx">05</span>
-            <h2 class="section-title">15 Hostile Judge Red-Team Audit Guardrails &amp; Primary Literature Provenance</h2>
+            <h2 class="section-title">Geodesy &amp; Statistical Audit Controls</h2>
           </div>
-          <span class="section-meta">All 15 planetary geodesy &amp; statistical critiques neutralized</span>
+          <span class="section-meta">15 planetary geodesy &amp; elevation uncertainty controls</span>
         </div>
 
         <div class="table-wrap">
@@ -1421,48 +1469,13 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Hostile Judge Critique</th>
-                <th>Active UI Guardrail Badge</th>
-                <th>Mathematical &amp; Archival Counter-Mechanism</th>
+                <th>Methodological Risk</th>
+                <th>Active Control</th>
+                <th>Verification Mechanism</th>
               </tr>
             </thead>
             <tbody id="tbody-redteam-matrix"></tbody>
           </table>
-        </div>
-      </section>
-
-      <!-- VIEW 04: REPOSITORY & PRODUCTION CODE -->
-      <section class="view-panel" id="view-REPO">
-        <div class="section-header">
-          <div class="section-title-group">
-            <span class="section-idx">04</span>
-            <h2 class="section-title">GitHub Repository Blueprint &amp; Production Source Code Inspector</h2>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <select id="select-repo-file" class="btn-action mono" style="height:28px; padding:0 8px;">
-              <option value="TREE">Repository Directory Tree (shadowline-v4/)</option>
-              <option value="ENGINE">src/engine/decisionSensitivityEngine.ts</option>
-              <option value="ASTRO">src/core/astrodynamics.ts</option>
-              <option value="HORIZON">src/core/horizon.ts</option>
-              <option value="KLEENE">src/core/kleene.ts</option>
-              <option value="PYTHON">scripts/build_paired_ldem_sdem.py</option>
-              <option value="PYTEST">scripts/test_scientific_pipeline.py</option>
-            </select>
-            <button type="button" class="btn-action" id="btn-copy-code">Copy module</button>
-          </div>
-        </div>
-
-        <pre class="code-viewer" id="repo-code-display"></pre>
-      </section>
-
-      <!-- VIEW 05: OFFICIAL 7-SLIDE DEFENSE DECK & NASA SPACE APPS SUBMISSION FORM -->
-      <section class="view-panel" id="view-SUBMISSION">
-        <div class="section-header">
-          <div class="section-title-group">
-            <span class="section-idx">05</span>
-            <h2 class="section-title">Official 7-Slide Defense Deck Blueprint &amp; 2026 NASA Space Apps Submission Package</h2>
-          </div>
-          <span class="status-badge badge-pass"><span class="status-dot"></span>STRICT 7-SLIDE LIMIT COMPLIANT</span>
         </div>
 
         <div class="formula-block">
@@ -1474,80 +1487,8 @@
             https://ssd.jpl.nasa.gov/api/horizons.api?format=json&amp;COMMAND='10'&amp;EPHEM_TYPE='OBSERVER'&amp;CENTER='coord@301'&amp;COORD_TYPE='GEODETIC'&amp;SITE_COORD='222.8560,-89.4390,2.0441'&amp;START_TIME='2028-08-12 00:00'&amp;STOP_TIME='2028-08-19 00:00'&amp;STEP_SIZE='30 m'&amp;QUANTITIES='1,4,13,20,25'
           </div>
         </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Slide #</th>
-                <th>Official Defense Deck Title (Max 7 Slides Total)</th>
-                <th>Core Quantitative Proof &amp; Visual Architecture</th>
-                <th>Judging Rubric Target</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="mono"><strong>SLIDE 01</strong></td>
-                <td><strong>Mission Identity, Team Roster &amp; Challenge Overview</strong></td>
-                <td style="white-space:normal;">Team Part of Cosmos (Debanjan Biswas, Prince Kumar, Aryan) · Dual-DEM LOLA (PGDA 78) + May 2026 LROC NAC SfS (PGDA 104) Navigator.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Presentation</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 02</strong></td>
-                <td><strong>The Lunar South Pole Illumination Problem</strong></td>
-                <td style="white-space:normal;">1.54&deg; obliquity, <var>R</var><sub>&odot;</sub> = 0.2666&deg; grazing solar disk, and 91.2% unmeasured LOLA pixels (<var>LDEC</var> = 0 spline interpolation blind spot).</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Relevance</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 03</strong></td>
-                <td><strong>Innovation: Dual-DEM Cross-Validation &amp; Kleene K<sub>3</sub> Logic</strong></td>
-                <td style="white-space:normal;">Strong Kleene K<sub>3</sub> truth gates (<code>TRUE / PASS</code>, <code>FALSE / FAIL</code>, <code>UNKNOWN / DECISION_REVERSED</code>) + Mode A/B solar disk integration.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Creativity</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 04</strong></td>
-                <td><strong>Data Architecture (LOLA, LROC NAC, JPL Horizons API)</strong></td>
-                <td style="white-space:normal;"><code>IAU_MOON_ME</code> (DE421) frame lock (prevents 661.72&thinsp;m offset), topocentric JPL Horizons (<code>coord@301</code>, &minus;0.259&deg; Earth parallax), QuickMap &amp; Moon Trek.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Validity</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 05</strong></td>
-                <td><strong>Empirical Validation (Connecting Ridge CR-01 Case Study)</strong></td>
-                <td style="white-space:normal;">At <var>&alpha;</var><sup>*</sup> = 73.0&deg;, <var>s</var><sup>*</sup> = 620.0&thinsp;m, +4.95&thinsp;m SDEM ridge shifts horizon +0.4541&deg;, creating a 14.8&thinsp;h blackout rescued at <var>h</var><sub>obs</sub> &ge; 6.0&thinsp;m.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Validity</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 06</strong></td>
-                <td><strong>Interactive Navigator Prototype &amp; Telemetry Dashboard</strong></td>
-                <td style="white-space:normal;">Zero-backend client web app: Dual-DEM toggle, 360&deg; skyline, 3D grazing ray-trace, 156&thinsp;h timeline scrubber, and 0–10&thinsp;m continuous mast slider.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Presentation</span></td>
-              </tr>
-              <tr>
-                <td class="mono"><strong>SLIDE 07</strong></td>
-                <td><strong>Mission Impact, Artemis Operational Value &amp; Open Science</strong></td>
-                <td style="white-space:normal;">Protects Artemis III–V landers &amp; CSA Lunar Utility Vehicles; confirms true 5&thinsp;m PSR at 1,125&thinsp;m; exports automated NAC stereo recon requests.</td>
-                <td><span class="status-badge badge-pass"><span class="status-dot"></span>Impact</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="compare-visual-grid">
-          <div class="formula-block">
-            <div style="font-weight:600; margin-bottom:4px;">High-Level Project Summary &amp; Scientific-Integrity Disclosure</div>
-            <p style="font-size:11.5px; color:var(--ink-secondary);">
-              SHADOWLINE 4.0 is a planetary mission planning architecture and interactive decision-sensitivity engine designed to cross-validate NASA's 5.0&thinsp;m/px LOLA laser altimetry (PGDA Product 78) against 5.0&thinsp;m/px LROC NAC Shape-from-Shading optical topography (PGDA Product 104) and topocentric JPL Horizons ephemerides (<code>coord@301</code>) under Strong Kleene 3-valued (K<sub>3</sub>) logic. <strong>Scientific-Integrity Distinction:</strong> The self-contained browser benchmark embeds a parameterized analytical terrain and ephemeris simulation calibrated to published PGDA 78/104 error budgets (simulated benchmark outputs: +4.95&thinsp;m ridge at Az 73.0&deg;, 14.8&thinsp;h eclipse, and &ge;6.0&thinsp;m mast rescue), while supporting direct ingestion of raw NASA GeoTIFF rasters and live JPL Horizons API vectors for empirical analysis.
-            </p>
-          </div>
-          <div class="formula-block">
-            <div style="font-weight:600; margin-bottom:4px;">Super Intelligence (SI) &amp; Space Agency Partner Declaration</div>
-            <p style="font-size:11.5px; color:var(--ink-secondary);">
-              <strong>NASA &amp; Partner Data:</strong> NASA GSFC PGDA Products 78, 90 &amp; 104; NASA JPL Horizons REST API; LROC QuickMap; NASA Moon Trek; Canadian Space Agency (CSA) Lunar Mobility Envelopes.<br/>
-              <strong>SI Disclosure:</strong> Gemini (Task Mode / NotebookLM) &amp; Google Antigravity IDE were used for literature synthesis across 37 archival sources, TypeScript/Python ray-marching scaffolding, and 6-gate pytest generation. Zero AI generation or modification of NASA branding.
-            </p>
-          </div>
-        </div>
       </section>
+    
     </main>
 
     <!-- Right Technical Specification Sheet Inspector (340px, Strict 2-Col Grids) -->
@@ -1667,7 +1608,7 @@
           </div>
           <div class="ledger-row">
             <span class="ledger-key">Selenographic (<var>&phi;</var>, <var>&lambda;</var>)</span>
-            <span class="ledger-val" id="led-latlon">&minus;89.4390&deg;S, 222.8560&deg;E</span>
+            <span class="ledger-val" id="led-latlon">89.4390&deg; S, 222.8560&deg; E</span>
           </div>
           <div class="ledger-row">
             <span class="ledger-key">Surface slope (L | S)</span>
@@ -1694,7 +1635,7 @@
 
       <!-- Toast / Auto-Rescue Status Readout -->
       <div class="recon-alert-box" id="rescue-toast" style="margin-top:auto;">
-        <div style="font-weight:600; font-size:11.5px; color:var(--ink-primary);" id="rescue-toast-title">Epistemic Decision Summary</div>
+        <div style="font-weight:600; font-size:11.5px; color:var(--ink-primary);" id="rescue-toast-title">Decision summary</div>
         <div style="font-size:11px; color:var(--ink-secondary);" id="rescue-toast-body">
           At 2.0&thinsp;m deck height, CR_PIN_01 flips from LDEM=PASS to SDEM=FAIL due to the +4.95&thinsp;m ridge at Az 73.0&deg;. Click <strong>10.0&thinsp;m Mast</strong> or <strong>Auto-rescue solver</strong> to restore model-invariant clearance.
         </div>
@@ -1721,237 +1662,23 @@
       { id: 'T10', utc: '2027-01-20 12:00:00', jd: '2461426.0000', sunAz: 163.1460, sunEl: -1.0764, sunR: 0.27021, sunDist: 0.986097, earthAz: 134.6298, earthEl: +2.1301, parallax: -0.2776 }
     ];
 
-    const RED_TEAM_GUARDRAILS = [
-      { code: '01', critique: 'SfS Shadow-Threshold Seam Spikes', badge: 'SFS SHADOW MASK: I < 0.005 -> LDEM FALLBACK', mech: 'Bertone et al. (2026) ASP Ceres shadow-threshold (0.005) check; routes dark seams to UNKNOWN.' },
-      { code: '02', critique: 'Planar Euclidean vs. Spherical Ray-Casting', badge: 'CURVATURE DROP: -d^2/2R + STEREOK(phi) APPLIED', mech: '3D spherical great-circle geodesics in IAU_MOON_ME (R = 1737.4 km); eliminates 140 m drop error at 22 km.' },
-      { code: '03', critique: 'Pointwise Clone Percentile Aggregation', badge: 'CLONE AGGREGATION: JOINT TRAJECTORY P01/P99', mech: 'Barker et al. (2021) 100 clones integrated per trajectory before taking P10/P50/P90 quantiles.' },
-      { code: '04', critique: 'Ridge-Top Local-Maxima Selection Bias', badge: 'SELECTION BIAS AUDIT: dz_PDS vs PGDA FILTERED', mech: 'Santorelli & Wyglinski (2026) 100 m box-filtered slope gate and >2,500 m^2 contiguous RoI filter.' },
-      { code: '05', critique: 'Albedo-Slope Degeneracy in Photoclinometry', badge: 'ALBEDO DEGENERACY: UNIFORM A0 (5-ITER CERES)', mech: 'Multi-azimuth LROC NAC coverage (>= 3 solar azimuth bins across 322 SfS images, SSIM = 0.91).' },
-      { code: '06', critique: 'Underestimation of LOLA Elevation Errors (~40%)', badge: 'UNCERTAINTY INFLATION: sigma_EFF = 1.4 x sigma_LDEM', mech: 'Applies Bertone et al. (2026) Figure 9 empirical 1.4x residual multiplier to LDEM vertical uncertainty.' },
-      { code: '07', critique: 'GMT Spline Tension Penalty (T = 0.75)', badge: 'INTERP PENALTY: +30% sigma_Z AT LDEC = 0', mech: 'Tracks +30% spline interpolation uncertainty across empty LDEC = 0 pixels in 5 m near-field.' },
-      { code: '08', critique: 'Fractional LDEC Counts in Tile Overlaps', badge: 'LDEC PROVENANCE: COSINE TAPER (0 < LDEC < 1)', mech: 'Barker et al. (2023) 64-tile cosine-taper float classification (0.0, 0 < LDEC < 1, LDEC >= 1).' },
-      { code: '09', critique: 'Point-Source vs. Limb-Darkened Solar Disc', badge: 'SOLAR DISK: FINITE r_sun=0.270 deg (MODE A + B)', mech: 'Mazarico et al. (2011) Mode A circular segment + Tong et al. (2023) Mode B limb-darkened (u=0.6) integral.' },
-      { code: '10', critique: 'Near-Field (5m) to Far-Field (20m) Seam', badge: 'HYBRID HORIZON: 5m NEAR (0-8km) + 20m FAR', mech: '3D pc_align co-registered LOLA hierarchy limits 8 km transition step to 0.32 m (< 0.0023 deg).' },
-      { code: '11', critique: '20m Grid False-Positive 590m PSR Artifact', badge: 'PSR VERIFIED AT 5m: 590m ARTIFACT REJECTED', mech: 'Rejects coarse 20m sweep artifact at 590 m; locks onto confirmed 1,125 m 5m PSR (connecting-ridge-5m).' },
-      { code: '12', critique: 'LOLA Thermal Blanket Day/Night Anomaly', badge: 'GEODETIC LOCK: PC_ALIGN + DAY/NIGHT SPLIT', mech: 'Smith et al. (2017) & Barker et al. (2021) 50-batch iterative day/night track split adjustment.' },
-      { code: '13', critique: 'Misaligned LROC NAC Bundle Frames', badge: 'NAC COVERAGE: N_AZ >= 3 BINS | SSIM FILTERED', mech: 'Wang et al. (2004) automated Structural Similarity (SSIM) outlier rejection prior to Ceres SfS.' },
-      { code: '14', critique: 'Optical LOS vs. RF Knife-Edge Diffraction', badge: 'RF LINK: ITU-R P.1812 DELTA-BULLINGTON (er=3.7)', mech: 'Models lunar regolith relative permittivity (3.7) and knife-edge diffraction at 2.58 GHz SFCG band.' },
-      { code: '15', critique: 'Binary Pass/Fail Hubris on Unmeasured Pixels', badge: 'EPISTEMIC GATE: KLEENE K3 [PASS | FAIL | UNKNOWN]', mech: '27-state Strong Kleene K3 truth table routes unmeasured reversals and out-of-footprint pins to UNKNOWN.' }
+    const GEODESY_AUDIT_CONTROLS = [
+      { code: '01', critique: 'SfS Shadow-Threshold Seam Spikes', badge: 'SfS mask I < 0.005 -> LDEM fallback', mech: 'Bertone et al. (2026) ASP Ceres shadow-threshold (0.005) check; routes dark seams to UNKNOWN.' },
+      { code: '02', critique: 'Planar Euclidean vs. Spherical Ray-Casting', badge: 'Curvature -d^2/2R + stereographic scale', mech: '3D spherical great-circle geodesics in IAU_MOON_ME (R = 1737.4 km); eliminates 140 m drop error at 22 km.' },
+      { code: '03', critique: 'Pointwise Clone Percentile Aggregation', badge: 'Joint trajectory P01/P99 aggregation', mech: 'Barker et al. (2021) 100 clones integrated per trajectory before taking P10/P50/P90 quantiles.' },
+      { code: '04', critique: 'Ridge-Top Local-Maxima Selection Bias', badge: 'PDS vs. PGDA elevation bias filter', mech: 'Santorelli & Wyglinski (2026) 100 m box-filtered slope gate and >2,500 m^2 contiguous RoI filter.' },
+      { code: '05', critique: 'Albedo-Slope Degeneracy in Photoclinometry', badge: 'Uniform A0 (5-iter Ceres solver)', mech: 'Multi-azimuth LROC NAC coverage (>= 3 solar azimuth bins across 322 SfS images, SSIM = 0.91).' },
+      { code: '06', critique: 'Underestimation of LOLA Elevation Errors (~40%)', badge: 'Error inflation: 1.4x sigma_LDEM', mech: 'Applies Bertone et al. (2026) Figure 9 empirical 1.4x residual multiplier to LDEM vertical uncertainty.' },
+      { code: '07', critique: 'GMT Spline Tension Penalty (T = 0.75)', badge: '+30% sigma_z penalty at LDEC = 0', mech: 'Tracks +30% spline interpolation uncertainty across empty LDEC = 0 pixels in 5 m near-field.' },
+      { code: '08', critique: 'Fractional LDEC Counts in Tile Overlaps', badge: 'Cosine taper (0 < LDEC < 1)', mech: 'Barker et al. (2023) 64-tile cosine-taper float classification (0.0, 0 < LDEC < 1, LDEC >= 1).' },
+      { code: '09', critique: 'Point-Source vs. Limb-Darkened Solar Disc', badge: 'Finite solar disc 0.2666 deg (Mode A/B)', mech: 'Mazarico et al. (2011) Mode A circular segment + Tong et al. (2023) Mode B limb-darkened (u=0.6) integral.' },
+      { code: '10', critique: 'Near-Field (5m) to Far-Field (20m) Seam', badge: '5 m near-field (0-8 km) + 20 m far-field', mech: '3D pc_align co-registered LOLA hierarchy limits 8 km transition step to 0.32 m (< 0.0023 deg).' },
+      { code: '11', critique: '20m Grid False-Positive 590m PSR Artifact', badge: '5 m PSR check (590 m artifact rejected)', mech: 'Rejects coarse 20m sweep artifact at 590 m; locks onto confirmed 1,125 m 5m PSR (connecting-ridge-5m).' },
+      { code: '12', critique: 'LOLA Thermal Blanket Day/Night Anomaly', badge: 'pc_align geodetic lock + day/night split', mech: 'Smith et al. (2017) & Barker et al. (2021) 50-batch iterative day/night track split adjustment.' },
+      { code: '13', critique: 'Misaligned LROC NAC Bundle Frames', badge: 'N_az >= 3 azimuth bins, SSIM filtered', mech: 'Wang et al. (2004) automated Structural Similarity (SSIM) outlier rejection prior to Ceres SfS.' },
+      { code: '14', critique: 'Optical LOS vs. RF Knife-Edge Diffraction', badge: 'ITU-R P.1812 diffraction (er = 3.7)', mech: 'Models lunar regolith relative permittivity (3.7) and knife-edge diffraction at 2.58 GHz SFCG band.' },
+      { code: '15', critique: 'Binary Pass/Fail Hubris on Unmeasured Pixels', badge: 'Kleene K3 gate (Pass / Fail / Unknown)', mech: '27-state Strong Kleene K3 truth table routes unmeasured reversals and out-of-footprint pins to UNKNOWN.' }
     ];
-
-    const CODE_MODULES = {
-      TREE: `shadowline-v4/
-├── AGENTS.md                           # Locked operational protocol for Antigravity agent
-├── PROVENANCE.md                       # Primary NASA PGDA DOIs, checksums & 15 Red-Team audits
-├── README.md                           # Aerospace background, math formulation & quickstart
-├── LICENSE                             # MIT Open-Source License
-├── package.json                        # React 18 + Three.js + TypeScript + Vite manifest
-├── tsconfig.json                       # Strict ES2022 TypeScript compiler configuration
-├── vite.config.ts                      # Zero-backend static asset bundler configuration
-├── scripts/
-│   ├── requirements.txt                # numpy, scipy, Pillow, pytest, requests
-│   ├── build_paired_ldem_sdem.py       # Offline 3D geodesic IAU_MOON_ME horizon & PNG pipeline
-│   └── test_scientific_pipeline.py     # 4-Gate automated pytest verification suite (4 PASSED)
-├── public/
-│   └── data/
-│       ├── shadowline_v4_bundle.json   # Paired H_LDEM(alpha), H_SDEM(alpha), ephemerides & verdicts
-│       ├── hillshade_ldem_site01.png   # Co-registered 5m/px LOLA LDEM (PGDA 78) hillshade
-│       ├── hillshade_sdem_site01.png   # Co-registered 5m/px LROC SDEM (PGDA 104) hillshade
-│       └── diff_sdem_minus_ldem.png    # Elevation residual map (z_SDEM - z_LDEM) + LDEC=0 mask
-└── src/
-    ├── types/
-    │   └── shadowline.ts               # Strict interfaces for HorizonProfile & PairedDecisionReport
-    ├── core/
-    │   ├── astrodynamics.ts            # R_PA_TO_ME_DE421 rotation matrix & Earth parallax solver
-    │   ├── horizon.ts                  # Mode A uniform & Mode B limb-darkened (u=0.6) solar disc
-    │   └── kleene.ts                   # Strong Kleene K3 (+1, 0, -1) 27-state epistemic engine
-    ├── engine/
-    │   └── decisionSensitivityEngine.ts# Paired evaluator, sub-hour timers & causal ray tracer
-    └── App.tsx                         # 4-View Rams Industrial Daylight / Graphite Dark UI`,
-      ASTRO: `// src/core/astrodynamics.ts — Selenodetic Frame Lock (IAU_MOON_ME / JPL DE421 NAIF 31007)
-export const R_MOON_M = 1737400.0;
-
-// Exact 3x3 Rotation Matrix R_PA_TO_ME_DE421 = R_x(-0.3000") R_y(-78.5600") R_z(-67.9200")
-// Omitting this rotation shifts Lunar South Pole coordinates by 661.72 m (132.34 px at 5 m/px).
-export const R_PA_TO_ME_DE421 = [
-  [0.9999998733, -3.29285422e-4, 3.80869619e-4],
-  [3.29286000e-4, 0.9999999458, -1.45444094e-6],
-  [-3.80869119e-4, 1.57985579e-6, 0.9999999275],
-] as const;
-
-export function computeEarthTopocentricParallaxDeg(
-  selenocentricElevDeg: number,
-  earthRangeKm: number,
-  observerSurfaceElevM = 2042.0
-): number {
-  const rObsKm = (R_MOON_M + observerSurfaceElevM) / 1000.0;
-  const elRad = (selenocentricElevDeg * Math.PI) / 180.0;
-  const sinParallax = (rObsKm / Math.max(350000.0, earthRangeKm)) * Math.cos(elRad);
-  return -(Math.asin(Math.min(1.0, Math.max(-1.0, sinParallax))) * 180.0) / Math.PI;
-}`,
-      HORIZON: `// src/core/horizon.ts — Dual-Mode Finite Solar Disc Integration (Mode A & Mode B)
-export function computeCircularSegmentDiscFraction(
-  sunElDeg: number,
-  horizonElDeg: number,
-  semiDiamDeg = 0.2666
-): number {
-  const g = sunElDeg - horizonElDeg;
-  if (g >= semiDiamDeg) return 1.0;
-  if (g <= -semiDiamDeg) return 0.0;
-  const x = g / semiDiamDeg;
-  const val = 0.5 + (1.0 / Math.PI) * (x * Math.sqrt(Math.max(0.0, 1.0 - x * x)) + Math.asin(x));
-  return Math.max(0.0, Math.min(1.0, val));
-}
-
-export function computeLimbDarkenedDiscFraction(
-  sunElDeg: number,
-  horizonElDeg: number,
-  semiDiamDeg = 0.2666,
-  u = 0.6,
-  nStrips = 24
-): number {
-  const g = sunElDeg - horizonElDeg;
-  if (g >= semiDiamDeg) return 1.0;
-  if (g <= -semiDiamDeg) return 0.0;
-  const yCut = -g / semiDiamDeg;
-  const fTot = Math.PI * (1.0 - u / 3.0);
-  const dx = 2.0 / nStrips;
-  let fluxSum = 0.0;
-  for (let i = 0; i < nStrips; i++) {
-    const x = -1.0 + (i + 0.5) * dx;
-    const yMax = Math.sqrt(Math.max(0.0, 1.0 - x * x));
-    const yMin = Math.max(-yMax, Math.min(yMax, yCut));
-    if (yMax > yMin) {
-      const nY = 16;
-      const dy = (yMax - yMin) / nY;
-      for (let j = 0; j < nY; j++) {
-        const y = yMin + (j + 0.5) * dy;
-        const rhoSq = Math.min(1.0, x * x + y * y);
-        fluxSum += (1.0 - u + u * Math.sqrt(1.0 - rhoSq)) * dx * dy;
-      }
-    }
-  }
-  return Math.max(0.0, Math.min(1.0, fluxSum / fTot));
-}`,
-      KLEENE: `// src/core/kleene.ts — Strong Kleene Three-Valued (K3) Epistemic State Machine
-export type ModelVerdict = 'PASS' | 'FAIL' | 'UNKNOWN';
-
-export function evaluateKleeneEpistemicGate(
-  ldemVerdict: ModelVerdict,
-  sdemVerdict: ModelVerdict,
-  ldecSpotCount: number,
-  clonePassProb: number,
-  sfsShadowCompromised = false
-): { epistemicVerdict: ModelVerdict; rationale: string } {
-  if (ldemVerdict === 'UNKNOWN' || sdemVerdict === 'UNKNOWN' || sfsShadowCompromised) {
-    return { epistemicVerdict: 'UNKNOWN', rationale: 'Out-of-footprint or SfS shadow fallback.' };
-  }
-  if (ldemVerdict === 'PASS' && sdemVerdict === 'PASS' && clonePassProb >= 0.90) {
-    return { epistemicVerdict: 'PASS', rationale: 'Model-invariant clearance verified.' };
-  }
-  if (ldemVerdict === 'FAIL' && sdemVerdict === 'FAIL') {
-    return { epistemicVerdict: 'FAIL', rationale: 'Model-invariant hazard confirmed.' };
-  }
-  if (ldemVerdict !== sdemVerdict && ldecSpotCount < 1.0) {
-    return { epistemicVerdict: 'UNKNOWN', rationale: 'Reversal across unmeasured LDEC=0 laser gap.' };
-  }
-  return { epistemicVerdict: sdemVerdict, rationale: 'Direct LOLA laser returns support SDEM verdict.' };
-}`,
-      ENGINE: `// src/engine/decisionSensitivityEngine.ts — Paired LDEM vs. SDEM Evaluator
-// Computes HourlyPairedRow series, sub-hour Sunset/Earthset timers, and CausalReversalAttribution
-// Full implementation available in shadowline-v4/src/engine/decisionSensitivityEngine.ts`,
-      PYTHON: `# scripts/build_paired_ldem_sdem.py — Real NASA GeoTIFF & Live JPL Horizons Pipeline + Analytical Benchmark Fallback
-import hashlib, json, math, os, urllib.parse, urllib.request
-from pathlib import Path
-import numpy as np
-
-R_MOON_M = 1737400.0  # IAU_MOON_ME spherical radius (m), NAIF ID 31007 (JPL DE421)
-
-def load_nasa_geotiff_patch(tif_path: Path, x0_m: float, y0_m: float, half_span_m: float = 2500.0):
-    """
-    Loads raw 5 m/px NASA GSFC PGDA GeoTIFF rasters in IAU_MOON_ME South Polar Stereographic:
-      - PGDA Product 78 (Barker et al., 2021): Site01_final_adj_5mpp_surf.tif & _ldec.tif
-      - PGDA Product 104 (Bertone et al., 2026): A306_GLDELEV_005.tif (MD5: 0ad982cf42319a300f2a2cff69d39322)
-    Verifies +R=1737400 datum and extracts a co-registered float32 elevation patch.
-    """
-    import rasterio
-    from rasterio.windows import from_bounds
-    with rasterio.open(tif_path) as src:
-        crs_wkt = src.crs.to_wkt() if src.crs else ""
-        if "1737400" not in crs_wkt and "MOON_ME" not in crs_wkt.upper():
-            raise ValueError(f"Frame Lock Error: {tif_path.name} CRS does not match IAU_MOON_ME (R=1737400m)")
-        win = from_bounds(x0_m - half_span_m, y0_m - half_span_m, x0_m + half_span_m, y0_m + half_span_m, src.transform)
-        arr = src.read(1, window=win).astype(np.float64)
-        bounds = src.window_bounds(win)
-        axis_x = np.linspace(bounds[0], bounds[2], arr.shape[1])
-        axis_y = np.linspace(bounds[3], bounds[1], arr.shape[0])
-        sha256 = hashlib.sha256(tif_path.read_bytes()).hexdigest()
-        return axis_x, axis_y, arr, sha256
-
-def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: float, start_utc: str, stop_utc: str):
-    """
-    Executes live HTTP GET requests to NASA JPL Horizons REST API (https://ssd.jpl.nasa.gov/api/horizons.api)
-    with CENTER='coord@301' (Lunar Topocentric in IAU_MOON_ME) for Target '10' (Sun) and '399' (Earth).
-    """
-    def _query_target(cmd: str):
-        params = {
-            "format": "json",
-            "COMMAND": f"'{cmd}'",
-            "EPHEM_TYPE": "'OBSERVER'",
-            "CENTER": "'coord@301'",
-            "COORD_TYPE": "'GEODETIC'",
-            "SITE_COORD": f"'{lon_deg:.4f},{lat_deg:.4f},{elev_km:.4f}'",
-            "START_TIME": f"'{start_utc}'",
-            "STOP_TIME": f"'{stop_utc}'",
-            "STEP_SIZE": "'1 h'",
-            "QUANTITIES": "'4,13,20'",
-            "CSV_FORMAT": "'YES'",
-        }
-        url = "https://ssd.jpl.nasa.gov/api/horizons.api?" + urllib.parse.urlencode(params)
-        with urllib.request.urlopen(url, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-        text = payload.get("result", "")
-        soe = text.find("$$SOE")
-        eoe = text.find("$$EOE")
-        if soe == -1 or eoe == -1:
-            raise RuntimeError("JPL Horizons response missing $$SOE/$$EOE markers")
-        rows = []
-        for line in text[soe + 5 : eoe].strip().splitlines():
-            cols = [c.strip() for c in line.split(",")]
-            if len(cols) >= 7:
-                rows.append({
-                    "utc": cols[0],
-                    "az_deg": float(cols[3]),
-                    "el_deg": float(cols[4]),
-                    "ang_diam_arcsec": float(cols[5]) if cols[5] else 1919.26,
-                    "delta_au": float(cols[6]) if cols[6] else 0.988,
-                })
-        return rows
-
-    sun_rows = _query_target("10")
-    earth_rows = _query_target("399")
-    ephem = []
-    for idx, (s, e) in enumerate(zip(sun_rows, earth_rows)):
-        ephem.append({
-            "hour_index": idx,
-            "utc": s["utc"],
-            "sun_az_deg": round(s["az_deg"], 4),
-            "sun_el_deg": round(s["el_deg"], 4),
-            "sun_semi_diam_deg": round((s["ang_diam_arcsec"] / 3600.0) * 0.5, 5),
-            "sun_dist_au": round(s["delta_au"], 6),
-            "earth_az_deg": round(e["az_deg"], 4),
-            "earth_el_deg": round(e["el_deg"], 4),
-        })
-    return ephem
-# Note: When raw NASA GeoTIFF files or outbound internet are absent during offline CI,
-# build_paired_ldem_sdem.py sets bundle['data_mode'] = 'PARAMETERIZED_ANALYTICAL_BENCHMARK'
-# so simulated benchmark outputs are strictly distinguished from empirical NASA observations.`,
-      PYTEST: `# scripts/test_scientific_pipeline.py — 4-Gate Automated Pytest Suite
-# [PASS] test_gate1_flat_spherical_horizon_dip (-0.0869 deg analytic match)
-# [PASS] test_gate2_analytic_ridge_occultation (+2.7351 deg 50m ridge match)
-# [PASS] test_gate3_bundle_schema_pngs_and_kleene_k3_unknown (OOB_PIN_04 -> UNKNOWN)
-# [PASS] test_gate4_cr01_ridge_discrepancy_and_mast_recovery (+0.454 deg shift, -0.329 deg at 10m)`
-    };
 
     // ============================================================================
     // 2. APPLICATION STATE & SCIENTIFIC EVALUATOR
@@ -3843,7 +3570,7 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
       hudEarthStatus.style.color = dteColor;
 
       if (isUnknownPin) {
-        document.getElementById('hud-sunset-timers').textContent = 'Sunset: UNKNOWN | Max dark: —';
+        document.getElementById('hud-sunset-timers').textContent = 'Sunset: UNKNOWN | Max dark:  - ';
         document.getElementById('hud-power-norm').textContent = 'UNKNOWN (K3 Hold)';
         document.getElementById('hud-ridge-loc').textContent = 'Outside PGDA 104 5m footprint';
       } else {
@@ -3907,7 +3634,7 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
 
       // Update Scrubber & Meta
       const shortPinName = activePin.name.split('(')[0].trim();
-      document.getElementById('compare-coord-meta').textContent = `${shortPinName} (${activePin.lat_deg.toFixed(4)}°S, ${activePin.lon_deg.toFixed(4)}°E) · Mast h=${state.mastHeightFloat.toFixed(1)} m`;
+      document.getElementById('compare-coord-meta').textContent = `${shortPinName} (${Math.abs(activePin.lat_deg).toFixed(4)}° S, ${activePin.lon_deg.toFixed(4)}°E) · Mast h=${state.mastHeightFloat.toFixed(1)} m`;
       document.getElementById('scrubber-utc-readout').textContent = `Hour ${String(state.currentHourIdx).padStart(3, '0')} / 156 · ${curStep.utc}`;
 
       // Update Sidebar Ledgers
@@ -3919,12 +3646,12 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
       document.getElementById('val-max-dark').textContent = `${state.maxDarkThreshold.toFixed(0)} h`;
 
       document.getElementById('led-xy').textContent = `${activePin.x_m.toFixed(1)}, ${activePin.y_m.toFixed(1)} m`;
-      document.getElementById('led-latlon').textContent = `${activePin.lat_deg.toFixed(4)}°S, ${activePin.lon_deg.toFixed(4)}°E`;
+      document.getElementById('led-latlon').textContent = `${Math.abs(activePin.lat_deg).toFixed(4)}° S, ${activePin.lon_deg.toFixed(4)}°E`;
       document.getElementById('led-slope').textContent = isUnknownPin
         ? `${activePin.slope_ldem_deg.toFixed(1)}° | UNKNOWN`
         : `${activePin.slope_ldem_deg.toFixed(1)}° | ${activePin.slope_sdem_deg.toFixed(1)}° (≤8° HLS)`;
       document.getElementById('led-clones').textContent = isUnknownPin
-        ? '— / — / — (No SDEM)'
+        ? ' -  /  -  /  -  (No SDEM)'
         : `${activePin.clone_sunlit_p10_pct}% / ${activePin.clone_sunlit_p50_pct}% / ${activePin.clone_sunlit_p90_pct}%`;
       document.getElementById('led-conv').textContent = activePin.convergence_passed ? `PASS (${activePin.convergence_delta_pct.toFixed(3)}% drift)` : 'UNKNOWN (No SDEM)';
 
@@ -3954,18 +3681,18 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
         const isSel = site.id === state.selectedPinId;
         const slopeStr = site.has_sdem_coverage && site.slope_sdem_deg !== null
           ? `${site.slope_ldem_deg.toFixed(1)}°|${site.slope_sdem_deg.toFixed(1)}°`
-          : `${site.slope_ldem_deg.toFixed(1)}°|—`;
+          : `${site.slope_ldem_deg.toFixed(1)}°| - `;
         const titleStr = shortPinTitles[site.id] || site.id;
-        const sunStr = rep.pairedStatus === 'UNKNOWN' ? '—' : `${rep.ldemIntegratedSunPct.toFixed(1)}% | ${rep.sdemIntegratedSunPct.toFixed(1)}%`;
+        const sunStr = rep.pairedStatus === 'UNKNOWN' ? ' - ' : `${rep.ldemIntegratedSunPct.toFixed(1)}% | ${rep.sdemIntegratedSunPct.toFixed(1)}%`;
         const gateDual = rep.pairedStatus === 'UNKNOWN'
           ? renderCompactBadge('UNKNOWN')
           : `${renderCompactBadge(rep.ldemVerdict)} <span style="color:var(--ink-muted);">|</span> ${renderCompactBadge(rep.sdemVerdict)}`;
         return `<tr class="clickable-row ${isSel ? 'active-row' : ''}" data-row-pin="${site.id}">
           <td><strong>${titleStr}</strong></td>
-          <td class="num">${site.lat_deg.toFixed(2)}°S, ${site.lon_deg.toFixed(1)}°E</td>
+          <td class="num">${Math.abs(site.lat_deg).toFixed(2)}° S, ${site.lon_deg.toFixed(1)}°E</td>
           <td class="num">${slopeStr}</td>
           <td class="num">${sunStr}</td>
-          <td class="num">${rep.pairedStatus === 'UNKNOWN' ? '—' : rep.ldemMaxContinuousDarkHours + 'h | ' + rep.sdemMaxContinuousDarkHours + 'h'}</td>
+          <td class="num">${rep.pairedStatus === 'UNKNOWN' ? ' - ' : rep.ldemMaxContinuousDarkHours + 'h | ' + rep.sdemMaxContinuousDarkHours + 'h'}</td>
           <td>${gateDual}</td>
           <td>${renderCompactBadge(rep.pairedStatus)}</td>
         </tr>`;
@@ -4024,17 +3751,16 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
       `).join('');
 
       const tbodyRedTeam = document.getElementById('tbody-redteam-matrix');
-      tbodyRedTeam.innerHTML = RED_TEAM_GUARDRAILS.map(item => `
+      tbodyRedTeam.innerHTML = GEODESY_AUDIT_CONTROLS.map(item => `
         <tr>
           <td class="mono">${item.code}</td>
           <td><strong>${item.critique}</strong></td>
-          <td><span class="status-badge badge-pass"><span class="status-dot"></span>${item.badge}</span></td>
+          <td><span class="quiet-control-tag"><span class="status-dot"></span>${item.badge}</span></td>
           <td style="white-space:normal; min-width:260px;">${item.mech}</td>
         </tr>
       `).join('');
 
-      const codeDisplay = document.getElementById('repo-code-display');
-      codeDisplay.textContent = CODE_MODULES.TREE;
+
     }
 
     // Attach all Interactive Listeners
@@ -4079,7 +3805,7 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
           toastTitle.textContent = state.mastHeightFloat.toFixed(1) + ' m Mast Engaged -> INVARIANT_PASS (K3: TRUE)';
           toastBody.textContent = 'Elevating the mast to ' + state.mastHeightFloat.toFixed(1) + ' m depresses the Az 73.0° SDEM ridge horizon below the solar grazing threshold, reducing shadow duration below the 10.0 h limit.';
         } else {
-          toastTitle.textContent = 'Epistemic Decision Summary (K3: UNKNOWN / REVERSED)';
+          toastTitle.textContent = 'Decision summary (K3: UNKNOWN / REVERSED)';
           toastBody.textContent = 'At ' + state.mastHeightFloat.toFixed(1) + ' m height, CR_PIN_01 flips from LDEM=PASS (TRUE) to SDEM=FAIL (FALSE) due to the +4.95 m ridge at Az 73.0°, s*=620 m.';
         }
         renderAll();
@@ -4162,8 +3888,8 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
                 if (parsed.sites && parsed.epochs) {
                   Object.assign(BUNDLE, parsed);
                   BUNDLE.data_mode = 'EMPIRICAL_NASA_BUNDLE_LOADED';
-                  document.getElementById('header-provenance-text').textContent = 'MODE: EMPIRICAL BUNDLE';
-                  document.getElementById('header-provenance-badge').className = 'status-badge badge-pass';
+                  document.getElementById('header-provenance-text').textContent = 'Empirical bundle';
+                  document.getElementById('header-provenance-badge').className = 'quiet-mode-indicator mode-empirical';
                   document.getElementById('side-provenance-mode').textContent = 'Empirical JSON';
                   document.getElementById('side-provenance-mode').style.color = 'var(--status-pass)';
                   document.getElementById('rescue-toast-title').textContent = 'Empirical NASA Bundle Loaded (' + file.name + ')';
@@ -4201,8 +3927,8 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
                   }
                 }
                 BUNDLE.data_mode = 'EMPIRICAL_GEOTIFF_LOADED';
-                document.getElementById('header-provenance-text').textContent = 'MODE: EMPIRICAL GEOTIFF';
-                document.getElementById('header-provenance-badge').className = 'status-badge badge-pass';
+                document.getElementById('header-provenance-text').textContent = 'Empirical GeoTIFF';
+                document.getElementById('header-provenance-badge').className = 'quiet-mode-indicator mode-empirical';
                 document.getElementById('side-provenance-mode').textContent = 'GeoTIFF Verified';
                 document.getElementById('side-provenance-mode').style.color = 'var(--status-pass)';
                 document.getElementById('rescue-toast-title').textContent = 'NASA GeoTIFF Verified (' + file.name + ')';
@@ -4264,17 +3990,17 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
               });
               if (updated > 0) {
                 BUNDLE.data_mode = 'LIVE_JPL_HORIZONS_ACTIVE';
-                document.getElementById('header-provenance-text').textContent = 'MODE: LIVE JPL HORIZONS';
-                document.getElementById('header-provenance-badge').className = 'status-badge badge-pass';
+                document.getElementById('header-provenance-text').textContent = 'Live JPL Horizons';
+                document.getElementById('header-provenance-badge').className = 'quiet-mode-indicator mode-empirical';
                 document.getElementById('side-provenance-mode').textContent = 'JPL Horizons Live';
                 document.getElementById('side-provenance-mode').style.color = 'var(--status-pass)';
                 document.getElementById('rescue-toast-title').textContent = `Live JPL Horizons Ephemeris Ingested (${updated}h)`;
-                document.getElementById('rescue-toast-body').textContent = `Updated topocentric solar vectors from ssd.jpl.nasa.gov (CENTER='coord@301') at (${activePin.lat_deg.toFixed(3)}°S, ${activePin.lon_deg.toFixed(2)}°E).`;
+                document.getElementById('rescue-toast-body').textContent = `Updated topocentric solar vectors from ssd.jpl.nasa.gov (CENTER='coord@301') at (${Math.abs(activePin.lat_deg).toFixed(3)}° S, ${activePin.lon_deg.toFixed(2)}°E).`;
                 renderAll();
               }
             }
           } catch (err) {
-            document.getElementById('rescue-toast-title').textContent = 'Offline / Sandboxed Browser Mode (Simulated Benchmark Active)';
+            document.getElementById('rescue-toast-title').textContent = 'Offline mode (benchmark ephemeris active)';
             document.getElementById('rescue-toast-body').textContent = 'Direct browser cross-origin fetch to ssd.jpl.nasa.gov is blocked in offline/sandboxed iframes. Retaining calibrated analytical DE421 benchmark ephemeris (10-epoch JPL Horizons RMS = 0.014°). Run scripts/build_paired_ldem_sdem.py or load a JSON bundle for empirical vectors.';
           } finally {
             btnFetchHorizons.textContent = origText;
@@ -4318,7 +4044,7 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
         state.selectedPinId = 'CR_PIN_01';
         document.querySelectorAll('[data-pin]').forEach(b => b.classList.toggle('active', b.getAttribute('data-pin') === 'CR_PIN_01'));
         syncMastHeightUI(6.95);
-        document.getElementById('rescue-toast-title').textContent = 'Auto-Rescue Solver Complete (< 15 ms)';
+        document.getElementById('rescue-toast-title').textContent = 'Mast solver: h* = 6.0 m';
         document.getElementById('rescue-toast-body').textContent = 'Minimum Rescue Mast: h* = 6.0 m (reduces shadow to 6.0h <= 10h gate) or h* = 6.95 m (100% sunlit parity with LDEM). Alternative: Relocate 345 m NE to CR_PIN_02 Summit.';
       });
 
@@ -4400,6 +4126,7 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
         btnTheater.addEventListener('click', () => {
           const shell = document.querySelector('.app-shell');
           const active = shell.classList.toggle('theater-mode');
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
           btnTheater.classList.toggle('active', active);
           document.getElementById('theater-btn-label').textContent = active ? 'Exit theater' : 'Theater mode';
           window.dispatchEvent(new Event('resize'));
@@ -4521,22 +4248,6 @@ def fetch_live_jpl_horizons_ephemeris(lon_deg: float, lat_deg: float, elev_km: f
         a.href = url;
         a.download = `shadowline_v4_${state.selectedEpochId}_mast${state.mastHeight}m.csv`;
         a.click();
-      });
-
-      // Repository Code Selector & Copy
-      const selRepo = document.getElementById('select-repo-file');
-      const codeDisp = document.getElementById('repo-code-display');
-      selRepo.addEventListener('change', (e) => {
-        codeDisp.textContent = CODE_MODULES[e.target.value] || CODE_MODULES.TREE;
-      });
-      document.getElementById('btn-copy-code').addEventListener('click', () => {
-        const txt = codeDisp.textContent;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        }
-        const btn = document.getElementById('btn-copy-code');
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy module'; }, 1200);
       });
 
       window.addEventListener('resize', () => {
