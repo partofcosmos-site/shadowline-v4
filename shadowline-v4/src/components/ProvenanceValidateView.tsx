@@ -12,7 +12,7 @@ export const ProvenanceValidateView: React.FC<ProvenanceValidateViewProps> = ({ 
       <div>
         <div className="section-header">
           <span className="section-index">VAL</span>
-          <span>Executed Scientific Verification Gate Receipts</span>
+          <span>Analytical Verification Gates</span>
         </div>
         <div className="ledger-row">
           <span className="ledger-label">1. Synthetic Flat Horizon Dip (<var>h</var><sub>obs</sub> = 2&thinsp;m)</span>
@@ -37,7 +37,7 @@ export const ProvenanceValidateView: React.FC<ProvenanceValidateViewProps> = ({ 
 
         <div className="section-header" style={{ marginTop: '20px' }}>
           <span className="section-index">LIM</span>
-          <span>Declared Physical Approximations &amp; Scope Boundaries</span>
+          <span>Model Assumptions &amp; Scope</span>
         </div>
         <div className="ledger-row">
           <span className="ledger-label">Solar Disc Model</span>

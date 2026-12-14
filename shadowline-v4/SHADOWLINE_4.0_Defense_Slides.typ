@@ -128,7 +128,7 @@
     #card(stroke: cobalt-blue)[
       #text(weight: "bold", size: 10.5pt, fill: cobalt-blue)[Executive Problem Statement]
       #v(3pt)
-      At the lunar South Pole, grazing solar elevation angles ($theta_s in [-1.5 deg, +2.5 deg]$) turn decimeter-scale topographic features into kilometer-long cast shadows. Current lunar mission planning frequently relies on a single terrain reconstruction—typically LOLA LDEM. 
+      At the lunar South Pole, grazing solar elevation angles ($theta_s in [-1.5 deg, +2.5 deg]$) turn decimeter-scale topographic features into kilometer-long cast shadows. Current lunar mission planning frequently relies on a single terrain reconstruction - typically LOLA LDEM. 
 
       *SHADOWLINE 4.0* is the first model-aware lunar south-polar illumination and decision-sensitivity navigator. By contrasting laser altimetry (LOLA) with photoclinometry-enhanced stereophotogrammetry (LROC NAC SfS), it exposes critical blind spots that cause catastrophic mission failures.
     ]
@@ -433,7 +433,7 @@
       - *Public GitHub Repository*: Full open-source client codebase, mathematical models, and precomputed lunar polar datasets.
       - *Zero-Installation Web Studio*: Runs directly in modern desktop and mobile browsers with zero cloud configuration.
       - *Formal Research Publication*: Comprehensive scientific manuscript in IEEE/AIAA two-column format detailing all geodetic derivations.
-      - *NASA Planetary Data System Compatibility*: Seamlessly ingests standardized GeoTIFF tiles from PGDA 78 and PGDA 104.
+      - *NASA Planetary Data System Compatibility*: Directly ingests standardized GeoTIFF tiles from PGDA 78 and PGDA 104.
       - *SI & AI Tool Use Disclosure*: Generative AI (Gemini 4 Argon & Claude) utilized for mathematical synthesis, code architecture, and analytical drafting under NASA Space Apps Guidelines. Zero NASA logos/trademarks generated.
       
       #v(6pt)
