@@ -1045,6 +1045,21 @@
       background: var(--status-pass);
     }
 
+
+    .quiet-control-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+    .quiet-control-tag .status-dot {
+      background: var(--status-pass);
+    }
+
   </style>
 </head>
 <body>
@@ -1099,7 +1114,7 @@
       <div class="guide-step-desc">NASA's LOLA laser altimeter (LDEM) leaves gaps between orbital tracks where 91.2% of 5&thinsp;m pixels have zero direct laser hits and are smoothed by spline math.</div>
     </div>
     <div class="guide-step">
-      <div class="guide-step-title">3. Simulated Benchmark vs. Empirical GeoTIFF Mode</div>
+      <div class="guide-step-title">3. Benchmark vs. empirical GeoTIFF mode</div>
       <div class="guide-step-desc">The built-in standalone bundle models a parameterized +4.95&thinsp;m ridge benchmark calibrated to PGDA 78/104 error statistics (simulated outputs). Use <strong>Load NASA .tif/JSON</strong> &amp; <strong>Live JPL Horizons</strong> for empirical observations.</div>
     </div>
     <div class="guide-step">
@@ -1268,11 +1283,11 @@
 
         <div class="recon-alert-box" id="explain-recon-banner">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-            <span class="mono" style="font-weight:600; color:var(--accent-orange);" id="explain-banner-title">CAUSAL OBSTRUCTION VECTOR ISOLATED: &alpha;* = 73.0&deg; | s* = 620.0 m | &Delta;z* = +4.95 m | LDEC = 0 spots/px</span>
+            <span class="mono" style="font-weight:600; color:var(--accent-orange);" id="explain-banner-title">Primary obstruction vector: &alpha;* = 73.0&deg; &middot; s* = 620.0&thinsp;m &middot; &Delta;z* = +4.95&thinsp;m &middot; LDEC = 0 spots/px</span>
             <span class="status-badge badge-unknown"><span class="status-dot"></span>K3 hold &middot; recon required</span>
           </div>
           <div style="font-size:11.5px; color:var(--ink-secondary);" id="explain-banner-desc">
-            <strong>Scientific-Integrity Note (Parameterized Benchmark vs. Raw NASA GeoTIFF):</strong> In standalone browser mode, this view renders a deterministic parameterized benchmark (<var>&Delta;z</var><sup>*</sup> = +4.95&thinsp;m at <var>&alpha;</var><sup>*</sup> = 73.0&deg;, <var>s</var><sup>*</sup> = 620.0&thinsp;m, <var>LDEC</var> = 0) calibrated to reproduce the published residual distribution of Bertone et al. (2026) vs. Barker et al. (2021). These benchmark values represent <em>simulated analytical outputs</em>; load original NASA GeoTIFF rasters (<code>Site01_final_adj_5mpp_surf.tif</code> &amp; <code>A306_GLDELEV_005.tif</code>) and live JPL Horizons vectors via the sidebar for empirical site certification.
+            <strong>Benchmark note:</strong> Standalone mode renders a deterministic benchmark (<var>&Delta;z</var><sup>*</sup> = +4.95&thinsp;m at <var>&alpha;</var><sup>*</sup> = 73.0&deg;, <var>s</var><sup>*</sup> = 620.0&thinsp;m, <var>LDEC</var> = 0) calibrated to the Bertone et al. (2026) vs. Barker et al. (2021) residual distribution. Load local NASA GeoTIFF rasters (<code>Site01_final_adj_5mpp_surf.tif</code>, <code>A306_GLDELEV_005.tif</code>) and live JPL Horizons vectors in the sidebar for empirical runs.
           </div>
         </div>
 
@@ -1324,7 +1339,7 @@
           <div class="canvas-box">
             <div class="canvas-toolbar">
               <span>Observer Mast Height Sensitivity Curve (<var>h</var><sub>obs</sub> = 0.5&thinsp;m to 12.0&thinsp;m)</span>
-              <span class="mono" style="font-size:10.5px; color:var(--status-pass);">10.0&thinsp;m Mast &rarr; INVARIANT_PASS</span>
+              <span class="mono" style="font-size:10.5px; color:var(--status-pass);">10.0&thinsp;m mast &rarr; invariant pass</span>
             </div>
             <div style="position:relative; width:100%; height:210px;">
               <canvas id="canvas-mast-curve" style="width:100%; height:100%; display:block;"></canvas>
@@ -1620,7 +1635,7 @@
 
       <!-- Toast / Auto-Rescue Status Readout -->
       <div class="recon-alert-box" id="rescue-toast" style="margin-top:auto;">
-        <div style="font-weight:600; font-size:11.5px; color:var(--ink-primary);" id="rescue-toast-title">Epistemic Decision Summary</div>
+        <div style="font-weight:600; font-size:11.5px; color:var(--ink-primary);" id="rescue-toast-title">Decision summary</div>
         <div style="font-size:11px; color:var(--ink-secondary);" id="rescue-toast-body">
           At 2.0&thinsp;m deck height, CR_PIN_01 flips from LDEM=PASS to SDEM=FAIL due to the +4.95&thinsp;m ridge at Az 73.0&deg;. Click <strong>10.0&thinsp;m Mast</strong> or <strong>Auto-rescue solver</strong> to restore model-invariant clearance.
         </div>
@@ -1647,22 +1662,22 @@
       { id: 'T10', utc: '2027-01-20 12:00:00', jd: '2461426.0000', sunAz: 163.1460, sunEl: -1.0764, sunR: 0.27021, sunDist: 0.986097, earthAz: 134.6298, earthEl: +2.1301, parallax: -0.2776 }
     ];
 
-    const RED_TEAM_GUARDRAILS = [
-      { code: '01', critique: 'SfS Shadow-Threshold Seam Spikes', badge: 'SFS SHADOW MASK: I < 0.005 -> LDEM FALLBACK', mech: 'Bertone et al. (2026) ASP Ceres shadow-threshold (0.005) check; routes dark seams to UNKNOWN.' },
-      { code: '02', critique: 'Planar Euclidean vs. Spherical Ray-Casting', badge: 'CURVATURE DROP: -d^2/2R + STEREOK(phi) APPLIED', mech: '3D spherical great-circle geodesics in IAU_MOON_ME (R = 1737.4 km); eliminates 140 m drop error at 22 km.' },
-      { code: '03', critique: 'Pointwise Clone Percentile Aggregation', badge: 'CLONE AGGREGATION: JOINT TRAJECTORY P01/P99', mech: 'Barker et al. (2021) 100 clones integrated per trajectory before taking P10/P50/P90 quantiles.' },
-      { code: '04', critique: 'Ridge-Top Local-Maxima Selection Bias', badge: 'SELECTION BIAS AUDIT: dz_PDS vs PGDA FILTERED', mech: 'Santorelli & Wyglinski (2026) 100 m box-filtered slope gate and >2,500 m^2 contiguous RoI filter.' },
-      { code: '05', critique: 'Albedo-Slope Degeneracy in Photoclinometry', badge: 'ALBEDO DEGENERACY: UNIFORM A0 (5-ITER CERES)', mech: 'Multi-azimuth LROC NAC coverage (>= 3 solar azimuth bins across 322 SfS images, SSIM = 0.91).' },
-      { code: '06', critique: 'Underestimation of LOLA Elevation Errors (~40%)', badge: 'UNCERTAINTY INFLATION: sigma_EFF = 1.4 x sigma_LDEM', mech: 'Applies Bertone et al. (2026) Figure 9 empirical 1.4x residual multiplier to LDEM vertical uncertainty.' },
-      { code: '07', critique: 'GMT Spline Tension Penalty (T = 0.75)', badge: 'INTERP PENALTY: +30% sigma_Z AT LDEC = 0', mech: 'Tracks +30% spline interpolation uncertainty across empty LDEC = 0 pixels in 5 m near-field.' },
-      { code: '08', critique: 'Fractional LDEC Counts in Tile Overlaps', badge: 'LDEC PROVENANCE: COSINE TAPER (0 < LDEC < 1)', mech: 'Barker et al. (2023) 64-tile cosine-taper float classification (0.0, 0 < LDEC < 1, LDEC >= 1).' },
-      { code: '09', critique: 'Point-Source vs. Limb-Darkened Solar Disc', badge: 'SOLAR DISK: FINITE r_sun=0.270 deg (MODE A + B)', mech: 'Mazarico et al. (2011) Mode A circular segment + Tong et al. (2023) Mode B limb-darkened (u=0.6) integral.' },
-      { code: '10', critique: 'Near-Field (5m) to Far-Field (20m) Seam', badge: 'HYBRID HORIZON: 5m NEAR (0-8km) + 20m FAR', mech: '3D pc_align co-registered LOLA hierarchy limits 8 km transition step to 0.32 m (< 0.0023 deg).' },
-      { code: '11', critique: '20m Grid False-Positive 590m PSR Artifact', badge: 'PSR VERIFIED AT 5m: 590m ARTIFACT REJECTED', mech: 'Rejects coarse 20m sweep artifact at 590 m; locks onto confirmed 1,125 m 5m PSR (connecting-ridge-5m).' },
-      { code: '12', critique: 'LOLA Thermal Blanket Day/Night Anomaly', badge: 'GEODETIC LOCK: PC_ALIGN + DAY/NIGHT SPLIT', mech: 'Smith et al. (2017) & Barker et al. (2021) 50-batch iterative day/night track split adjustment.' },
-      { code: '13', critique: 'Misaligned LROC NAC Bundle Frames', badge: 'NAC COVERAGE: N_AZ >= 3 BINS | SSIM FILTERED', mech: 'Wang et al. (2004) automated Structural Similarity (SSIM) outlier rejection prior to Ceres SfS.' },
-      { code: '14', critique: 'Optical LOS vs. RF Knife-Edge Diffraction', badge: 'RF LINK: ITU-R P.1812 DELTA-BULLINGTON (er=3.7)', mech: 'Models lunar regolith relative permittivity (3.7) and knife-edge diffraction at 2.58 GHz SFCG band.' },
-      { code: '15', critique: 'Binary Pass/Fail Hubris on Unmeasured Pixels', badge: 'EPISTEMIC GATE: KLEENE K3 [PASS | FAIL | UNKNOWN]', mech: '27-state Strong Kleene K3 truth table routes unmeasured reversals and out-of-footprint pins to UNKNOWN.' }
+    const GEODESY_AUDIT_CONTROLS = [
+      { code: '01', critique: 'SfS Shadow-Threshold Seam Spikes', badge: 'SfS mask I < 0.005 -> LDEM fallback', mech: 'Bertone et al. (2026) ASP Ceres shadow-threshold (0.005) check; routes dark seams to UNKNOWN.' },
+      { code: '02', critique: 'Planar Euclidean vs. Spherical Ray-Casting', badge: 'Curvature -d^2/2R + stereographic scale', mech: '3D spherical great-circle geodesics in IAU_MOON_ME (R = 1737.4 km); eliminates 140 m drop error at 22 km.' },
+      { code: '03', critique: 'Pointwise Clone Percentile Aggregation', badge: 'Joint trajectory P01/P99 aggregation', mech: 'Barker et al. (2021) 100 clones integrated per trajectory before taking P10/P50/P90 quantiles.' },
+      { code: '04', critique: 'Ridge-Top Local-Maxima Selection Bias', badge: 'PDS vs. PGDA elevation bias filter', mech: 'Santorelli & Wyglinski (2026) 100 m box-filtered slope gate and >2,500 m^2 contiguous RoI filter.' },
+      { code: '05', critique: 'Albedo-Slope Degeneracy in Photoclinometry', badge: 'Uniform A0 (5-iter Ceres solver)', mech: 'Multi-azimuth LROC NAC coverage (>= 3 solar azimuth bins across 322 SfS images, SSIM = 0.91).' },
+      { code: '06', critique: 'Underestimation of LOLA Elevation Errors (~40%)', badge: 'Error inflation: 1.4x sigma_LDEM', mech: 'Applies Bertone et al. (2026) Figure 9 empirical 1.4x residual multiplier to LDEM vertical uncertainty.' },
+      { code: '07', critique: 'GMT Spline Tension Penalty (T = 0.75)', badge: '+30% sigma_z penalty at LDEC = 0', mech: 'Tracks +30% spline interpolation uncertainty across empty LDEC = 0 pixels in 5 m near-field.' },
+      { code: '08', critique: 'Fractional LDEC Counts in Tile Overlaps', badge: 'Cosine taper (0 < LDEC < 1)', mech: 'Barker et al. (2023) 64-tile cosine-taper float classification (0.0, 0 < LDEC < 1, LDEC >= 1).' },
+      { code: '09', critique: 'Point-Source vs. Limb-Darkened Solar Disc', badge: 'Finite solar disc 0.2666 deg (Mode A/B)', mech: 'Mazarico et al. (2011) Mode A circular segment + Tong et al. (2023) Mode B limb-darkened (u=0.6) integral.' },
+      { code: '10', critique: 'Near-Field (5m) to Far-Field (20m) Seam', badge: '5 m near-field (0-8 km) + 20 m far-field', mech: '3D pc_align co-registered LOLA hierarchy limits 8 km transition step to 0.32 m (< 0.0023 deg).' },
+      { code: '11', critique: '20m Grid False-Positive 590m PSR Artifact', badge: '5 m PSR check (590 m artifact rejected)', mech: 'Rejects coarse 20m sweep artifact at 590 m; locks onto confirmed 1,125 m 5m PSR (connecting-ridge-5m).' },
+      { code: '12', critique: 'LOLA Thermal Blanket Day/Night Anomaly', badge: 'pc_align geodetic lock + day/night split', mech: 'Smith et al. (2017) & Barker et al. (2021) 50-batch iterative day/night track split adjustment.' },
+      { code: '13', critique: 'Misaligned LROC NAC Bundle Frames', badge: 'N_az >= 3 azimuth bins, SSIM filtered', mech: 'Wang et al. (2004) automated Structural Similarity (SSIM) outlier rejection prior to Ceres SfS.' },
+      { code: '14', critique: 'Optical LOS vs. RF Knife-Edge Diffraction', badge: 'ITU-R P.1812 diffraction (er = 3.7)', mech: 'Models lunar regolith relative permittivity (3.7) and knife-edge diffraction at 2.58 GHz SFCG band.' },
+      { code: '15', critique: 'Binary Pass/Fail Hubris on Unmeasured Pixels', badge: 'Kleene K3 gate (Pass / Fail / Unknown)', mech: '27-state Strong Kleene K3 truth table routes unmeasured reversals and out-of-footprint pins to UNKNOWN.' }
     ];
 
     // ============================================================================
@@ -3736,11 +3751,11 @@
       `).join('');
 
       const tbodyRedTeam = document.getElementById('tbody-redteam-matrix');
-      tbodyRedTeam.innerHTML = RED_TEAM_GUARDRAILS.map(item => `
+      tbodyRedTeam.innerHTML = GEODESY_AUDIT_CONTROLS.map(item => `
         <tr>
           <td class="mono">${item.code}</td>
           <td><strong>${item.critique}</strong></td>
-          <td><span class="status-badge badge-pass"><span class="status-dot"></span>${item.badge}</span></td>
+          <td><span class="quiet-control-tag"><span class="status-dot"></span>${item.badge}</span></td>
           <td style="white-space:normal; min-width:260px;">${item.mech}</td>
         </tr>
       `).join('');
@@ -3790,7 +3805,7 @@
           toastTitle.textContent = state.mastHeightFloat.toFixed(1) + ' m Mast Engaged -> INVARIANT_PASS (K3: TRUE)';
           toastBody.textContent = 'Elevating the mast to ' + state.mastHeightFloat.toFixed(1) + ' m depresses the Az 73.0° SDEM ridge horizon below the solar grazing threshold, reducing shadow duration below the 10.0 h limit.';
         } else {
-          toastTitle.textContent = 'Epistemic Decision Summary (K3: UNKNOWN / REVERSED)';
+          toastTitle.textContent = 'Decision summary (K3: UNKNOWN / REVERSED)';
           toastBody.textContent = 'At ' + state.mastHeightFloat.toFixed(1) + ' m height, CR_PIN_01 flips from LDEM=PASS (TRUE) to SDEM=FAIL (FALSE) due to the +4.95 m ridge at Az 73.0°, s*=620 m.';
         }
         renderAll();
@@ -3985,7 +4000,7 @@
               }
             }
           } catch (err) {
-            document.getElementById('rescue-toast-title').textContent = 'Offline / Sandboxed Browser Mode (Simulated Benchmark Active)';
+            document.getElementById('rescue-toast-title').textContent = 'Offline mode (benchmark ephemeris active)';
             document.getElementById('rescue-toast-body').textContent = 'Direct browser cross-origin fetch to ssd.jpl.nasa.gov is blocked in offline/sandboxed iframes. Retaining calibrated analytical DE421 benchmark ephemeris (10-epoch JPL Horizons RMS = 0.014°). Run scripts/build_paired_ldem_sdem.py or load a JSON bundle for empirical vectors.';
           } finally {
             btnFetchHorizons.textContent = origText;
@@ -4029,7 +4044,7 @@
         state.selectedPinId = 'CR_PIN_01';
         document.querySelectorAll('[data-pin]').forEach(b => b.classList.toggle('active', b.getAttribute('data-pin') === 'CR_PIN_01'));
         syncMastHeightUI(6.95);
-        document.getElementById('rescue-toast-title').textContent = 'Auto-Rescue Solver Complete (< 15 ms)';
+        document.getElementById('rescue-toast-title').textContent = 'Mast solver: h* = 6.0 m';
         document.getElementById('rescue-toast-body').textContent = 'Minimum Rescue Mast: h* = 6.0 m (reduces shadow to 6.0h <= 10h gate) or h* = 6.95 m (100% sunlit parity with LDEM). Alternative: Relocate 345 m NE to CR_PIN_02 Summit.';
       });
 
