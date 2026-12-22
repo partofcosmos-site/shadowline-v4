@@ -168,7 +168,7 @@ Accurate polar horizon modeling requires every elevation raster and celestial ep
   kind: table,
   caption: [*Primary NASA, Ephemeris, and Empirical Validation Datasets Used in SHADOWLINE 4.0.*],
   table(
-    columns: (auto, auto, auto, 1fr),
+    columns: (1.25fr, 1.2fr, 1.35fr, 1.9fr),
     stroke: none,
     inset: (x: 5pt, y: 4.5pt),
     align: (left, left, left, left),
@@ -234,7 +234,7 @@ When LOLA (LDEM) and LROC SfS (SDEM) disagree on horizon elevation by even $0.25
   kind: table,
   caption: [*Strong Kleene ($K_3$) Paired-DEM Decision Matrix Used in SHADOWLINE 4.0.* A site or epoch clears as PASS only when both LOLA and LROC SfS agree.],
   table(
-    columns: (auto, auto, auto, 1fr),
+    columns: (1.25fr, 1.2fr, 1.35fr, 1.9fr),
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
     align: (center, center, center, left),
