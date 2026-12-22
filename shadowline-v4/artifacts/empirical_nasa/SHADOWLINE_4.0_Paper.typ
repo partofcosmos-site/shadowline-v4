@@ -323,16 +323,16 @@ Three additional empirical 5-meter findings directly guide rover path planning:
 Every chart and table in this report comes from deterministic physics and open-source Python and browser WebGL code. Below is how each step works in plain terms, followed by the exact equation used in the solver.
 
 == 6.1 Pole-Safe Map Coordinates (Preventing 32-Bit GPU Drift)
-NASA polar maps use a South Polar Stereographic grid centered right on the South Pole ($-90^\circ$). If a browser WebGL shader uses the textbook inverse formula $\arcsin(-\cos c)$ near the pole, 32-bit floating-point rounding loses precision because $\cos c$ is almost 1. SHADOWLINE 4.0 rewrites the latitude formula using a small-angle half-sine identity so the coordinate error stays strictly below *0.22 meters* everywhere in 32-bit arithmetic:
+NASA polar maps use a South Polar Stereographic grid centered right on the South Pole ($-90^ degree$). If a browser WebGL shader uses the textbook inverse formula $arcsin(-cos c)$ near the pole, 32-bit floating-point rounding loses precision because $cos c$ is almost 1. SHADOWLINE 4.0 rewrites the latitude formula using a small-angle half-sine identity so the coordinate error stays strictly below *0.22 meters* everywhere in 32-bit arithmetic:
 $ phi = -pi / 2 + 2 arctan(rho / (2 R_M k_0)), quad rho = sqrt(x^2 + y^2) $
-where $R_M = 1737.4\text{ km}$ is the LOLA reference sphere radius and $k_0 = 1$ (tangent at the pole, matching NASA PDS South Polar GeoTIFFs).
+where $R_M = 1737.4" km"$ is the LOLA reference sphere radius and $k_0 = 1$ (tangent at the pole, matching NASA PDS South Polar GeoTIFFs).
 
 == 6.2 Matching the Moon's Two Coordinate Frames (Preventing a 663-Meter Shift)
 Lunar maps are published in the Mean Earth/Polar Axis frame (`MOON_ME`), while JPL DE440 orbital mechanics use the Principal Axis frame (`MOON_PA`). Mixing the two frames without applying the official DE440 Euler rotation shifts every South Pole coordinate by *662.9 meters* (and *875.2 meters* at the equator), which is more than enough to drop a lander off Connecting Ridge into a 19-day blackout. SHADOWLINE 4.0 applies the exact `MOON_PA` to `MOON_ME` rotation before any ray-casting begins.
 
 == 6.3 Tracing the 360-Degree Horizon on a Curved Moon
-Because the Moon has no atmosphere to bend light, the local horizon is pure geometry. Along 720 compass directions (every $0.5^\circ$), the solver marches outward in nested steps from *5 meters* (capturing nearby rocks and ridge crests) out to *300 kilometers* (capturing distant mountain ranges). At each step distance $s$ (central angle $\alpha = s / R_M$), the terrain elevation angle seen from an observer at radius $r_"obs" = R_M + h_"ground" + h_"mast"$ is:
-$ theta(s, psi) = arctan((r_"terr" cos alpha - r_"obs") / (r_"terr" sin alpha)), quad H(psi) = max_(s in (0, 300\text{ km}]) theta(s, psi) $
+Because the Moon has no atmosphere to bend light, the local horizon is pure geometry. Along 720 compass directions (every $0.5^ degree$), the solver marches outward in nested steps from *5 meters* (capturing nearby rocks and ridge crests) out to *300 kilometers* (capturing distant mountain ranges). At each step distance $s$ (central angle $alpha = s / R_M$), the terrain elevation angle seen from an observer at radius $r_"obs" = R_M + h_"ground" + h_"mast"$ is:
+$ theta(s, psi) = arctan((r_"terr" cos alpha - r_"obs") / (r_"terr" sin alpha)), quad H(psi) = max_(s in (0, 300" km"]) theta(s, psi) $
 Subtracting the lunar curvature term automatically accounts for distant mountains dropping below the spherical horizon.
 
 == 6.4 Partial Sunsets and Solar Limb Darkening
@@ -354,7 +354,7 @@ Good science separates measured data from synthetic tests. In SHADOWLINE 4.0:
 Before approving a lunar South Pole landing site or rover traverse, mission directors can run five plain-language checks directly inside the SHADOWLINE 4.0 browser studio (partofcosmos-site.github.io/shadowline-v4):
 
 1. *Dual-Map Agreement ($K_3$ Gate):* Confirm that both LOLA (PGDA 78) and LROC SfS (PGDA 104) agree on *PASS* across the primary mission window. Any *UNKNOWN* flag triggers either a mast-height upgrade or an orbital stereo recon request.
-2. *Mast-Height Recovery Margin:* Verify that the lander's solar array height (2 m for short CLPS missions, 6 m to 10 m for sustained stations) keeps the worst single continuous eclipse strictly inside the spacecraft's lithium-ion battery survival limit plus the map-disagreement margin ($\Delta E_"batt"$).
+2. *Mast-Height Recovery Margin:* Verify that the lander's solar array height (2 m for short CLPS missions, 6 m to 10 m for sustained stations) keeps the worst single continuous eclipse strictly inside the spacecraft's lithium-ion battery survival limit plus the map-disagreement margin ($Delta E_"batt"$).
 3. *100-Meter Touchdown Sensitivity Buffer:* Check illumination not only at the bullseye target, but across the entire 100-meter 3-sigma landing ellipse. As Table 3 proves, drifting 100 m off a polar crest can double the longest freeze.
 4. *DSN Parallax & Radio Overlap:* Evaluate Direct-to-Earth contact with a realistic 5-degree antenna mask across Goldstone, Madrid, and Canberra, and verify that autonomous fault recovery covers any multi-day radio silence.
 5. *5-Meter Ice-Target Verification:* Before committing a drill rover to a nearby Permanently Shadowed Region, confirm `PSR_5m = true` at 5-meter resolution so the rover never drives into a sunlit 20-meter map artifact.
