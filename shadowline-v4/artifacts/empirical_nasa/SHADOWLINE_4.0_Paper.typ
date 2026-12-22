@@ -25,7 +25,7 @@
           smallcaps[Biswas & Anand],
         )
       }
-      v(-4pt)
+      v(2pt)
       line(length: 100%, stroke: 0.35pt + rgb("#444444"))
     }
   },
@@ -83,6 +83,8 @@
 
 // Figures & Tables: captions ABOVE tables, BELOW figures, 8.2pt font
 #show figure.where(kind: table): set figure.caption(position: top)
+#show table: set par(justify: false, first-line-indent: 0em)
+#show table: set text(size: 8.3pt, hyphenate: false)
 #show figure.caption: it => {
   set text(size: 8.1pt, fill: rgb("#111111"))
   set par(leading: 0.48em, justify: true, first-line-indent: 0em)
@@ -219,7 +221,7 @@ Treating the Sun as a point source introduces artificial step cutoffs. At 1 AU, 
 Let $h = (H(psi_sun) - alpha_sun) / R_sun in [-1, 1]$ denote the normalized horizon height across the solar disk ($h <= -1$ is 100% sunlit; $h >= +1$ is 0% sunlit). For a locally level horizon, integrating $I(mu)$ over the unocculted upper circular segment $y in [h, 1]$, $x in [-sqrt(1 - y^2), +sqrt(1 - y^2)]$ yields an exact closed form:
 $ F(h; u) = ((1 - u) attach(A, br: "seg")(h) + u attach(L, br: "cap")(h)) / (pi (1 - u / 3)) $ <eq-flux>
 where the uniform-disk segment area $attach(A, br: "seg")(h)$ and spherical-cap limb integral $attach(L, br: "cap")(h)$ evaluate analytically without numerical quadrature:
-$ attach(A, br: "seg")(h) = arccos(h) - h sqrt(1 - h^2), quad attach(L, br: "cap")(h) = pi / 2 (2 / 3 - h + h^3 / 3) $ <eq-flux-parts>
+$ attach(A, br: "seg")(h) &= arccos(h) - h sqrt(1 - h^2), \ attach(L, br: "cap")(h) &= pi / 2 (2 / 3 - h + h^3 / 3) $ <eq-flux-parts>
 At $h = -1$, $A_"seg" = pi$ and $L_"cap" = 2 pi / 3$, giving $F(-1; u) = 1$; at $h = 0$, $F(0; u) = 0.5$; and at $h = +1$, $F(+1; u) = 0$. Against high-order adaptive quadrature over 1,000 test points, @eq-flux and @eq-flux-parts agree to a maximum absolute residual of $1.10 times 10^(-14)$.
 
 Because the limb is darker than the disk center, @eq-flux lags the uniform-disk curve by up to $-2.0%$ near the lower limb before crossing at $h = 0$ (@fig-de440, panel b). Over our 8,760-hour Connecting Ridge run, the annual mean absolute flux difference between $u = 0.60$ and $u = 0$ is 0.00151 at 0 m, 0.00154 at 2 m, and 0.00043 at 10 m, peaking during prolonged grazing transitions. Replacing the locally level horizon approximation with a sloped horizon ($plus.minus 15 degree$ across the $0.533 degree$ solar disk) changes $F$ by less than $2 times 10^(-5)$ in direct 2D quadrature, confirming that @eq-flux is accurate for operational power modeling.
