@@ -288,8 +288,85 @@ def make_fig5():
     plt.close(fig)
 
 
+
+
+def make_fig6():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.55), gridspec_kw={"wspace": 0.34})
+
+    masts = ["0 m\n(Ground)", "2 m\n(Lander Deck)", "10 m\n(Deployable)"]
+    ebatt_6h = [18.0, 9.0, 9.0]
+    ebatt_1h = [22.5, 12.0, 6.0]
+    pct_err = ["-20.0%", "-25.0%", "+50.0%"]
+
+    x = np.arange(len(masts))
+    w = 0.34
+    b1 = ax1.bar(x - w / 2 - 0.02, ebatt_6h, width=w, color=SLATE, alpha=0.82, label="Coarse 6-h cadence (1,460 steps)", zorder=3)
+    b2 = ax1.bar(x + w / 2 + 0.02, ebatt_1h, width=w, color=TERRACOTTA, label="Uniform 1-h cadence (8,760 steps)", zorder=3)
+
+    for rect, val in zip(b1, ebatt_6h):
+        ax1.text(rect.get_x() + rect.get_width() / 2, val + 0.45, f"{val:.1f}",
+                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#334155")
+    for rect, val in zip(b2, ebatt_1h):
+        ax1.text(rect.get_x() + rect.get_width() / 2, val + 0.45, f"{val:.1f}",
+                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=TERRACOTTA)
+
+    for xi, v6, v1, err in zip(x, ebatt_6h, ebatt_1h, pct_err):
+        ax1.text(xi, max(v6, v1) + 2.55, f"6-h bias: {err}",
+                 ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=NAVY,
+                 bbox=dict(boxstyle="round,pad=0.25", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.75), zorder=5)
+
+    ax1.set_title("(a) Cadence Aliasing: 6-h vs. 1-h Battery Margin", pad=12, loc="left")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(masts)
+    ax1.set_ylabel(r"Inter-DEM Reserve Penalty, $\Delta E_{\mathrm{batt}}$ (kWh)")
+    ax1.set_ylim(0, 29.5)
+    ax1.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
+    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D1D5DB", framealpha=0.95, fontsize=8.1)
+
+    windows = ["Summer 30 d\n(720 h)", "Annual 365 d\n(8,760 h)", "Winter 30 d\n(720 h)"]
+    sun_10m = [100.0, 93.16, 75.28]
+    dte_0 = [39.03, 43.72, 48.06]
+    dte_5 = [13.33, 15.70, 20.42]
+    dsn5_low = [0.0, 2.13, 0.0]
+    dsn5_high = [19.72, 22.66, 28.47]
+
+    x2 = np.arange(len(windows))
+    w2 = 0.25
+    r1 = ax2.bar(x2 - w2 - 0.02, sun_10m, width=w2, color=GOLD, label=r"10 m $K_3$ PASS Sun", zorder=3)
+    r2 = ax2.bar(x2, dte_0, width=w2, color=NAVY, label=r"DTE Geocenter ($0^\circ$ mask)", zorder=3)
+    r3 = ax2.bar(x2 + w2 + 0.02, dte_5, width=w2, color=TEAL, label=r"DTE Geocenter ($5^\circ$ + DSN range)", zorder=3)
+
+    yerr_low = [c - l for c, l in zip(dte_5, dsn5_low)]
+    yerr_high = [h - c for c, h in zip(dte_5, dsn5_high)]
+    ax2.errorbar(x2 + w2 + 0.02, dte_5, yerr=[yerr_low, yerr_high],
+                 fmt="none", ecolor="#111827", elinewidth=1.3, capsize=3.8, capthick=1.1, zorder=5)
+
+    for rect, val in zip(r1, sun_10m):
+        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.4, f"{val:.1f}%",
+                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#7C521B")
+    for rect, val in zip(r2, dte_0):
+        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.4, f"{val:.1f}%",
+                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=NAVY)
+    for xi, high in zip(x2 + w2 + 0.02, dsn5_high):
+        ax2.text(xi, high + 1.8, f"up to\n{high:.1f}%",
+                 ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=TEAL, linespacing=1.08)
+
+    ax2.set_title("(b) Seasonal Power vs. DTE Anti-Correlation", pad=12, loc="left")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(windows)
+    ax2.set_ylabel("Availability Fraction (%)")
+    ax2.set_ylim(0, 118)
+    ax2.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D1D5DB", framealpha=0.95, fontsize=7.8)
+
+    path = os.path.join(OUT_DIR, "fig6_cadence_aliasing_and_seasonal_dte.png")
+    fig.savefig(path)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     make_fig3()
     make_fig4()
     make_fig5()
+    make_fig6()
     print("FIGS_V2_REBUILT_OK")

@@ -43,15 +43,15 @@
 #set heading(numbering: "1.1")
 
 #show heading.where(level: 1): it => {
-  v(1.05em, weak: true)
-  block(breakable: false)[
-    #set text(size: 11.8pt, weight: "bold", fill: rgb("#141413"))
-    #set par(first-line-indent: 0pt)
-    #counter(heading).display() #h(0.4em) #it.body
-    #v(-4pt)
-    #line(length: 100%, stroke: 0.5pt + rgb("#1B365D"))
+  v(1.1em, weak: true)
+  block(sticky: true)[
+    #set text(size: 11.5pt, weight: "bold", fill: rgb("#111827"))
+    #if it.numbering != none [#counter(heading).display() #h(0.45em)]
+    #it.body
+    #v(0.25em)
+    #line(length: 100%, stroke: 0.5pt + rgb("#CBD5E1"))
   ]
-  v(0.38em, weak: true)
+  v(0.45em, weak: true)
 }
 
 #show heading.where(level: 2): it => {
@@ -65,6 +65,10 @@
 }
 
 #set math.equation(numbering: "(1)")
+#show table.cell: it => {
+  set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
+  it
+}
 
 #show figure.caption: it => {
   set text(size: 8.5pt, fill: rgb("#333333"))
@@ -190,7 +194,7 @@ NASA Planetary Data System (PDS) LOLA and LROC South Polar GeoTIFFs use a tangen
 
 In standard textbooks, the inverse latitude formula is written as $phi = arcsin(-cos c)$, where $c = 2 arctan(rho / (2 R_M k_0))$ and $rho = sqrt(x^2 + y^2)$. Very close to the South Pole ($rho << R_M$), $cos c$ approaches 1. In 32-bit floating-point arithmetic (such as browser WebGL shaders), subtracting numbers near 1 causes catastrophic cancellation and visible coordinate jitter. SHADOWLINE 4.0 eliminates this drift by expressing latitude directly in terms of the half-angle:
 $ phi = -pi / 2 + 2 arctan(rho / (2 R_M k_0)), quad lambda = "atan2"(x, y) $ <eq:stereo>
-Because $arctan(rho / (2 R_M k_0))$ remains linear and well-conditioned as $rho -> 0$, Equation @eq:stereo bounds 32-bit polar coordinate error strictly below *0.22 m* across the entire South Polar cap.
+Because $arctan(rho / (2 R_M k_0))$ remains linear and well-conditioned as $rho -> 0$, @eq:stereo bounds 32-bit polar coordinate error strictly below *0.22 m* across the entire South Polar cap.
 
 == Reconciling DE440 `MOON_PA` and `MOON_ME` Coordinate Frames
 
@@ -215,7 +219,7 @@ At ground arc distance $s$ (central angle $alpha = s / R_M$), a terrain sample o
 $ theta(s, psi) = arctan((r_"terr"(s, psi) cos alpha - r_"obs") / (r_"terr"(s, psi) sin alpha)) $ <eq:horiz>
 The local horizon mask along azimuth $psi$ is the maximum obstruction angle over the full search range:
 $ H(psi) = max_(s in (0, 300 " km"]) theta(s, psi) $ <eq:hmax>
-Using Equation @eq:horiz rather than a flat-plane approximation automatically includes lunar curvature, ensuring that distant mountains drop below the spherical horizon by the exact geometric amount ($approx s^2 / (2 R_M)$ at moderate range, exact at 300 km).
+Using @eq:horiz rather than a flat-plane approximation automatically includes lunar curvature, ensuring that distant mountains drop below the spherical horizon by the exact geometric amount ($approx s^2 / (2 R_M)$ at moderate range, exact at 300 km).
 
 == Closed-Form Linear Limb-Darkened Solar Flux Integration
 
@@ -302,6 +306,43 @@ Three engineering conclusions stand out immediately from Table 3 and Figure 4:
 // ============================
 // SECTION 5: DTE & DSN PARALLAX
 // ============================
+
+=== Cadence Aliasing Audit and Winter Rim-Grazing Ambiguity Peak
+
+A subtle methodological pitfall in polar illumination studies is stepping celestial ephemerides at coarse 6-hour intervals (1,460 steps/year) rather than uniform 1-hour intervals (8,760 steps/year). Comparing our live DE440 6-hour run against our uniform 1-hour run across the identical 365-day cycle reveals three quantitative aliasing distortions (Figure 6a and Table 4):
+
+1. *Understated Low-Mast Battery Margins:* At 0 m and 2 m mast heights, 6-hour stepping blurs eclipse onset and exit boundaries, understating the inter-DEM battery reserve penalty $Delta E_"batt"$ by *20.0%* (18.0 kWh vs. 22.5 kWh at 0 m) and *25.0%* (9.0 kWh vs. 12.0 kWh at 2 m), while inflating Monte Carlo $plus.minus 1 sigma$ dispersion by 2.7x (0.30% vs. 0.11% at 0 m).
+2. *Overstated High-Mast Margin:* At 10 m, 6-hour quantization rounds a 4-hour inter-DEM eclipse difference up to a 6-hour discrete step, overstating $Delta E_"batt"$ by *+50.0%* (9.0 kWh vs. 6.0 kWh).
+3. *Non-Monotonic Winter Rim-Grazing Ambiguity:* Across the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambiguity does not decline monotonically with mast height. Instead, it *peaks at 7.36% (53 h) on a 2 m lander deck* (higher than 5.28% / 38 h at 0 m) before falling to 3.33% (24 h) at 10 m. At 2 m elevation, the winter Sun grazes directly along the meter-scale rim crest where LOLA interpolation and LROC SfS diverge most sharply; only a 10 m mast lifts the array cleanly above that noisy horizon band, raising guaranteed winter $K_3$ PASS sunlight from 37.08% (0 m) and 49.31% (2 m) to *75.28%* (10 m).
+
+#figure(
+  placement: auto,
+  table(
+    columns: (1.25fr, 0.85fr, 0.85fr, 0.95fr, 0.85fr, 0.95fr),
+    stroke: none,
+    inset: (x: 5pt, y: 4.5pt),
+    align: (left, right, right, right, right, right),
+    table.hline(stroke: 1pt + rgb("#111827")),
+    table.header(
+      [*Audit Case / Mast*], [*Step*], [*$K_3$ PASS*], [*$K_3$ UNK*], [*Max Dark*], [*$Delta E_"batt"$*]
+    ),
+    table.hline(stroke: 0.6pt + rgb("#475569")),
+    [Annual 0 m (Coarse)], [6 h], [79.04%], [2.40% (210 h)], [402.0 h], [18.0 kWh (-20%)],
+    [Annual 0 m (Uniform)], [1 h], [79.08%], [2.43% (213 h)], [405.0 h], [22.5 kWh (ref)],
+    [Annual 2 m (Coarse)], [6 h], [83.63%], [1.58% (138 h)], [216.0 h], [9.0 kWh (-25%)],
+    [Annual 2 m (Uniform)], [1 h], [83.78%], [1.53% (134 h)], [214.0 h], [12.0 kWh (ref)],
+    [Annual 10 m (Coarse)], [6 h], [93.15%], [0.62% (54 h)], [138.0 h], [9.0 kWh (+50%)],
+    [Annual 10 m (Uniform)], [1 h], [93.16%], [0.63% (55 h)], [138.0 h], [6.0 kWh (ref)],
+    table.hline(stroke: 0.4pt + rgb("#CBD5E1")),
+    [Winter 30 d, 0 m], [1 h], [37.08%], [5.28% (38 h)], [405.0 h], [22.5 kWh],
+    [Winter 30 d, 2 m], [1 h], [49.31%], [*7.36% (53 h)*], [214.0 h], [12.0 kWh],
+    [Winter 30 d, 10 m], [1 h], [*75.28%*], [3.33% (24 h)], [138.0 h], [6.0 kWh],
+    table.hline(stroke: 1pt + rgb("#111827")),
+  ),
+  caption: [*Cadence Aliasing (6-Hour vs. 1-Hour DE440) and Deep-Winter Multi-Mast Ambiguity Breakdown.* Coarse 6-hour stepping distorts battery reserve penalties by -25% to +50%, while deep-winter rim grazing produces a non-monotonic $K_3$ UNKNOWN peak (7.36%) at 2 m mast height.],
+)
+
+
 = Direct-to-Earth Communications and DSN Topocentric Parallax
 
 Continuous solar power is insufficient if a lander cannot downlink science data or receive fault-recovery commands. Because Earth sits near the lunar South Pole horizon and traces a monthly optical-libration oval of roughly ±7.9° in longitude and ±6.7° in latitude, Earth repeatedly dips behind local crater walls. Furthermore, NASA's three Deep Space Network (DSN) complexes (Goldstone, Madrid, and Canberra) are separated across Earth's 12,742 km diameter. As seen from the Moon, this baseline introduces up to 0.95° of topocentric parallax, meaning that geocenter-only visibility calculations misstate true ground-station contact windows.
@@ -331,6 +372,16 @@ The operational constraint is severe. Under a 0° mask, simultaneous sunlight an
 // ============================
 // SECTION 6: EMPIRICAL 5m VALIDATION
 // ============================
+
+Comparing seasonal synodic windows exposes a fundamental *power-versus-communications anti-correlation* at the lunar South Pole (Figure 6b). Because Earth's selenographic declination swings opposite to the Sun's across the solstices, Earth rises higher above the Connecting Ridge horizon during southern winter (48.06% geocenter DTE at a 0 deg mask; 20.42% at 5 deg) than during southern summer (39.03% at 0 deg; 13.33% at 5 deg). Under a realistic 5 deg operational antenna mask, the DSN topocentric parallax spread drops all the way to *0.00%* for at least one northern-hemisphere complex during both 30-day solstice windows (0.00% to 19.72% in summer; 0.00% to 28.47% in winter), proving that single-complex or geocenter-only link budgets can miss month-long ground-station blackouts.
+
+#figure(
+  placement: auto,
+  image("figures_v2/fig6_cadence_aliasing_and_seasonal_dte.png", width: 100%),
+  caption: [*Cadence Aliasing Bias and Seasonal Power-vs-DTE Anti-Correlation.* Left: Coarse 6-hour ephemeris stepping distorts inter-DEM battery reserve penalties by -20% to +50% relative to uniform 1-hour DE440 integration. Right: Guaranteed 10 m $K_3$ sunlight falls from 100.0% in summer to 75.3% in winter while DTE radio uptime rises, with DSN parallax error bars reaching 0.0% at both solstices under a 5 deg antenna mask.],
+)
+
+
 = Empirical 5-Meter Validation, Surface Roughness, and PSR Verification
 
 Regional 20 m to 240 m elevation models portray Connecting Ridge as a smooth, forgiving crest. To test SHADOWLINE 4.0 against measured high-resolution surface ground truth, we cross-checked our methodology against the empirical 5 m/pixel Connecting Ridge benchmark dataset centered at 89.439° S, 222.856° E (Coyan et al., 2025 / TerraNova Robotics, 2025). Table 5 documents the sharp illumination cliff created by a 100-meter touchdown scatter.
