@@ -98,7 +98,7 @@
   block(width: 100%)[
     #set par(first-line-indent: 0em)
     #align(left, text(size: 7.8pt, style: "italic", fill: rgb("#444444"))[
-      Preprint --- NASA Space Apps Challenge 2026 | December 2026
+      Preprint | NASA Space Apps Challenge 2026 | December 2026
     ])
     #v(0.45em)
     #align(center)[
@@ -119,9 +119,9 @@
         #v(0.2em)
         #set text(size: 8.4pt)
         #set par(justify: true, leading: 0.50em, first-line-indent: 0em)
-        Near the lunar South Pole, the Moon's $1.54 degree$ axial obliquity keeps solar elevation within $2.13 degree$ of the local horizon. Under this grazing geometry, a vertical elevation error $sigma_z$ at range $s$ shifts the computed horizon by $delta theta approx sigma_z / s$: a 0.5 m error 50 m from a lander shifts the horizon by $0.57 degree$, exceeding the Sun's $0.533 degree$ angular diameter. Most landing-site illumination studies still evaluate a single digital elevation model (DEM) as ground truth and frequently sample short summer windows or 6-hour steps. We present SHADOWLINE 4.0, an open, deterministic modeling pipeline that pairs two 5 m/pixel NASA South Pole DEMs---Lunar Orbiter Laser Altimeter (LOLA) altimetry (NASA GSFC PGDA Product 78; Barker et al. 2021) and Lunar Reconnaissance Orbiter Camera Narrow Angle Camera (LROC NAC) Shape-from-Shading topography (NASA GSFC PGDA Product 104 / Zenodo 17954508; Bertone et al. 2026)---under Strong Kleene three-valued logic ($K_3$: PASS, FAIL, UNKNOWN) alongside Monte Carlo elevation perturbation. We derive pole-safe South Polar Stereographic inverse equations avoiding IEEE-754 float32 polar cancellation ($< 0.22$ m vs. $approx 600$ m naive drift), apply the exact DE440 `MOON_PA` to `MOON_ME` rotation ($attach(R, br: x)(-0.2785'') attach(R, br: y)(-78.6944'') attach(R, br: z)(-67.8526'')$, removing a 662.9 m polar offset), march nested 5 m to 300 km spherical-geodesic rays, and verify an exact closed-form linear limb-darkened occultation integral to a residual of $1.10 times 10^(-14)$. Across 8,760 hourly live SHA-256-verified NASA JPL Horizons DE440 epochs at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km), annual sunlit fractions are 80.22% (LDEM) and $80.37% plus.minus 0.11%$ (SDEM) at 0 m, 84.44% and $84.65% plus.minus 0.10%$ at 2 m, and 93.71% and $93.24% plus.minus 0.07%$ at 10 m. Raising a mast from 0 m to 10 m reduces the worst eclipse from 405.0 h to 138.0 h ($K_3$), lowers inter-DEM battery reserve penalty from 22.5 kWh to 6.0 kWh (1.5 kW), and drops 300 W winter hibernation battery mass (150 Wh/kg, 80% DoD) from 1,013 kg to 345 kg. Coarse 6-hour stepping biases reserve penalties by $-25%$ to $+50%$, while winter rim grazing produces a non-monotonic $K_3$ UNKNOWN peak of 7.36% (53 h) at 2 m. Direct-to-Earth (DTE) visibility across Deep Space Network (DSN) parallax spans 39.19% to 48.26% ($0 degree$ mask) and 2.13% to 22.66% ($5 degree$ mask, blackouts up to 562.0 h), showing a seasonal power-versus-DTE anti-correlation. Empirical 5 m Connecting Ridge ground truth confirms a 100 m northwest illumination cliff (89.86% to 50.38%), $+15.9%$ higher roughness in SfS than LOLA, refutation of a 20 m PSR artifact at 590 m, and two reachable micro-PSRs at 1,125 m and 1,432 m.
+        Near the lunar South Pole, the Moon's $1.54 degree$ axial obliquity keeps solar elevation within $2.13 degree$ of the local horizon. Under this grazing geometry, a vertical elevation error $sigma_z$ at range $s$ shifts the computed horizon by $delta theta approx sigma_z / s$: a 0.5 m error 50 m from a lander shifts the horizon by $0.57 degree$, exceeding the Sun's $0.533 degree$ angular diameter. Most landing-site illumination studies still evaluate a single digital elevation model (DEM) as ground truth and frequently sample short summer windows or 6-hour steps. We present SHADOWLINE 4.0, an open, deterministic modeling pipeline that pairs two 5 m/pixel NASA South Pole DEMs: Lunar Orbiter Laser Altimeter (LOLA) altimetry (NASA GSFC PGDA Product 78; Barker et al. 2021) and Lunar Reconnaissance Orbiter Camera Narrow Angle Camera (LROC NAC) Shape-from-Shading topography (NASA GSFC PGDA Product 104 / Zenodo 17954508; Bertone et al. 2026), under Strong Kleene three-valued logic ($K_3$: PASS, FAIL, UNKNOWN) alongside Monte Carlo elevation perturbation. We derive pole-safe South Polar Stereographic inverse equations avoiding IEEE-754 float32 polar cancellation ($< 0.22$ m vs. $approx 600$ m naive drift), apply the exact DE440 `MOON_PA` to `MOON_ME` rotation ($attach(R, br: x)(-0.2785'') attach(R, br: y)(-78.6944'') attach(R, br: z)(-67.8526'')$, removing a 662.9 m polar offset), march nested 5 m to 300 km spherical-geodesic rays, and verify an exact closed-form linear limb-darkened occultation integral to a residual of $1.10 times 10^(-14)$. Across 8,760 hourly live SHA-256-verified NASA JPL Horizons DE440 epochs at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km), annual sunlit fractions are 80.22% (LDEM) and $80.37% plus.minus 0.11%$ (SDEM) at 0 m, 84.44% and $84.65% plus.minus 0.10%$ at 2 m, and 93.71% and $93.24% plus.minus 0.07%$ at 10 m. Raising a mast from 0 m to 10 m reduces the worst eclipse from 405.0 h to 138.0 h ($K_3$), lowers inter-DEM battery reserve penalty from 22.5 kWh to 6.0 kWh (1.5 kW), and drops 300 W winter hibernation battery mass (150 Wh/kg, 80% DoD) from 1,013 kg to 345 kg. Coarse 6-hour stepping biases reserve penalties by $-25%$ to $+50%$, while winter rim grazing produces a non-monotonic $K_3$ UNKNOWN peak of 7.36% (53 h) at 2 m. Direct-to-Earth (DTE) visibility across Deep Space Network (DSN) parallax spans 39.19% to 48.26% ($0 degree$ mask) and 2.13% to 22.66% ($5 degree$ mask, blackouts up to 562.0 h), showing a seasonal power-versus-DTE anti-correlation. Empirical 5 m Connecting Ridge ground truth confirms a 100 m northwest illumination cliff (89.86% to 50.38%), $+15.9%$ higher roughness in SfS than LOLA, refutation of a 20 m PSR artifact at 590 m, and two reachable micro-PSRs at 1,125 m and 1,432 m.
         #v(0.35em)
-        #text(size: 8.1pt)[_Keywords:_ Lunar South Pole --- Digital Elevation Models --- LOLA --- LROC NAC Shape-from-Shading --- JPL Horizons DE440 --- Kleene Three-Valued Logic --- Connecting Ridge]
+        #text(size: 8.1pt)[_Keywords:_ Lunar South Pole; Digital Elevation Models; LOLA; LROC NAC Shape-from-Shading; JPL Horizons DE440; Kleene Three-Valued Logic; Connecting Ridge]
       ]
     ]
     #v(0.5em)
@@ -145,37 +145,17 @@ Existing landing-site studies commonly leave three operational blind spots: eval
 
 Horizon ray-marching requires every elevation raster and ephemeris vector to share an identical reference sphere, map projection, and body-fixed coordinate frame. @tab-data summarizes the primary NASA and empirical datasets integrated into our pipeline, and @fig-context locates the South Polar exploration zone and Connecting Ridge crest.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    grid(
-      columns: (1fr, 1fr),
-      gutter: 10pt,
-      [
-        #align(center, text(size: 8.2pt)[(a) Lunar South Pole regional overview (LRO/LOLA)])
-        #v(2pt)
-        #image("nasa_south_pole_overview.jpg", width: 100%)
-      ],
-      [
-        #align(center, text(size: 8.2pt)[(b) Connecting Ridge and de Gerlache rim sector])
-        #v(2pt)
-        #image("nasa_connecting_ridge_context.jpg", width: 100%)
-      ]
-    ),
+  image("figures_v2/fig1_nasa_orbital_context.png", width: 96%),
     caption: [Orbital context of the lunar South Pole and Connecting Ridge. Public-domain NASA GSFC Scientific Visualization Studio (SVS 5013) LOLA elevation plates locating the South Polar exploration zone and the Connecting Ridge crest between Shackleton and de Gerlache craters.]
-  )
 ) <fig-context>
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    table(
+  table(
       columns: (1.25fr, 1.05fr, 1.35fr, 1.65fr),
       stroke: none,
       inset: (x: 5pt, y: 4pt),
@@ -193,7 +173,6 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
     caption: [Primary NASA, ephemeris, and empirical validation datasets used in SHADOWLINE 4.0.]
-  )
 ) <tab-data>
 
 == Numerical Conditioning of South Polar Stereographic Mapping
@@ -222,15 +201,11 @@ The horizon profile along azimuth $psi$ is the maximum obstruction angle over th
 $ H(psi) = max_(s in (0, 300 "km"]) theta(s, psi) $ <eq-hmax>
 Evaluating @eq-horiz and @eq-hmax rather than a flat-plane tangent incorporates lunar curvature directly, dropping distant terrain by approximately $s^2 / (2 R_M)$ at moderate range and exactly at 300 km.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    image("nasa_sfs_vs_lola_plate.jpg", width: 92%),
+  image("figures_v2/fig2_nasa_pgda104_ldem_sdem.png", width: 92%),
     caption: [Direct comparison of paired 5 m/pixel NASA elevation products. NASA GSFC PGDA Product 104 plate (Bertone et al. 2026) comparing LOLA laser altimetry (LDEM, left) against LROC NAC Shape-from-Shading (SDEM, right). Optical shading recovers meter-scale ridges and small crater rims inside the interpolation gaps between LOLA laser tracks.]
-  )
 ) <fig-sfs-plate>
 
 Differentiating @eq-horiz with respect to terrain height $h_"terr"$ at small grazing angles yields the first-order horizon angular sensitivity to vertical DEM error $sigma_z$:
@@ -281,24 +256,17 @@ Evaluating @eq-batt makes elevation disagreement an explicit energy and mass bud
 
 We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides for Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km) directly from NASA JPL Horizons DE440/DE441 (SHA-256 manifests: `s1: 3d7e4ee3`, `s2: db8b268f`, `e1: 3f70a48d`, `e2: 10c1ccb7`), together with dedicated 720-hour summer and winter solstice windows. @fig-de440 illustrates the grazing synodic solar track against paired LOLA and LROC SfS horizons alongside the closed-form limb-darkening curve, and @tab-annual and @fig-tradeoff report annual sunlit fractions, $K_3$ uncertainty rates, worst continuous eclipses, and 1.5 kW inter-DEM battery penalties across 0 m, 2 m, and 10 m masts.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    image("figures_v2/fig3_de440_and_limb_darkening.png", width: 96%),
+  image("figures_v2/fig3_de440_and_limb_darkening.png", width: 96%),
     caption: [Live JPL Horizons DE440 ephemeris dynamics and limb-darkened occultation curve. Left: Grazing synodic solar elevation tracks against paired LOLA (LDEM) and LROC SfS (SDEM) horizons at Connecting Ridge. Right: Exact closed-form linear limb-darkening ($u = 0.60$) versus uniform solar disk ($u = 0$), verified to a residual of $1.10 times 10^(-14)$.]
-  )
 ) <fig-de440>
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    table(
+  table(
       columns: (1.45fr, 0.85fr, 1.50fr, 1.40fr, 0.85fr, 0.80fr, 0.85fr, 0.95fr),
       stroke: none,
       inset: (x: 4pt, y: 3.8pt),
@@ -316,22 +284,17 @@ We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides fo
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
     caption: [Full-year (8,760 h) and seasonal (720 h) illumination, $K_3$ uncertainty, and battery margin audit at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km).]
-  )
 ) <tab-annual>
 
 At ground level (0 m), Connecting Ridge stays sunlit for 80.22% of the year in LOLA and $80.37% plus.minus 0.11%$ in LROC SfS, but guaranteed $K_3$ PASS sunlight drops to 79.08%, leaving 2.43% of the year (213 h) in inter-DEM conflict. The longest continuous freeze reaches 405 h (16.9 days), with a 15-hour discrepancy between LOLA (405 h) and SfS (390 h) that adds 22.5 kWh of reserve penalty at a 1.5 kW load.
 
 Raising the solar array to a 2 m lander deck lifts $K_3$ PASS availability to 83.78%, cuts the worst eclipse nearly in half to 214 h (8.9 days), and lowers the inter-DEM reserve penalty to 12.0 kWh. Deploying a 10 m mast clears the surrounding local ridge clutter predicted by @eq-sens, pushing guaranteed annual sunlight to 93.16%, shrinking $K_3$ UNKNOWN ambiguity to 0.63% (55 h/year), and capping the worst eclipse at 138 h (5.8 days) with only 6.0 kWh of inter-DEM margin.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    image("figures_v2/fig4_annual_k3_and_battery_trade.png", width: 96%),
-    caption: [Annual $K_3$ illumination, ambiguity, and worst-case eclipse trade-off. Left: Paired LOLA, LROC SfS ($\pm 1\sigma$), and guaranteed $K_3$ PASS annual sunlit fractions at 0 m, 2 m, and 10 m masts. Right: Worst continuous $K_3$ eclipse duration and inter-DEM battery reserve penalty ($\Delta E_{\mathrm{batt}}$ at 1.5 kW).]
-  )
+  image("figures_v2/fig4_annual_k3_and_battery_trade.png", width: 96%),
+    caption: [Annual $K_3$ illumination, ambiguity, and worst-case eclipse trade-off. Left: Paired LOLA, LROC SfS ($plus.minus 1 sigma$), and guaranteed $K_3$ PASS annual sunlit fractions at 0 m, 2 m, and 10 m masts. Right: Worst continuous $K_3$ eclipse duration and inter-DEM battery reserve penalty ($Delta E_"batt"$ at 1.5 kW).]
 ) <fig-tradeoff>
 
 == Cadence Aliasing and Winter Rim-Grazing Ambiguity
@@ -340,13 +303,10 @@ Stepping ephemerides at coarse 6-hour intervals (1,460 steps/year) instead of un
 
 In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambiguity is non-monotonic with mast height (@tab-cadence). Rather than declining smoothly, disagreement peaks at 7.36% (53 h) on a 2 m deck, exceeding 5.28% (38 h) at 0 m before falling to 3.33% (24 h) at 10 m. At 2 m, the winter Sun grazes directly across the near-field ridge crest where $sigma_z / s$ in @eq-sens is largest; only a 10 m mast clears that band, raising guaranteed winter $K_3$ PASS sunlight from 37.08% (0 m) and 49.31% (2 m) to 75.28% (10 m).
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    table(
+  table(
       columns: (1.65fr, 0.55fr, 0.90fr, 1.15fr, 0.95fr, 1.35fr),
       stroke: none,
       inset: (x: 4.5pt, y: 3.8pt),
@@ -369,7 +329,6 @@ In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambigu
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
     caption: [Cadence aliasing (6-hour vs. 1-hour DE440) and deep-winter multi-mast ambiguity breakdown. Coarse 6-hour stepping biases battery reserve penalties by $-25%$ to $+50%$, while winter rim grazing produces a non-monotonic $K_3$ UNKNOWN peak (7.36%) at 2 m.]
-  )
 ) <tab-cadence>
 
 == Radiative Equilibrium Thermal Environment and Battery Mass
@@ -380,15 +339,12 @@ For a space-qualified lithium-ion pack with specific energy $epsilon_"pack" = 15
 
 = Direct-to-Earth Communications and DSN Parallax
 
-Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_plus.circle = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_plus.circle / d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
+Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_earth = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_earth / d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    table(
+  table(
       columns: (1.55fr, 0.95fr, 1.35fr, 1.15fr, 1.15fr),
       stroke: none,
       inset: (x: 4.5pt, y: 3.8pt),
@@ -403,22 +359,17 @@ Power alone does not sustain surface operations without telemetry downlink and f
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
     caption: [Full-year (8,760 h) Direct-to-Earth radio uptime, DSN parallax spread, and simultaneous Sun + Radio availability at Connecting Ridge.]
-  )
 ) <tab-dte>
 
 @tab-dte summarizes our 8,760-hour DTE audit at Connecting Ridge under an idealized $0 degree$ geometric mask and a realistic $5 degree$ operational antenna mask needed to suppress regolith multipath. Under a $0 degree$ mask, simultaneous sunlight and DTE occur 40.50% of the year, with blackouts up to 374.0 h (15.6 days). Enforcing a $5 degree$ mask drops simultaneous Sun + DTE $K_3$ availability to 14.91%, spreads DSN station uptime from 2.13% to 22.66%, and lengthens the worst radio blackout to 562.0 h (23.4 days).
 
 Seasonal synodic windows show a direct power-versus-communications anti-correlation (@fig-aliasing, panel b). Because Earth's selenographic declination swings opposite to the Sun's across the solstices, Earth sits higher above Connecting Ridge in southern winter (48.06% geocenter DTE at $0 degree$; 20.42% at $5 degree$) than in southern summer (39.03% at $0 degree$; 13.33% at $5 degree$). Under a $5 degree$ mask, northern DSN complexes drop to 0.00% uptime across both 30-day solstice windows (0.00% to 19.72% in summer; 0.00% to 28.47% in winter). Geocenter-only link budgets miss these month-long station outages, making either three-week onboard fault autonomy or a polar orbital relay (such as NASA's LunaNet) necessary.
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    image("figures_v2/fig6_cadence_aliasing_and_seasonal_dte.png", width: 96%),
+  image("figures_v2/fig6_cadence_aliasing_and_seasonal_dte.png", width: 96%),
     caption: [Cadence aliasing bias and seasonal power-versus-DTE anti-correlation. Left: Coarse 6-hour stepping biases inter-DEM battery reserve penalties by $-20%$ to $+50%$ relative to 1-hour DE440 runs. Right: Guaranteed 10 m $K_3$ sunlight falls from 100.0% in summer to 75.3% in winter while DTE uptime rises, with DSN parallax bars reaching 0.0% at both solstices under a $5 degree$ mask.]
-  )
 ) <fig-aliasing>
 
 = Empirical 5-Meter Validation and Literature Comparison
@@ -448,15 +399,11 @@ Drifting 100 m northwest drops surface elevation by 4.61 m, cutting 2 m sunlight
 
 Across the 9 km#super[2] survey domain, 5 m LROC SfS measures an RMS roughness of $S(5 "m") = 0.277$ m (Hurst exponent $H = 0.845$) compared to $S(5 "m") = 0.239$ m ($H = 0.854$) in 5 m LOLA altimetry, a $+15.9%$ roughness deficit in interpolated laser altimetry. In addition, a candidate PSR mapped at 20 m/pixel 590 m from the crest ($89.4209 degree$ S, $223.5772 degree$ E) is refuted at 5 m/pixel (`PSR_5m = false`, shadow-persistence ratio `PRO = 0.4475`). True 5 m PSRs occupy 0.05345 km#super[2] (0.594% of the domain), confirming two reachable cold traps at $89.4759 degree$ S, $223.2799 degree$ E (1,125 m from crest, `PRO_5m = 0.3679`) and $89.4844 degree$ S, $221.4479 degree$ E (1,432 m from crest, `PRO_5m = 0.6614`).
 
-#place(
-  top + center,
+#figure(
+  placement: top,
   scope: "parent",
-  float: true,
-  clearance: 1.0em,
-  figure(
-    image("figures_v2/fig5_empirical_5m_connecting_ridge.png", width: 96%),
+  image("figures_v2/fig5_empirical_5m_connecting_ridge.png", width: 96%),
     caption: [Empirical 5 m/pixel Connecting Ridge validation. Left: Illumination and worst-eclipse drop-off across a 100 m touchdown scatter ($-4.61$ m northwest drop). Right: 5 m PSR verification refuting the 20 m artifact at 590 m while confirming reachable micro-PSR cold traps at 1,125 m and 1,432 m.]
-  )
 ) <fig-empirical>
 
 == Quantitative Comparison Against Prior South Pole Studies
