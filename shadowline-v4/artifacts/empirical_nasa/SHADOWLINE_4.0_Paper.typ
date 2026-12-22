@@ -129,7 +129,7 @@ Laser altimetry from Kaguya (SELENE) and NASA's Lunar Orbiter Laser Altimeter (L
 
 To recover meter-scale topography inside those LOLA interpolation gaps, planetary cartographers introduced multiview optical Shape-from-Shading (SfS) tied to LOLA control networks (Alexandrov & Beyer, 2018; Hemmi et al., 2025; Bertone et al., 2026). NASA GSFC PGDA Product 104 (Bertone et al., 2026; Zenodo 10.5281/zenodo.17954508) provides 5 m/pixel LROC NAC SfS mosaics across Artemis candidate regions. While SfS restores fine local slopes, it remains tied to an a priori LOLA geodetic frame and can retain low-frequency photometric drift. Neither elevation product is exact.
 
-In October 2024, NASA narrowed its Artemis III shortlist from 13 regions to 9, removing Connecting Ridge from the immediate Artemis III downselection. Connecting Ridge (linking Shackleton and de Gerlache craters near $89.45 degree$ S, $222.69 degree$ E, elevation 2.042 km) remains the primary inter-comparison benchmark in polar illumination literature (De Rosa et al., 2012; Gläser et al., 2018; Barker et al., 2021) and a candidate for sustained Artemis IV+ surface power infrastructure.
+In October 2024, NASA narrowed its Artemis III shortlist from 13 regions to 9, removing Connecting Ridge from the immediate Artemis III downselection. Connecting Ridge (linking Shackleton and de Gerlache craters near $89.45 degree$ S, $222.69 degree$ E, elevation 2.042 km; @fig-context) remains the primary inter-comparison benchmark in polar illumination literature (De Rosa et al., 2012; Gläser et al., 2018; Barker et al., 2021) and a candidate for sustained Artemis IV+ surface power infrastructure.
 
 Existing landing-site studies commonly exhibit three limitations: single-DEM evaluation hides meter-scale conflicts between laser altimetry and optical SfS; short summer snapshots or 6-hour time steps alias eclipse transitions and misstate winter battery mass; and reporting sunlight without simultaneous Direct-to-Earth (DTE) radio visibility, Deep Space Network (DSN) topocentric parallax, and 100 m touchdown scatter understates operational communication blackouts. SHADOWLINE 4.0 addresses all three in a single deterministic, open-source codebase by pairing LOLA (PGDA 78) and LROC NAC SfS (PGDA 104) under Strong Kleene three-valued logic ($K_3$), integrating 8,760 hourly live JPL Horizons DE440 epochs, and cross-checking against empirical 5 m Connecting Ridge ground truth (Coyan et al., 2025).
 
@@ -141,7 +141,7 @@ Existing landing-site studies commonly exhibit three limitations: single-DEM eva
 
 = Data Sources and Geodetic Frame Alignment
 
-Horizon ray-marching requires every elevation raster and ephemeris vector to share an identical reference sphere, map projection, and body-fixed coordinate frame. @tab-datasets lists the primary NASA and empirical datasets integrated into SHADOWLINE 4.0.
+Horizon ray-marching requires every elevation raster and ephemeris vector to share an identical reference sphere, map projection, and body-fixed coordinate frame. @tab-datasets lists the primary NASA and empirical datasets integrated into SHADOWLINE 4.0, and @fig-pgda104 compares the paired 5 m/pixel LOLA LDEM and LROC NAC SfS terrain models.
 
 #figure(
   placement: auto,
@@ -195,7 +195,7 @@ At ground arc distance $s$ (central angle $alpha = s / R_M$), a terrain sample a
 $ theta(s, psi) = arctan((r_"terr"(s, psi) cos alpha - r_"obs") / (r_"terr"(s, psi) sin alpha)) $ <eq-horiz>
 The horizon profile along azimuth $psi$ is the maximum obstruction angle over the search range:
 $ H(psi) = max_(s in (0, 300" km"]) theta(s, psi) $ <eq-mask>
-Using @eq-horiz rather than a flat-plane tangent includes lunar curvature directly, dropping distant terrain by $approx s^2 / (2 R_M)$ at moderate range and exactly at 300 km.
+Evaluating @eq-horiz and @eq-mask rather than a flat-plane tangent includes lunar curvature directly, dropping distant terrain by $approx s^2 / (2 R_M)$ at moderate range and exactly at 300 km.
 
 Differentiating @eq-horiz with respect to terrain height $h_"terr"$ at small grazing angles yields the first-order horizon angular sensitivity to vertical DEM error $sigma_z$:
 $ delta theta(s) approx sigma_z / s $ <eq-sens>
@@ -203,7 +203,7 @@ $ delta theta(s) approx sigma_z / s $ <eq-sens>
 
 == Exact Closed-Form Linear Limb-Darkened Solar Flux Integration
 
-Treating the Sun as a point source introduces artificial step cutoffs. At 1 AU, the solar disk spans angular radius $R_sun approx 0.2666 degree$ (diameter $0.533 degree$) and brightens toward disk center according to linear limb darkening $I(mu) = I_0 (1 - u + u mu)$, where $mu = sqrt(1 - (r / R_sun)^2)$ and $u = 0.6$ for broadband photovoltaic response.
+Treating the Sun as a point source introduces artificial step cutoffs. At 1 AU, the solar disk spans angular radius $R_sun approx 0.2666 degree$ (diameter $0.533 degree$) and brightens toward disk center according to linear limb darkening $I(mu) = I_0 (1 - u + u mu)$, where $mu = sqrt(1 - (r / R_sun)^2)$ and $u = 0.6$ for broadband photovoltaic response (Neckel & Labs, 1994).
 
 Let $h = (H(psi_sun) - alpha_sun) / R_sun in [-1, 1]$ denote the normalized horizon height across the solar disk ($h <= -1$ is 100% sunlit; $h >= +1$ is 0% sunlit). For a locally level horizon, integrating $I(mu)$ over the unocculted upper circular segment $y in [h, 1]$, $x in [-sqrt(1 - y^2), +sqrt(1 - y^2)]$ yields an exact closed form:
 $ F(h; u) = ((1 - u) A_"seg"(h) + u L_"cap"(h)) / (pi (1 - u/3)) $ <eq-limb>
@@ -215,7 +215,7 @@ In our empirical Connecting Ridge DE440 runs, replacing a uniform disk ($u = 0$)
 
 == Strong Kleene Three-Valued Logic ($K_3$) and Uncertainty Propagation
 
-When LOLA (LDEM) and LROC SfS (SDEM) disagree on horizon elevation by $0.25 degree$, one model predicts sunlight while the other predicts eclipse. SHADOWLINE 4.0 maps each DEM's evaluation at epoch $t$ into a Kleene state in ${T, U, F}$ ($T$ = PASS, $F$ = FAIL, $U$ = UNKNOWN) after Monte Carlo vertical perturbations scaled by DEM error estimates. In Strong Kleene conjunction ($S_"K3" = S_"LDEM" and_"K3" S_"SDEM"$), $T and_"K3" U = U$, $U and_"K3" U = U$, and $F and_"K3" U = F$: a confirmed shadow in either map cannot be overridden by uncertainty in the other, whereas a sunlit call in one map is held as UNKNOWN whenever the paired map is uncertain or shadowed (@tab-k3). Note that independent per-pixel white-noise perturbations underestimate local slope variance relative to spatially correlated photometric drift; pairing two independent sensor modalities (laser altimetry and optical SfS) directly bounds correlated structural bias that single-DEM Monte Carlo runs miss.
+When LOLA (LDEM) and LROC SfS (SDEM) disagree on horizon elevation by $0.25 degree$, one model predicts sunlight while the other predicts eclipse. SHADOWLINE 4.0 maps each DEM's evaluation at epoch $t$ into a Strong Kleene state (Kleene, 1952) in ${T, U, F}$ ($T$ = PASS, $F$ = FAIL, $U$ = UNKNOWN) after Monte Carlo vertical perturbations scaled by DEM error estimates. In Strong Kleene conjunction ($S_"K3" = S_"LDEM" and_"K3" S_"SDEM"$), $T and_"K3" U = U$, $U and_"K3" U = U$, and $F and_"K3" U = F$: a confirmed shadow in either map cannot be overridden by uncertainty in the other, whereas a sunlit call in one map is held as UNKNOWN whenever the paired map is uncertain or shadowed (@tab-k3). Note that independent per-pixel white-noise perturbations underestimate local slope variance relative to spatially correlated photometric drift; pairing two independent sensor modalities (laser altimetry and optical SfS) directly bounds correlated structural bias that single-DEM Monte Carlo runs miss.
 
 #figure(
   placement: auto,
@@ -233,7 +233,8 @@ When LOLA (LDEM) and LROC SfS (SDEM) disagree on horizon elevation by $0.25 degr
     [FAIL ($F$)], [FAIL ($F$)], [*FAIL ($F$)*], [Confirmed shadow or slope hazard; reject site or window.],
     [PASS ($T$)], [FAIL ($F$)], [*UNKNOWN ($U$)*], [Decision reversal: raise solar mast or task LROC stereo recon.],
     [FAIL ($F$)], [PASS ($T$)], [*UNKNOWN ($U$)*], [Map conflict: hold clearance and budget extra battery margin.],
-    [Any ($T, U$)], [UNKNOWN ($U$)], [*UNKNOWN ($U$)*], [Borderline Monte Carlo uncertainty; flag for engineering review.],
+    [PASS ($T$) or UNK ($U$)], [UNKNOWN ($U$)], [*UNKNOWN ($U$)*], [Borderline Monte Carlo uncertainty; flag for engineering review.],
+    [FAIL ($F$)], [UNKNOWN ($U$)], [*FAIL ($F$)*], [Strong Kleene absorption ($F and_"K3" U = F$); confirmed shadow holds.],
     table.hline(stroke: 1pt + rgb("#111827")),
   ),
   caption: [*Strong Kleene ($K_3$) Paired-DEM Decision Matrix Used in SHADOWLINE 4.0.* A site or epoch clears as PASS only when both LOLA and LROC SfS agree.],
@@ -274,7 +275,7 @@ We ran a uniform 1-hour live NASA JPL Horizons DE440 audit across 365.0 days (8,
   caption: [*Full-Year (8,760 h) and Seasonal (720 h) Illumination, $K_3$ Uncertainty, and Battery Margin Audit at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km).*],
 ) <tab-annual>
 
-Raising the solar array from 0 m to a 2 m lander deck cuts the longest eclipse from 405.0 h to 214.0 h and adds 4.70 percentage points of guaranteed $K_3$ PASS sunlight (@fig-k3). Extending to a 10 m mast raises guaranteed annual sunlight to *93.16%*, trims the worst eclipse to *138.0 h* (5.75 days), and lowers $K_3$ UNKNOWN from 2.43% to 0.63%, consistent with @eq-sens as the array clears near-field ridges. All three masts receive 100.0% continuous sunlight during the 30-day southern summer window, whereas a 0 m lander drops to 38.75% (LDEM) and 40.69% (SDEM) in deep winter with 38 h (5.28%) of direct inter-DEM disagreement.
+Applying @eq-ebatt to the 8,760-hour audit, raising the solar array from 0 m to a 2 m lander deck cuts the longest eclipse from 405.0 h to 214.0 h and adds 4.70 percentage points of guaranteed $K_3$ PASS sunlight (@fig-k3). Extending to a 10 m mast raises guaranteed annual sunlight to *93.16%*, trims the worst eclipse to *138.0 h* (5.75 days), and lowers $K_3$ UNKNOWN from 2.43% to 0.63%, consistent with @eq-sens as the array clears near-field ridges. All three masts receive 100.0% continuous sunlight during the 30-day southern summer window, whereas a 0 m lander drops to 38.75% (LDEM) and 40.69% (SDEM) in deep winter with 38 h (5.28%) of direct inter-DEM disagreement.
 
 #figure(
   placement: auto,
@@ -317,7 +318,7 @@ In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambigu
 
 == Radiative Equilibrium Thermal Environment and Battery Pack Mass Budget
 
-At the lunar South Pole, grazing incidence sharply separates horizontal regolith temperatures from vertical solar-array temperatures. Neglecting subsurface conduction, the radiative equilibrium temperature is $T_"eq" = [(1 - A) S_sun sin alpha / (epsilon sigma_"SB")]^(1/4)$. Taking Bond albedo $A = 0.12$, infrared emissivity $epsilon = 0.95$, and $S_sun = 1361$ W/m#super[2] at 1 AU, horizontal regolith under grazing sunlight ($alpha = 1.5 degree$, $sin alpha = 0.0262$) equilibrates at only *158 K* ($-115 degree$C), whereas a vertical tracking solar array normal to the Sun ($sin alpha = 1$) receives full flux ($T_"eq" approx 388$ K). Once eclipsed, shadowed regolith cools toward $approx 40$ K under internal lunar heat flux ($approx 0.018$ W/m#super[2]), requiring active survival heating for electronics and batteries.
+At the lunar South Pole, grazing incidence sharply separates horizontal regolith temperatures from vertical solar-array temperatures. Neglecting subsurface conduction, the radiative equilibrium temperature is $T_"eq" = [(1 - A) S_sun sin alpha / (epsilon sigma_"SB")]^(1/4)$. Taking Bond albedo $A = 0.12$, infrared emissivity $epsilon = 0.95$, and $S_sun = 1361$ W/m#super[2] at 1 AU, horizontal regolith under grazing sunlight ($alpha = 1.5 degree$, $sin alpha = 0.0262$) equilibrates at only *155 K* ($-118 degree$C; exact 155.3 K), whereas a vertical tracking solar array normal to the Sun ($sin alpha = 1$) receives full flux ($T_"eq" approx 386$ K). Once eclipsed, shadowed regolith cools toward $approx 40$ K under internal lunar heat flux ($approx 0.018$ W/m#super[2]), requiring active survival heating for electronics and batteries.
 
 For a space-qualified lithium-ion pack with specific energy $epsilon_"pack" = 150$ Wh/kg and 80% usable depth of discharge ($eta_"DoD" = 0.80$, giving 120 Wh/kg usable), survival pack mass is $m_"batt" = (P_"load" dot tau_"dark, K3") / (epsilon_"pack" dot eta_"DoD")$. At a 1.5 kW base load, surviving the 405 h ground-level eclipse requires 607.5 kWh (*5,063 kg* of batteries), including 22.5 kWh (*188 kg*) solely for inter-DEM disagreement. Even under a 300 W thermal hibernation bus, 0 m requires 121.5 kWh (*1,013 kg*) and 2 m requires 64.2 kWh (*535 kg*). Only on a 10 m mast (138 h worst eclipse) does a 300 W hibernation bus fit within CLPS or Artemis payload mass limits at 41.4 kWh (*345 kg* total pack mass, with *10 kg* of inter-DEM margin). Ground-level solar-only landers therefore cannot survive polar winter at Connecting Ridge without either a tall mast or radioisotope heater units.
 
@@ -465,6 +466,8 @@ Gläser, P., Oberst, J., Neumann, G. A., Mazarico, E., Speyerer, E. J., & Robins
 
 Hemmi, R., Inoue, H., Kikuchi, H., Sato, H., Miyamoto, H., Otake, H., & Yamamoto, M. (2025). LROC NAC-derived meter-scale topography of the Moon's South Polar landing sites: Digital terrain models and their quality assessments. *The Planetary Science Journal*, 6(11), 264. DOI: 10.3847/PSJ/ae10a4. (Zenodo dataset DOI: 10.5281/zenodo.17153447).
 
+Kleene, S. C. (1952). *Introduction to Metamathematics*. Van Nostrand, New York.
+
 Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Torrence, M. H. (2011). Illumination conditions of the lunar polar regions using LOLA topography. *Icarus*, 211(2), 1066--1081. DOI: 10.1016/j.icarus.2010.10.030.
 
 NASA Artemis III Science Definition Team (2020). *Artemis III Science Definition Report* (NASA/SP-20205009602), and NASA October 2024 Update on Nine Artemis III Candidate Landing Regions.
@@ -472,6 +475,8 @@ NASA Artemis III Science Definition Team (2020). *Artemis III Science Definition
 NASA Goddard Space Flight Center Scientific Visualization Studio (SVS 5013). *Artemis III Candidate Landing Regions* (svs.gsfc.nasa.gov/5013).
 
 NASA Jet Propulsion Laboratory (JPL). *Horizons On-Line Ephemeris System* (DE440/DE441 Planetary and Lunar Ephemerides; ssd.jpl.nasa.gov/horizons).
+
+Neckel, H., & Labs, D. (1994). Solar limb darkening 1986--1990 ($lambda$ 303 to 1099 nm). *Solar Physics*, 153, 91--114.
 
 Noda, H., Araki, H., Goossens, S., Ishihara, Y., Matsumoto, K., Tazawa, S., Kawano, N., & Sasaki, S. (2008). Illumination conditions at the lunar polar regions by KAGUYA (SELENE) laser altimeter. *Geophysical Research Letters*, 35, L24203. DOI: 10.1029/2008GL035692.
 
