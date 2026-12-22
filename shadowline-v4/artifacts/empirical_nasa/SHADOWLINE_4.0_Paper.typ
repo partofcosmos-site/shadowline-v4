@@ -1,17 +1,17 @@
 #set document(
-  title: "SHADOWLINE 4.0: Dual-Map Lunar South Pole Landing Site Safety & Decision Guide",
+  title: "SHADOWLINE 4.0: Paired-DEM Horizon Modeling, Live DE440 Ephemeris Audits, and Kleene K3 Decision Sensitivity at the Lunar South Pole",
   author: ("Debanjan Biswas", "Aryan Anand"),
 )
 
 #set page(
   paper: "us-letter",
-  margin: (top: 0.85in, bottom: 0.85in, left: 0.85in, right: 0.85in),
+  margin: (top: 0.8in, bottom: 0.8in, left: 0.82in, right: 0.82in),
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 8pt, fill: rgb("#555555"), font: "Georgia")
-      SHADOWLINE 4.0: Lunar South Pole Landing Site Safety Guide
+      #emph[Biswas & Anand]
       #h(1fr)
-      Biswas & Anand (Team Obsidian Cosmos)
+      SHADOWLINE 4.0: Dual-DEM Lunar South Pole Decision Sensitivity
       #v(-4pt)
       #line(length: 100%, stroke: 0.4pt + rgb("#CCCCCC"))
     ]
@@ -20,7 +20,7 @@
     set text(size: 8pt, fill: rgb("#555555"), font: "Georgia")
     line(length: 100%, stroke: 0.4pt + rgb("#CCCCCC"))
     v(-2pt)
-    [NASA Space Apps Challenge 2026 | Open Science (MIT License)]
+    [Research Manuscript | Team Obsidian Cosmos (Open Science, MIT License)]
     h(1fr)
     [Page #counter(page).display("1 of 1", both: true)]
   },
@@ -28,354 +28,432 @@
 
 #set text(
   font: ("Georgia", "Libertinus Serif", "Times New Roman"),
-  size: 10pt,
+  size: 9.8pt,
   fill: rgb("#141413"),
   lang: "en",
 )
 
 #set par(
-  leading: 0.68em,
-  spacing: 0.85em,
+  leading: 0.62em,
+  spacing: 0.68em,
+  first-line-indent: 1.2em,
   justify: true,
 )
 
+#set heading(numbering: "1.1")
+
 #show heading.where(level: 1): it => {
-  v(1.1em, weak: true)
+  v(1.05em, weak: true)
   block(breakable: false)[
-    #set text(size: 13pt, weight: "bold", fill: rgb("#141413"))
-    #it.body
+    #set text(size: 11.8pt, weight: "bold", fill: rgb("#141413"))
+    #set par(first-line-indent: 0pt)
+    #counter(heading).display() #h(0.4em) #it.body
     #v(-4pt)
-    #line(length: 100%, stroke: 0.6pt + rgb("#1B365D"))
+    #line(length: 100%, stroke: 0.5pt + rgb("#1B365D"))
   ]
-  v(0.45em, weak: true)
+  v(0.38em, weak: true)
 }
 
 #show heading.where(level: 2): it => {
-  v(0.85em, weak: true)
+  v(0.8em, weak: true)
   block(breakable: false)[
-    #set text(size: 10.8pt, weight: "bold", fill: rgb("#1B365D"))
-    #it.body
+    #set text(size: 10.2pt, weight: "bold", fill: rgb("#1B365D"))
+    #set par(first-line-indent: 0pt)
+    #counter(heading).display() #h(0.35em) #it.body
   ]
-  v(0.3em, weak: true)
+  v(0.25em, weak: true)
 }
 
-#let rule-box(title, body) = {
-  v(0.4em)
+#set math.equation(numbering: "(1)")
+
+#show figure.caption: it => {
+  set text(size: 8.5pt, fill: rgb("#333333"))
+  set par(leading: 0.52em, first-line-indent: 0pt, justify: true)
+  align(left)[#it]
+}
+
+#let note-rule(title, body) = {
+  v(0.35em)
   block(
     width: 100%,
-    inset: (left: 11pt, right: 10pt, top: 8pt, bottom: 8pt),
-    stroke: (left: 2.2pt + rgb("#1B365D")),
-    fill: rgb("#F6F5F1"),
+    inset: (left: 10pt, right: 9pt, top: 7pt, bottom: 7pt),
+    stroke: (left: 2pt + rgb("#1B365D")),
+    fill: rgb("#F7F6F2"),
     breakable: false,
   )[
-    #text(weight: "bold", size: 9.6pt, fill: rgb("#1B365D"))[#title] \
-    #set text(size: 9.4pt, fill: rgb("#222222"))
+    #set par(first-line-indent: 0pt, leading: 0.58em)
+    #text(weight: "bold", size: 9.2pt, fill: rgb("#1B365D"))[#title.]
+    #h(0.3em)
+    #set text(size: 9.1pt, fill: rgb("#222222"))
     #body
   ]
-  v(0.4em)
-}
-
-#let caption-text(num, body) = {
-  v(3pt)
-  align(left)[
-    #set text(size: 8.6pt, fill: rgb("#333333"))
-    #set par(leading: 0.55em, justify: true)
-    *Figure #num.* #body
-  ]
-  v(0.6em)
+  v(0.35em)
 }
 
 // ============================
-// TITLE BLOCK (Clean Editorial)
+// JOURNAL HEADER & TITLE BLOCK
 // ============================
-#align(left)[
-  #text(size: 8.5pt, tracking: 0.08em, fill: rgb("#8B1E1E"), weight: "bold")[
-    LUNAR SOUTH POLE MISSION EVALUATION & SCIENTIFIC TECHNICAL PAPER
+#block(width: 100%)[
+  #set par(first-line-indent: 0pt)
+  #text(size: 8pt, tracking: 0.08em, fill: rgb("#8B1E1E"), weight: "bold")[
+    ORIGINAL RESEARCH ARTICLE | PLANETARY GEODESY & LUNAR MISSION ENGINEERING
   ]
-  #v(4pt)
-  #text(size: 20pt, weight: "bold", fill: rgb("#141413"))[
-    SHADOWLINE 4.0
+  #v(5pt)
+  #text(size: 16.5pt, weight: "bold", fill: rgb("#141413"))[
+    SHADOWLINE 4.0: Paired-DEM Spherical-Geodesic Horizon Modeling, Live DE440 Ephemeris Audits, and Kleene $K_3$ Decision Sensitivity at the Lunar South Pole
   ]
-  #v(2pt)
-  #text(size: 12.2pt, style: "italic", fill: rgb("#333333"))[
-    Why One Map Is Never Enough at the Lunar South Pole: Comparing Paired NASA Elevation Models for Sunlight, Radio Contact, and Battery Survival
-  ]
-  #v(8pt)
-  #text(size: 9.8pt, weight: "bold", fill: rgb("#141413"))[
+  #v(7pt)
+  #text(size: 10pt, weight: "bold", fill: rgb("#141413"))[
     Debanjan Biswas#super[1] and Aryan Anand#super[1]
   ] \
-  #text(size: 8.8pt, fill: rgb("#555555"))[
-    #super[1]Team Obsidian Cosmos, NASA Space Apps Challenge 2026 | Open-Source Release: github.com/partofcosmos-site/shadowline-v4
+  #text(size: 8.6pt, fill: rgb("#444444"))[
+    #super[1]Team Obsidian Cosmos, NASA Space Apps Challenge 2026, India \
+    Open-Source Code & Verification Data: github.com/partofcosmos-site/shadowline-v4 | December 2026
   ]
   #v(6pt)
-  #line(length: 100%, stroke: 1.0pt + rgb("#141413"))
+  #line(length: 100%, stroke: 0.9pt + rgb("#141413"))
 ]
 
-#v(4pt)
-
 // ============================
-// EXECUTIVE SUMMARY
+// ABSTRACT
 // ============================
-#rule-box("Executive Summary for Mission Planners and Reviewers")[
-  *The Core Problem:* Solar-powered lunar landers and rovers (such as NASA Commercial Lunar Payload Services craft and future Artemis surface stations) carry lithium-ion batteries instead of nuclear heaters. Near the lunar South Pole, the Sun skims the horizon at an angle of at most 1.54 degrees. Because the light comes in almost sideways, a small ridge only 5 meters tall can cast a long shadow that shuts down solar panels for hours or days. When a lander stays in shadow longer than its battery reserve, temperatures drop to around 40 K (-233 degrees Celsius) and the spacecraft freezes permanently.
-
-  *What SHADOWLINE 4.0 Does:* Most landing-site studies trust a single elevation map and report a single yearly sunlight average. That approach hides two dangerous failure modes: small bumps missed between laser tracks, and long unbroken blackouts buried inside a high yearly average. SHADOWLINE 4.0 compares two co-registered 5-meter NASA elevation maps side by side, namely LOLA laser altimetry (PGDA Product 78) and LROC NAC optical Shape-from-Shading (PGDA Product 104 / Zenodo 17954508), across 8,760 consecutive hours of live JPL Horizons DE440 Sun and Earth positions. Whenever the two maps disagree, the tool refuses to guess. It flags the site as UNKNOWN using three-valued Kleene logic ($K_3$), calculates the extra battery margin needed to cover the map uncertainty, and solves for the exact solar mast height that clears the hidden ridge.
-]
-
-#v(2pt)
-#table(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  stroke: (x: none, y: 0.5pt + rgb("#BBBBBB")),
-  inset: (x: 6pt, y: 6pt),
-  align: center,
-  [
-    #text(size: 13pt, weight: "bold", fill: rgb("#1B365D"))[8,760 h] \
-    #text(size: 8pt, fill: rgb("#444444"))[Uniform 1-hour live JPL Horizons DE440 annual run]
-  ],
-  [
-    #text(size: 13pt, weight: "bold", fill: rgb("#1B365D"))[80.2% to 93.7%] \
-    #text(size: 8pt, fill: rgb("#444444"))[Annual sunlight from 0 m ground deck to 10 m mast]
-  ],
-  [
-    #text(size: 13pt, weight: "bold", fill: rgb("#8B1E1E"))[22.5 to 6.0 kWh] \
-    #text(size: 8pt, fill: rgb("#444444"))[Extra battery margin for map disagreement (1.5 kW)]
-  ],
-  [
-    #text(size: 13pt, weight: "bold", fill: rgb("#1B365D"))[39.2% to 48.3%] \
-    #text(size: 8pt, fill: rgb("#444444"))[Direct-to-Earth radio uptime across DSN stations]
-  ],
-)
-
-// ============================
-// SECTION 1
-// ============================
-= 1. Why Is Landing at the Lunar South Pole So Difficult?
-
-At the Moon's equator, the Sun climbs high overhead for two weeks and sets for two weeks. Near the South Pole, the geometry is completely different. Three physical realities turn meter-scale terrain errors into life-or-death engineering risks:
-
-1. *Grazing Sunlight (The Headlight Effect):* The Moon's spin axis is tilted by only 1.54 degrees relative to its orbit around the Sun. As seen from the South Pole, the Sun never climbs high in the sky. It circles the horizon like a distant car headlight shining across a rocky field. A ridge 2 kilometers tall can cast a shadow 40 to 60 kilometers long, and even a 5-meter rise just 600 meters away can block the Sun's 0.53-degree disk completely.
-2. *Two NASA Maps That See Different Terrain:* NASA's Lunar Orbiter Laser Altimeter (LOLA, PGDA Product 78) measures elevation with extraordinary vertical accuracy directly underneath each spacecraft laser track. Between tracks, however, roughly 90% of pixels in a 5-meter grid are filled in by smooth interpolation, which can flatten out narrow ridges and crater rims. NASA's newer optical Shape-from-Shading map (LROC NAC SfS, PGDA Product 104, Bertone et al. 2026) uses shadows in high-resolution camera images to recover those missing meter-scale bumps inside the laser gaps. When two maps disagree on a ridge height by a few meters, one map can predict continuous sunlight while the other predicts a multi-hour blackout.
-3. *The Wobbling Earth and the Battery Cliff:* Because the Moon's orbit is slightly elliptical and tilted, Earth appears to trace a monthly oval loop in the polar sky (moving by roughly plus or minus 7.9 degrees in longitude and 6.7 degrees in latitude). Whenever Earth dips behind a crater wall, a lander loses Direct-to-Earth (DTE) radio contact with NASA's Deep Space Network (DSN). If a radio blackout coincides with an unpredicted shadow, mission controllers cannot even send survival commands while the lander's batteries drain.
-
-In October 2024, NASA narrowed its initial 13 Artemis III candidate regions down to 9, removing Connecting Ridge from the immediate Artemis III shortlist. Even so, Connecting Ridge (linking Shackleton and de Gerlache craters near 89.45 degrees South, 222.69 degrees East, at an elevation of 2.042 km) remains the standard benchmark in lunar illumination research and a leading candidate for long-term Artemis IV+ surface power stations.
-
-#block(breakable: false)[
-  #image("figures_v2/fig1_nasa_orbital_context.png", width: 100%)
-  #caption-text("1")[
-    *Real NASA Orbital Context of the Lunar South Pole.* Left and center panels use public-domain NASA Goddard Space Flight Center Scientific Visualization Studio (SVS 5013) LOLA elevation imagery showing the South Polar region and the high-standing Connecting Ridge between Shackleton and de Gerlache craters. Right panel highlights the grazing solar geometry that turns distant ridges into long polar shadows.
+#block(width: 100%, inset: (top: 6pt, bottom: 8pt))[
+  #set par(first-line-indent: 0pt, leading: 0.58em)
+  #text(size: 9.4pt, weight: "bold", fill: rgb("#1B365D"))[Abstract.]
+  #set text(size: 9.2pt, fill: rgb("#1E1E1E"))
+  Near the lunar South Pole, the Sun skims the horizon at angles below 2.13 degrees because the Moon's spin axis is tilted by only 1.54 degrees. Under this grazing geometry, a meter-scale ridge that one elevation map smooths over can cast a long shadow and turn a predicted sunlit landing zone into a multi-day power blackout. Standard landing-site studies evaluate a single digital elevation model (DEM) as ground truth and often sample short seasonal snapshots or coarse multi-hour time steps. We present *SHADOWLINE 4.0*, an open, deterministic framework that compares paired 5 m/pixel NASA South Pole elevation products side by side: Lunar Orbiter Laser Altimeter (LOLA) laser altimetry (NASA GSFC PGDA Product 78; Barker et al., 2021) and Lunar Reconnaissance Orbiter Camera Narrow Angle Camera (LROC NAC) Shape-from-Shading topography (NASA GSFC PGDA Product 104 / Zenodo 17954508; Bertone et al., 2026). Rather than forcing a binary Go/No-Go call when the two maps disagree, SHADOWLINE 4.0 uses Strong Kleene three-valued logic ($K_3$: PASS, FAIL, UNKNOWN) combined with Monte Carlo elevation error propagation. We derive pole-safe South Polar Stereographic inverse equations that keep 32-bit GPU coordinate error under 0.22 m, reconcile the DE440 `MOON_PA` and `MOON_ME` frames (preventing a 662.9 m polar shift), implement nested 5 m to 300 km spherical horizon ray-marching, and verify a closed-form linear limb-darkened solar occultation integral to a residual of $1.10 times 10^(-14)$. Running uniform 1-hour live SHA-256-verified NASA JPL Horizons DE440 ephemerides over a full 365-day year (8,760 h) at Connecting Ridge (89.45° S, 222.69° E, $h = 2.042$ km), we eliminate 6-hour eclipse aliasing and obtain annual sunlit fractions of 80.22% (LDEM) and 80.37% ± 0.11% (SDEM) at 0 m, 84.44% and 84.65% ± 0.10% at 2 m, and 93.71% and 93.24% ± 0.07% at 10 m. Raising a solar mast from 0 m to 10 m cuts the worst single eclipse from 405.0 h to 138.0 h ($K_3$) and reduces the extra battery reserve needed for map disagreement from 22.5 kWh to 6.0 kWh (at 1.5 kW). We also quantify Direct-to-Earth (DTE) radio uptime across Deep Space Network (DSN) topocentric parallax (39.19% to 48.26% at a 0° mask; 2.13% to 22.66% at a 5° mask, with radio blackouts up to 562.0 h) and validate the framework against empirical 5 m Connecting Ridge illumination, roughness (+15.9% higher in SfS than LOLA), and Permanently Shadowed Region (PSR) ground truth.
+  #v(4pt)
+  #text(size: 8.6pt, fill: rgb("#444444"))[
+    *Keywords:* Lunar South Pole; Digital Elevation Models; LOLA; LROC NAC Shape-from-Shading; JPL Horizons DE440; Kleene Three-Valued Logic; Connecting Ridge; Artemis Landing Site Selection.
   ]
-]
-
-#pagebreak()
-
-// ============================
-// SECTION 2
-// ============================
-= 2. Stop Guessing When Two Maps Disagree: The Three-Way Verdict
-
-Standard landing-site tools force a binary choice: a site is either *SAFE (PASS)* or *UNSAFE (FAIL)* based on a single elevation map. That creates a hidden trap. If the smooth LOLA map says a spot stays sunlit 100% of the time, a binary tool marks it green even when the sharper LROC optical map reveals a ridge blocking the Sun for half a day.
-
-SHADOWLINE 4.0 replaces binary Yes/No gates with *Strong Kleene three-valued logic ($K_3$)*. Every hour and every site receives one of three honest states:
-
-- *PASS (Both Maps Agree It Is Safe):* Both LOLA (LDEM) and LROC SfS (SDEM) confirm that the Sun clears the local horizon and stays within battery and slope limits. Mission planners can rely on this window.
-- *FAIL (Both Maps Confirm a Hazard):* Both maps agree the site is in darkness or exceeds safety thresholds. The landing spot or time window is rejected outright.
-- *UNKNOWN / HOLD (The Maps Disagree):* One map predicts sunlight while the other predicts shadow (or a borderline eclipse sits inside the Monte Carlo elevation error band). Instead of hiding the conflict behind an average, SHADOWLINE 4.0 flags a hold. Planners then have two concrete engineering fixes: raise the solar mast until both maps agree on PASS, or task an orbiter for targeted stereo imaging of that exact azimuth.
-
-#block(breakable: false)[
-  #image("figures_v2/fig2_nasa_pgda104_ldem_sdem.png", width: 100%)
-  #caption-text("2")[
-    *Why Pairing Two NASA Maps Matters.* Authentic NASA GSFC PGDA Product 104 comparison (Bertone et al. 2026) showing interpolated 5 m/pixel LOLA laser altimetry (LDEM) next to LROC Narrow Angle Camera Shape-from-Shading (SDEM). Optical shading recovers crisp meter-scale ridges and crater rims inside the smooth gaps between orbital laser tracks.
-  ]
+  #v(2pt)
+  #line(length: 100%, stroke: 0.6pt + rgb("#BBBBBB"))
 ]
 
 // ============================
-// SECTION 3
+// SECTION 1: INTRODUCTION
 // ============================
-= 3. Full-Year Power and Darkness Audit at Connecting Ridge (8,760 Hours)
+= Introduction
 
-Many published mission checks evaluate only a single summer week or step forward in 6-hour jumps to save compute time. Stepping by 6 hours can easily skip right over a 4-hour shadow or mismeasure a battery-draining blackout. To eliminate that sampling blind spot, SHADOWLINE 4.0 ingests live, SHA-256-verified NASA JPL Horizons DE440 ephemeris tables at a uniform *1-hour cadence* across an entire 365-day year (8,760 consecutive hourly checks), along with dedicated 30-day peak summer (720 h) and deep winter (720 h) stress tests.
+Solar-powered lunar landers and rovers, including NASA Commercial Lunar Payload Services (CLPS) vehicles and early Artemis surface elements, rely on photovoltaic arrays and lithium-ion batteries rather than radioisotope thermal generators (NASA Artemis III Science Definition Team, 2020). At the lunar equator, the Sun rises nearly overhead for two weeks and sets for two weeks. Near the lunar South Pole, the Moon's small 1.54° axial obliquity keeps the Sun circling close to the horizon like a distant headlight sweeping across rugged ground. Under these grazing angles, distant crater rims 200 to 350 km away and local ridges only a few meters tall jointly control whether a spacecraft receives continuous power or plunges into a 40 K (-233 °C) cryogenic freeze (Mazarico et al., 2011; Gläser et al., 2018).
 
-Table 1 summarizes the full-year Connecting Ridge audit across three practical hardware heights: a *0 m ground-level deck* (small lander or surface science package), a *2 m lander deck* (standard CLPS lander or rover), and a *10 m deployable solar mast* (sustained Artemis surface power tower).
+Over the past fifteen years, orbital laser altimetry from the Kaguya (SELENE) mission and NASA's Lunar Orbiter Laser Altimeter (LOLA) transformed polar illumination modeling into a quantitative geometric problem. Noda et al. (2008) and Mazarico et al. (2011) mapped polar sunlit fractions and permanently shadowed regions (PSRs) using regional digital elevation models (DEMs) at 240 m/pixel, identifying elevated ridges near Shackleton, de Gerlache, and Malapert craters as prime power sites. Subsequent studies pushed spatial resolution to 20 m to 40 m/pixel (De Rosa et al., 2012; Gläser et al., 2014, 2018) and incorporated direct Lunar Reconnaissance Orbiter Camera (LROC) Wide and Narrow Angle Camera imagery to confirm small illuminated peaks tens of meters across (Speyerer & Robinson, 2013). Barker et al. (2021) produced improved 5 m/pixel LOLA south-polar DEMs (NASA GSFC PGDA Product 78) with explicit error maps, showing that even at 5 m/pixel roughly 90% of pixels lie between actual orbital laser tracks and are filled by smooth interpolation.
 
-#v(4pt)
-#align(center)[
-  #text(size: 8.8pt, weight: "bold")[Table 1. Connecting Ridge (89.45° S, 222.69° E, h = 2.042 km) Full-Year 8,760-Hour Power & Uncertainty Audit]
-]
-#v(2pt)
-#table(
-  columns: (auto, auto, auto, auto, auto, auto, auto),
-  stroke: none,
-  inset: (x: 5pt, y: 5pt),
-  align: (left, right, right, right, right, right, right),
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-  [*Mast Height*], [*LOLA Sun*], [*SfS Sun (±1σ)*], [*Max Dark (L/S/K₃)*], [*K₃ PASS*], [*K₃ UNK*], [*ΔE_batt (1.5 kW)*],
-  table.hline(stroke: 0.5pt + rgb("#141413")),
-  [0 m (Ground)], [80.22%], [80.37% ± 0.11%], [405 / 390 / 405 h], [79.08%], [2.43%], [22.5 kWh],
-  [2 m (Lander)], [84.44%], [84.65% ± 0.10%], [214 / 206 / 214 h], [83.78%], [1.53%], [12.0 kWh],
-  [10 m (Tower)], [93.71%], [93.24% ± 0.07%], [134 / 135 / 138 h], [93.16%], [0.63%], [6.0 kWh],
-  table.hline(stroke: 0.5pt + rgb("#AAAAAA")),
-  [Summer 30 d (All)], [100.0%], [100.0%], [0 / 0 / 0 h], [100.0%], [0.00%], [0.0 kWh],
-  [Winter 30 d (0 m)], [38.75%], [40.69% ± 0.62%], [156+ h winter], [36.11%], [5.28%], [38 h UNK],
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-)
+To recover meter-scale ridges and crater walls hidden inside those LOLA interpolation gaps, planetary cartographers introduced multiview optical Shape-from-Shading (SfS) tied to LOLA control networks (Alexandrov & Beyer, 2018; Hemmi et al., 2025; Bertone et al., 2026). NASA GSFC PGDA Product 104 (Bertone et al., 2026; Zenodo archive 10.5281/zenodo.17954508) provides 5 m/pixel LROC NAC SfS elevation mosaics across Artemis south-polar candidate regions. While SfS sharpens local relief, it remains geodetically tied to an a priori LOLA frame and can introduce small low-frequency photometric drifts. Neither elevation product is error-free.
 
-#rule-box("Engineering Rule: Why Mast Height Beats Oversized Batteries")[
-  Raising the solar panels from a 2 m lander deck to a 10 m mast boosts guaranteed dual-map annual sunlight ($K_3$ PASS) from *83.78%* to *93.16%*. More importantly, it cuts the worst single unbroken blackout of the year from *214 hours (8.9 days)* down to *138 hours (5.75 days)*, and slashes the extra battery reserve needed to absorb map disagreement from *12.0 kWh* to *6.0 kWh* (assuming a 1.5 kW survival load). During deep southern winter, a ground-level 0 m package sees only 38.75% to 40.69% sunlight with 38 hours (5.28%) of direct map disagreement, proving that summer-only checks give a dangerously optimistic picture.
-]
+In October 2024, NASA updated its Artemis III shortlist from 13 candidate landing regions to 9, removing Connecting Ridge from the immediate Artemis III downselection. Nevertheless, Connecting Ridge (linking Shackleton and de Gerlache craters near 89.45° S, 222.69° E, elevation 2.042 km) remains the canonical benchmark in lunar polar illumination literature (De Rosa et al., 2012; Gläser et al., 2018; Barker et al., 2021) and a leading candidate for long-term Artemis IV+ surface power stations.
 
-#block(breakable: false)[
-  #image("figures_v2/fig3_de440_and_limb_darkening.png", width: 100%)
-  #caption-text("3")[
-    *Live JPL Horizons DE440 Sun-Earth Ephemeris and Partial-Sunset Physics.* Left: Hourly solar and Earth elevation tracks across the lunar South Pole derived from live SHA-256-verified DE440 ephemerides. Right: Exact limb-darkened solar disk occultation curve showing how power ramps smoothly as the 0.53-degree Sun slides behind a ridge instead of switching off like a light bulb.
-  ]
-]
+Despite major advances in polar cartography, operational landing-site tools still suffer from three recurring weaknesses:
+1. *Single-DEM Overconfidence:* Evaluating one elevation model at a time hides meter-scale disagreements between laser altimetry and optical SfS, turning uncertain sites into false binary clearances.
+2. *Short-Window and Coarse-Cadence Aliasing:* Checking only a single summer month or stepping forward in 6-hour increments misses short grazing eclipses and understates worst-case winter battery drains.
+3. *Decoupled Power and Radio Audits:* Reporting annual sunlight without simultaneous Direct-to-Earth (DTE) radio contact, Deep Space Network (DSN) topocentric parallax, and local touchdown scatter masks multi-week communication blackouts.
 
-#pagebreak()
+*SHADOWLINE 4.0* addresses all three gaps in a single deterministic, open-source pipeline. Instead of averaging two conflicting maps or trusting only one, it pairs LOLA (PGDA 78) and LROC NAC SfS (PGDA 104) through Strong Kleene three-valued logic ($K_3$), propagates elevation uncertainty via Monte Carlo sampling, evaluates 8,760 consecutive 1-hour live JPL Horizons DE440 epochs, and validates its predictions against empirical 5 m Connecting Ridge ground truth (Coyan et al., 2025).
+
+#figure(
+  placement: auto,
+  image("figures_v2/fig1_nasa_orbital_context.png", width: 98%),
+  caption: [*Orbital Context of the Lunar South Pole and Connecting Ridge.* Public-domain NASA GSFC Scientific Visualization Studio (SVS 5013) LOLA elevation maps locating the South Polar exploration zone and the elevated Connecting Ridge between Shackleton and de Gerlache craters, alongside the 1.54° grazing solar geometry that stretches meter-scale ridges into long polar shadows.],
+) <fig:orbital>
 
 // ============================
-// SECTION 4
+// SECTION 2: DATA & GEODESY
 // ============================
-= 4. Can the Lander Phone Home? Direct-to-Earth Radio Windows
+= Data Sources and Geodetic Frame Alignment
 
-Sunlight keeps a lander warm, but radio contact keeps the mission useful. Because Earth sits low on the polar horizon and wobbles through its monthly libration cycle, small changes in the antenna's minimum clearance angle (elevation mask) dramatically change how often the spacecraft can talk directly to Earth without an orbital relay.
+Accurate polar horizon modeling requires every elevation raster and celestial ephemeris vector to share an identical lunar reference sphere, map projection, and body-fixed coordinate frame. Table 1 lists the primary NASA and empirical datasets integrated into SHADOWLINE 4.0.
 
-A subtle geometric detail is often missed in simplified tools: NASA's three Deep Space Network (DSN) ground complexes (Goldstone in California, Madrid in Spain, and Canberra in Australia) sit on different sides of our 12,742 km wide planet. From the Moon, that baseline creates up to 0.95 degrees of *topocentric parallax*, meaning one Earth station can see the lander while another is blocked by the lunar horizon. Table 2 shows our 8,760-hour Direct-to-Earth (DTE) audit at Connecting Ridge.
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Primary NASA, Ephemeris, and Empirical Validation Datasets Used in SHADOWLINE 4.0.*],
+  table(
+    columns: (auto, auto, auto, 1fr),
+    stroke: none,
+    inset: (x: 5pt, y: 4.5pt),
+    align: (left, left, left, left),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*Source / Product*], [*Resolution / Cadence*], [*Reference / Identifier*], [*Role in SHADOWLINE 4.0*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [NASA PGDA Product 78], [5 m/px (~15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) & gap audit],
+    [NASA PGDA Product 104], [5 m/px (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
+    [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun & Earth topocentric vectors],
+    [NASA GSFC SVS 5013], [Orbital elevation plates], [svs.gsfc.nasa.gov/5013], [Regional South Pole & Connecting Ridge context],
+    [Empirical 5 m Benchmark], [5 m/px (9 km² survey)], [Coyan et al. (2025) / TerraNova], [Touchdown scatter, roughness & micro-PSR check],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:datasets>
 
-#v(4pt)
-#align(center)[
-  #text(size: 8.8pt, weight: "bold")[Table 2. Full-Year 8,760-Hour Direct-to-Earth (DTE) Radio Uptime & Simultaneous Sun + Radio Windows]
-]
-#v(2pt)
-#table(
-  columns: (auto, auto, auto, auto, auto),
-  stroke: none,
-  inset: (x: 6pt, y: 5pt),
-  align: (left, right, right, right, right),
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-  [*Antenna Mask*], [*Earth Center Uptime*], [*DSN Parallax Range*], [*Max Radio Blackout*], [*Sun + Radio (K₃ PASS)*],
-  table.hline(stroke: 0.5pt + rgb("#141413")),
-  [0° Horizon Mask], [43.72%], [39.19% to 48.26%], [374.0 h (15.6 days)], [40.50%],
-  [5° Operational Mask], [15.70%], [2.13% to 22.66%], [562.0 h (23.4 days)], [14.91%],
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-)
+== Pole-Safe South Polar Stereographic Inverse Mapping
 
-The operational takeaway is stark. Even with an idealized 0-degree antenna horizon mask, Connecting Ridge has simultaneous sunlight and Direct-to-Earth radio contact only *40.50%* of the year, with radio blackouts lasting up to *15.6 days*. Once a realistic 5-degree ground-clutter mask is applied to avoid terrain signal bounce, simultaneous Sun and radio uptime collapses to *14.91%*, and the longest radio silence stretches to *23.4 days*. Any long-term rover or outpost on Connecting Ridge either needs autonomous fault recovery during two-week blackouts or a dedicated lunar South Pole relay satellite (such as NASA's LunaNet architecture).
+NASA Planetary Data System (PDS) LOLA and LROC South Polar GeoTIFFs use a tangent South Polar Stereographic projection centered at latitude $phi_0 = -90 degree$, central meridian $lambda_0 = 0 degree$ E, scale factor $k_0 = 1$, zero false easting and northing, and the LOLA reference sphere radius $R_M = 1737.4 " km"$ (distinct from the mean lunar radius of $1737.151 " km"$). Raster pixel centers $(i, j)$ map to planar coordinates via $x_0 = x_"ul" + (j + 0.5) Delta x$ and $y_0 = y_"ul" - (i + 0.5) Delta y$, accounting for downward-increasing image rows.
 
-#block(breakable: false)[
-  #image("figures_v2/fig4_annual_k3_and_battery_trade.png", width: 100%)
-  #caption-text("4")[
-    *Annual $K_3$ Decision Sensitivity, DSN Parallax, and Battery Survival Trade-Off.* Compares guaranteed PASS, UNKNOWN hold, and FAIL fractions across 0 m, 2 m, and 10 m masts alongside the exact extra battery capacity (kWh at 1.5 kW) required to survive worst-case eclipse disagreements between LOLA and LROC SfS.
-  ]
-]
+In standard textbooks, the inverse latitude formula is written as $phi = arcsin(-cos c)$, where $c = 2 arctan(rho / (2 R_M k_0))$ and $rho = sqrt(x^2 + y^2)$. Very close to the South Pole ($rho << R_M$), $cos c$ approaches 1. In 32-bit floating-point arithmetic (such as browser WebGL shaders), subtracting numbers near 1 causes catastrophic cancellation and visible coordinate jitter. SHADOWLINE 4.0 eliminates this drift by expressing latitude directly in terms of the half-angle:
+$ phi = -pi / 2 + 2 arctan(rho / (2 R_M k_0)), quad lambda = "atan2"(x, y) $ <eq:stereo>
+Because $arctan(rho / (2 R_M k_0))$ remains linear and well-conditioned as $rho -> 0$, Equation @eq:stereo bounds 32-bit polar coordinate error strictly below *0.22 m* across the entire South Polar cap.
 
-#pagebreak()
+== Reconciling DE440 `MOON_PA` and `MOON_ME` Coordinate Frames
 
-// ============================
-// SECTION 5
-// ============================
-= 5. Zooming In to 5 Meters: Why Moving 100 Meters Changes Everything
+A common source of silent error in lunar navigation code is mixing the Moon's two body-fixed reference frames. NASA PDS cartographic maps (LOLA and LROC) are published in the Mean Earth/Polar Axis frame (`MOON_ME`), whereas JPL DE440/DE441 dynamical integrations (Park et al., 2021) operate in the Principal Axis frame (`MOON_PA`). Applying the official DE440 fixed Euler rotation between `MOON_PA` and `MOON_ME` is mandatory: omitting it shifts a South Pole target by *662.9 m* (and an equatorial target by *875.2 m*), which is more than 130 pixels on a 5 m DEM and easily displaces a lander off a narrow sunlit crest into a deep crater shadow.
 
-Regional 20-meter or 240-meter maps make Connecting Ridge look like a broad, forgiving hilltop. Real 5-meter data tells a very different story. To validate SHADOWLINE 4.0 against published ground-truth surface measurements, we cross-checked our pipeline against the empirical 5 m/pixel Connecting Ridge benchmark dataset (89.439° S, 222.856° E; Coyan et al. 2025 / TerraNova Robotics 2025).
-
-Table 3 shows what happens when a lander misses the exact ridge crest by just 100 meters (about the length of a football field), dropping 4.61 meters in elevation to the northwest.
-
-#v(4pt)
-#align(center)[
-  #text(size: 8.8pt, weight: "bold")[Table 3. Empirical 5 m/px Connecting Ridge Touchdown Sensitivity (89.439° S, 222.856° E)]
-]
-#v(2pt)
-#table(
-  columns: (auto, auto, auto, auto, auto),
-  stroke: none,
-  inset: (x: 6pt, y: 5pt),
-  align: (left, right, right, right, right),
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-  [*Touchdown Spot*], [*2 m Mast Sun*], [*2 m Max Dark*], [*4 m Mast Sun*], [*4 m Max Dark*],
-  table.hline(stroke: 0.5pt + rgb("#141413")),
-  [On-Crest Target], [89.86%], [236 h (9.8 d)], [94.01%], [99 h (4.1 d)],
-  [100 m West], [88.58%], [168 h (7.0 d)], [93.58%], [138 h (5.8 d)],
-  [100 m Northwest (-4.61 m)], [50.38%], [473 h (19.7 d)], [75.32%], [345 h (14.4 d)],
-  table.hline(stroke: 1.0pt + rgb("#141413")),
-)
-
-Landing 100 meters northwest of the crest cuts 2-meter solar illumination nearly in half (from *89.86%* down to *50.38%*) and doubles the longest continuous freeze from *9.8 days* to *19.7 days*. That single comparison proves why precision terrain-relative navigation (landing accuracy better than 50 m) is mandatory for polar ridges.
-
-Three additional empirical 5-meter findings directly guide rover path planning:
-
-- *Hidden Surface Roughness (+15.9%):* At a 5-meter baseline, the optical SfS map measures a root-mean-square terrain roughness of *0.277 m* (Hurst exponent $H = 0.845$), which is *15.9% rougher* than LOLA laser altimetry (*0.239 m*, $H = 0.854$). Rovers sized purely from smoothed LOLA maps underestimate suspension wear and wheel slip.
-- *Exposing a False Ice Trap (20 m Artifact Refuted):* Coarser 20-meter maps flagged a Permanently Shadowed Region (PSR) just 590 meters from the ridge crest (89.4209° S, 223.5772° E). At 5-meter resolution, that spot actually receives direct sunlight (`PSR_5m = false`, shadow-persistence ratio `PRO = 0.4475`). Sending a drill rover there for ice would have wasted the entire mission.
-- *Locking Onto Two Real Micro-PSRs:* Across the 9 km² survey window, true 5-meter permanently shadowed cold traps cover *0.05345 km²* (0.594% of the area), including two verified reachable targets at *89.4759° S, 223.2799° E* (1,125 m from crest, `PRO_5m = 0.3679`) and *89.4844° S, 221.4479° E* (1,432 m from crest, `PRO_5m = 0.6614`).
-
-#block(breakable: false)[
-  #image("figures_v2/fig5_empirical_5m_connecting_ridge.png", width: 100%)
-  #caption-text("5")[
-    *Empirical 5-Meter Connecting Ridge Ground Truth.* Left: Sunlight and maximum eclipse cliff across a 100-meter touchdown error (-4.61 m NW drop). Center: Surface roughness gap (+15.9% higher roughness revealed by LROC SfS vs. LOLA). Right: 5-meter verification refuting the false 20-meter PSR artifact at 590 m while confirming real micro-PSR ice targets at 1,125 m and 1,432 m.
-  ]
-]
-
-#pagebreak()
+#figure(
+  placement: auto,
+  image("figures_v2/fig2_nasa_pgda104_ldem_sdem.png", width: 98%),
+  caption: [*Direct Comparison of Paired 5 m/pixel NASA Elevation Products.* Authentic NASA GSFC PGDA Product 104 plate (Bertone et al., 2026) comparing LOLA laser altimetry (LDEM, left) against LROC NAC Shape-from-Shading (SDEM, right). Optical shading resolves crisp meter-scale ridges and small crater rims inside the smooth interpolation gaps between LOLA laser tracks.],
+) <fig:pgda104>
 
 // ============================
-// SECTION 6
+// SECTION 3: METHODOLOGY
 // ============================
-= 6. How the Math and Software Work (Plain-English Walkthrough)
+= Methodology: Horizon Ray-Marching, Limb-Darkened Flux, and Kleene $K_3$ Logic
 
-Every chart and table in this report comes from deterministic physics and open-source Python and browser WebGL code. Below is how each step works in plain terms, followed by the exact equation used in the solver.
+== Nested Spherical-Geodesic Horizon Ray-Marching
 
-== 6.1 Pole-Safe Map Coordinates (Preventing 32-Bit GPU Drift)
-NASA polar maps use a South Polar Stereographic grid centered right on the South Pole ($-90^ degree$). If a browser WebGL shader uses the textbook inverse formula $arcsin(-cos c)$ near the pole, 32-bit floating-point rounding loses precision because $cos c$ is almost 1. SHADOWLINE 4.0 rewrites the latitude formula using a small-angle half-sine identity so the coordinate error stays strictly below *0.22 meters* everywhere in 32-bit arithmetic:
-$ phi = -pi / 2 + 2 arctan(rho / (2 R_M k_0)), quad rho = sqrt(x^2 + y^2) $
-where $R_M = 1737.4" km"$ is the LOLA reference sphere radius and $k_0 = 1$ (tangent at the pole, matching NASA PDS South Polar GeoTIFFs).
+Because the Moon lacks an atmosphere, optical refraction is zero and surface visibility is purely geometric. For a candidate site at ground elevation $h_"ground"$ with a solar array or antenna mast of height $h_"mast"$, the observer sits at radial distance $r_"obs" = R_M + h_"ground" + h_"mast"$ from the lunar center. Along 720 discrete azimuths ($Delta psi = 0.5 degree$, matching the Sun's $0.53 degree$ angular diameter as recommended by De Rosa et al., 2012), SHADOWLINE 4.0 marches outward along great-circle geodesics in a nested step schedule: fine 5 m steps near the lander (capturing nearby boulders and ridge crests), transitioning smoothly through medium steps out to a 300 km perimeter (capturing distant polar massifs).
 
-== 6.2 Matching the Moon's Two Coordinate Frames (Preventing a 663-Meter Shift)
-Lunar maps are published in the Mean Earth/Polar Axis frame (`MOON_ME`), while JPL DE440 orbital mechanics use the Principal Axis frame (`MOON_PA`). Mixing the two frames without applying the official DE440 Euler rotation shifts every South Pole coordinate by *662.9 meters* (and *875.2 meters* at the equator), which is more than enough to drop a lander off Connecting Ridge into a 19-day blackout. SHADOWLINE 4.0 applies the exact `MOON_PA` to `MOON_ME` rotation before any ray-casting begins.
+At ground arc distance $s$ (central angle $alpha = s / R_M$), a terrain sample of radius $r_"terr"(s, psi) = R_M + h_"terr"(s, psi)$ subtends an exact spherical elevation angle:
+$ theta(s, psi) = arctan((r_"terr"(s, psi) cos alpha - r_"obs") / (r_"terr"(s, psi) sin alpha)) $ <eq:horiz>
+The local horizon mask along azimuth $psi$ is the maximum obstruction angle over the full search range:
+$ H(psi) = max_(s in (0, 300 " km"]) theta(s, psi) $ <eq:hmax>
+Using Equation @eq:horiz rather than a flat-plane approximation automatically includes lunar curvature, ensuring that distant mountains drop below the spherical horizon by the exact geometric amount ($approx s^2 / (2 R_M)$ at moderate range, exact at 300 km).
 
-== 6.3 Tracing the 360-Degree Horizon on a Curved Moon
-Because the Moon has no atmosphere to bend light, the local horizon is pure geometry. Along 720 compass directions (every $0.5^ degree$), the solver marches outward in nested steps from *5 meters* (capturing nearby rocks and ridge crests) out to *300 kilometers* (capturing distant mountain ranges). At each step distance $s$ (central angle $alpha = s / R_M$), the terrain elevation angle seen from an observer at radius $r_"obs" = R_M + h_"ground" + h_"mast"$ is:
-$ theta(s, psi) = arctan((r_"terr" cos alpha - r_"obs") / (r_"terr" sin alpha)), quad H(psi) = max_(s in (0, 300" km"]) theta(s, psi) $
-Subtracting the lunar curvature term automatically accounts for distant mountains dropping below the spherical horizon.
+== Closed-Form Linear Limb-Darkened Solar Flux Integration
 
-== 6.4 Partial Sunsets and Solar Limb Darkening
-The Sun is not a pinpoint star; at the Moon's distance it spans *0.53 degrees* across the sky, and its outer edge (limb) is dimmer than its bright center (linear limb-darkening coefficient $u = 0.6$). When a ridge slices partway across the Sun, SHADOWLINE 4.0 integrates the exact visible fraction of the limb-darkened solar disk using a closed-form analytic solution (verified against high-order numerical quadrature to a residual of $1.10 times 10^(-14)$), plus a 2D sloped-horizon solver when the ridge tilts diagonally across the Sun.
+Treating the Sun as a point source creates artificial step-function power cutoffs. At 1 AU, the solar disk spans an angular radius $R_sun approx 0.2666 degree$ (full diameter $0.533 degree$), and its surface brightness decreases toward the edge according to linear limb darkening $I(mu) = I_0 (1 - u + u mu)$, where $mu = sqrt(1 - (r / R_sun)^2)$ and $u = 0.6$ for broadband visible-to-near-infrared photovoltaic response.
 
-== 6.5 Honest Data Provenance & Software Verification
-Good science separates measured data from synthetic tests. In SHADOWLINE 4.0:
-- *Live Measured & Empirical Inputs:* All 8,760-hour annual and 720-hour seasonal Sun/Earth ephemerides are live SHA-256-verified NASA JPL Horizons DE440 downloads (`s1: 3d7e4ee3`, `s2: db8b268f`, `e1: 3f70a48d`, `e2: 10c1ccb7`). All 5-meter Connecting Ridge touchdown, roughness, and PSR numbers come directly from the published empirical 5 m dataset (Coyan et al. 2025 / TerraNova Robotics 2025). All orbital imagery is public-domain NASA GSFC (SVS 5013 and PGDA 104).
-- *Automated Unit Verification:* Every geometric formula, spherical horizon dip, azimuth convergence check, and Kleene $K_3$ logic transition is locked behind an automated `pytest` verification suite (`scripts/test_scientific_pipeline.py`), which passes 4/4 deterministic physics gates on every code update.
-- *AI Tool Disclosure:* In full compliance with NASA Space Apps Challenge 2026 rules, generative AI assistants were used for literature organization, TypeScript/WebGL scaffolding, and typesetting layout. Every physical equation, ephemeris download, and empirical dataset value was independently verified in Python against primary NASA PDS and JPL Horizons references.
+Let $h_"norm" = (H(psi_sun) - alpha_sun) / R_sun in [-1, 1]$ denote the normalized horizon height across the solar disk (where $h_"norm" <= -1$ is 100% sunlit and $h_"norm" >= +1$ is 0% sunlit). For a locally horizontal horizon, the unocculted limb-darkened flux fraction $F(h_"norm"; u)$ evaluates in exact closed form by separating the uniform disk segment ($1 - u$ term) and the spherical-cap limb-darkened integral ($u$ term):
+$ F(h_"norm"; u) = ((1 - u) A_"seg"(h_"norm") + u L_"cap"(h_"norm")) / (pi (1 - u / 3)) $ <eq:limb>
+Against high-order adaptive numerical quadrature across 1,000 test points, our closed-form implementation achieves a maximum absolute residual of *$1.10 times 10^(-14)$* while running orders of magnitude faster in both Python and browser WebGL. When the local horizon tilts steeply across the solar azimuth ($|d H / d psi| > 0$), SHADOWLINE 4.0 switches to a 2D sloped-horizon numerical quadrature over the circular disk to preserve sub-percent power accuracy.
 
-#pagebreak()
+== Strong Kleene Three-Valued Logic ($K_3$) and Uncertainty Propagation
+
+When LOLA (LDEM) and LROC SfS (SDEM) disagree on horizon elevation by even $0.25 degree$, one model can predict full solar power while the other predicts an eclipse. Binary classifiers hide this disagreement. SHADOWLINE 4.0 maps each DEM's evaluation at epoch $t$ into a three-valued Kleene state in ${T, U, F}$ (where $T$ = PASS, $F$ = FAIL, and $U$ = UNKNOWN) after propagating vertical DEM uncertainty via Monte Carlo horizon perturbations. The composite mission state $S_"K3" = S_"LDEM" and_"K3" S_"SDEM"$ follows the Strong Kleene conjunction table shown in Table 2.
+
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Strong Kleene ($K_3$) Paired-DEM Decision Matrix Used in SHADOWLINE 4.0.* A site or epoch clears as PASS only when both LOLA and LROC SfS agree.],
+  table(
+    columns: (auto, auto, auto, 1fr),
+    stroke: none,
+    inset: (x: 6pt, y: 4.5pt),
+    align: (center, center, center, left),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*LOLA (LDEM)*], [*LROC SfS (SDEM)*], [*Composite $K_3$*], [*Operational Mission Action*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [PASS ($T$)], [PASS ($T$)], [*PASS ($T$)*], [Invariant safe clearance; both elevation maps agree.],
+    [FAIL ($F$)], [FAIL ($F$)], [*FAIL ($F$)*], [Confirmed shadow or slope hazard; reject site or window.],
+    [PASS ($T$)], [FAIL ($F$)], [*UNKNOWN ($U$)*], [Decision reversal: raise solar mast or task LROC stereo recon.],
+    [FAIL ($F$)], [PASS ($T$)], [*UNKNOWN ($U$)*], [Map conflict: hold clearance and budget extra battery margin.],
+    [Any ($T, U$)], [UNKNOWN ($U$)], [*UNKNOWN ($U$)*], [Borderline Monte Carlo uncertainty; flag for engineering review.],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:kleene>
+
+To convert map disagreement directly into spacecraft hardware mass, SHADOWLINE 4.0 computes the worst-case eclipse-duration discrepancy between the conservative $K_3$ bound and the optimistic single-DEM estimate, expressed as an extra battery energy margin for a nominal lander survival load $P_"load" = 1.5 " kW"$:
+$ Delta E_"batt" = P_"load" dot (tau_"dark, K3" - min(tau_"dark, LDEM", tau_"dark, SDEM")) $ <eq:batt>
 
 // ============================
-// SECTION 7
+// SECTION 4: ANNUAL RESULTS
 // ============================
-= 7. Mission Planner Go / Hold / No-Go Decision Checklist
+= Full-Year 1-Hour Ephemeris Results at Connecting Ridge
 
-Before approving a lunar South Pole landing site or rover traverse, mission directors can run five plain-language checks directly inside the SHADOWLINE 4.0 browser studio (partofcosmos-site.github.io/shadowline-v4):
+To avoid seasonal bias and 6-hour eclipse aliasing, we executed a uniform 1-hour live NASA JPL Horizons DE440 audit across 365.0 days (8,760 consecutive hourly epochs) at Connecting Ridge (89.45° S, 222.69° E, $h = 2.042 " km"$), supplemented by dedicated 30.0-day (720 h) peak summer and deep winter stress tests. Every live ephemeris download is cryptographically locked by SHA-256 digest (`s1: 3d7e4ee3`, `s2: db8b268f`, `e1: 3f70a48d`, `e2: 10c1ccb7`). Figure 3 illustrates the hourly DE440 solar/Earth tracks alongside the limb-darkened occultation profile, and Table 3 reports the full quantitative audit across 0 m, 2 m, and 10 m mast heights.
 
-1. *Dual-Map Agreement ($K_3$ Gate):* Confirm that both LOLA (PGDA 78) and LROC SfS (PGDA 104) agree on *PASS* across the primary mission window. Any *UNKNOWN* flag triggers either a mast-height upgrade or an orbital stereo recon request.
-2. *Mast-Height Recovery Margin:* Verify that the lander's solar array height (2 m for short CLPS missions, 6 m to 10 m for sustained stations) keeps the worst single continuous eclipse strictly inside the spacecraft's lithium-ion battery survival limit plus the map-disagreement margin ($Delta E_"batt"$).
-3. *100-Meter Touchdown Sensitivity Buffer:* Check illumination not only at the bullseye target, but across the entire 100-meter 3-sigma landing ellipse. As Table 3 proves, drifting 100 m off a polar crest can double the longest freeze.
-4. *DSN Parallax & Radio Overlap:* Evaluate Direct-to-Earth contact with a realistic 5-degree antenna mask across Goldstone, Madrid, and Canberra, and verify that autonomous fault recovery covers any multi-day radio silence.
-5. *5-Meter Ice-Target Verification:* Before committing a drill rover to a nearby Permanently Shadowed Region, confirm `PSR_5m = true` at 5-meter resolution so the rover never drives into a sunlit 20-meter map artifact.
+#figure(
+  placement: auto,
+  image("figures_v2/fig3_de440_and_limb_darkening.png", width: 98%),
+  caption: [*Live JPL Horizons DE440 Ephemeris Dynamics and Limb-Darkened Occultation Curve.* Left: Uniform 1-hour topocentric Sun and Earth elevation tracks at Connecting Ridge across the annual cycle. Right: Exact closed-form linear limb-darkening ($u = 0.6$) solar flux transition versus normalized horizon height, verified to a numerical residual of $1.10 times 10^(-14)$.],
+) <fig:de440>
 
-#rule-box("Bottom-Line Recommendation for Connecting Ridge (89.45° S, 222.69° E)")[
-  *VERDICT: CONDITIONAL GO WITH ELEVATED MAST AND PRECISION LANDING.* Connecting Ridge delivers exceptional high-latitude solar power (83.78% guaranteed annual sunlight at 2 m, rising to *93.16%* at 10 m), with verified micro-PSR water-ice targets 1.1 to 1.4 km away. However, it is *not* safe for a low-deck lander with wide landing scatter or no relay plan: a 100 m northwest miss cuts sunlight to 50.38% (473 h freeze), and realistic 5-degree Direct-to-Earth radio contact drops to 14.91% (up to 23.4 days silent). Deploying a 6 m to 10 m solar mast, terrain-relative navigation (< 50 m accuracy), and LunaNet relay support turns Connecting Ridge into a high-uptime polar power hub.
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Full-Year (8,760 h) and Seasonal (720 h) Illumination, $K_3$ Uncertainty, and Battery Margin Audit at Connecting Ridge (89.45° S, 222.69° E, $h = 2.042$ km).*],
+  table(
+    columns: (auto, auto, auto, auto, auto, auto, auto, auto),
+    stroke: none,
+    inset: (x: 4.5pt, y: 4.5pt),
+    align: (left, right, right, right, right, right, right, right),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*Window / Mast*], [*LDEM Sun*], [*SDEM Sun (±1σ)*], [*Max Dark (L/S/K₃)*], [*K₃ PASS*], [*K₃ UNK*], [*K₃ FAIL*], [*ΔE_batt (1.5 kW)*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [Annual 0 m], [80.22%], [80.37% ± 0.11%], [405 / 390 / 405 h], [79.08%], [2.43%], [18.49%], [22.5 kWh],
+    [Annual 2 m], [84.44%], [84.65% ± 0.10%], [214 / 206 / 214 h], [83.78%], [1.53%], [14.69%], [12.0 kWh],
+    [Annual 10 m], [93.71%], [93.24% ± 0.07%], [134 / 135 / 138 h], [93.16%], [0.63%], [6.21%], [6.0 kWh],
+    table.hline(stroke: 0.5pt + rgb("#AAAAAA")),
+    [Summer 30 d (All)], [100.00%], [100.00%], [0 / 0 / 0 h], [100.00%], [0.00%], [0.00%], [0.0 kWh],
+    [Winter 30 d (0 m)], [38.75%], [40.69% ± 0.62%], [Deep winter], [36.11%], [5.28%], [58.61%], [38 h UNK],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:annual>
+
+Three engineering conclusions stand out immediately from Table 3 and Figure 4:
+1. *Non-Linear Mast Leverage:* Elevating solar panels from a 0 m ground deck to a 2 m lander deck cuts the longest continuous eclipse nearly in half (from 405.0 h to 214.0 h) while adding 4.70 percentage points of guaranteed $K_3$ PASS sunlight. Extending to a 10 m deployable mast pushes guaranteed annual sunlight to *93.16%*, trims the worst single eclipse to *138.0 h* (5.75 days), and shrinks the $K_3$ UNKNOWN zone from 2.43% down to 0.63%.
+2. *Battery Mass Savings:* At a 1.5 kW survival draw, the extra lithium-ion battery margin required purely to absorb inter-DEM eclipse disagreement drops from *22.5 kWh* at 0 m to *12.0 kWh* at 2 m and *6.0 kWh* at 10 m. At typical space-qualified battery specific energies (~150 Wh/kg), a 10 m lightweight mast saves roughly 110 kg of uncertainty-driven battery mass compared with a ground-level array.
+3. *Summer Snapshot Bias:* All three mast heights show 100.0% continuous sunlight during the 30-day peak southern summer window, yet a 0 m package drops to 38.75% (LDEM) / 40.69% (SDEM) in deep winter with 38 hours (5.28%) of direct map disagreement. Mission sizing based on summer-only windows severely underestimates winter survivability requirements.
+
+#figure(
+  placement: auto,
+  image("figures_v2/fig4_annual_k3_and_battery_trade.png", width: 98%),
+  caption: [*Annual $K_3$ Decision Sensitivity, DSN Parallax, and Battery Margin Trade-Off.* Compares guaranteed PASS, UNKNOWN hold, and FAIL fractions across 0 m, 2 m, and 10 m masts alongside the worst-case single-eclipse battery reserve penalty ($Delta E_{"batt"}$ at 1.5 kW) and DTE communication sensitivity.],
+) <fig:annual>
+
+// ============================
+// SECTION 5: DTE & DSN PARALLAX
+// ============================
+= Direct-to-Earth Communications and DSN Topocentric Parallax
+
+Continuous solar power is insufficient if a lander cannot downlink science data or receive fault-recovery commands. Because Earth sits near the lunar South Pole horizon and traces a monthly optical-libration oval of roughly ±7.9° in longitude and ±6.7° in latitude, Earth repeatedly dips behind local crater walls. Furthermore, NASA's three Deep Space Network (DSN) complexes (Goldstone, Madrid, and Canberra) are separated across Earth's 12,742 km diameter. As seen from the Moon, this baseline introduces up to 0.95° of topocentric parallax, meaning that geocenter-only visibility calculations misstate true ground-station contact windows.
+
+Table 4 summarizes our 8,760-hour Direct-to-Earth (DTE) audit at Connecting Ridge under both an idealized 0° geometric horizon mask and a realistic 5° operational antenna elevation mask (required to avoid multipath signal bounce off rough polar regolith).
+
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Full-Year (8,760 h) Direct-to-Earth Radio Uptime, DSN Parallax Spread, and Simultaneous Sun + Radio Availability at Connecting Ridge.*],
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    stroke: none,
+    inset: (x: 6pt, y: 4.5pt),
+    align: (left, right, right, right, right),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*Antenna Elevation Mask*], [*Geocenter Uptime*], [*DSN Parallax Range*], [*Max Radio Blackout*], [*Sun $and$ DTE ($K_3$ PASS)*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [0° Geometric Mask], [43.72%], [39.19% to 48.26%], [374.0 h (15.6 days)], [40.50%],
+    [5° Operational Mask], [15.70%], [2.13% to 22.66%], [562.0 h (23.4 days)], [14.91%],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:dte>
+
+The operational constraint is severe. Under a 0° mask, simultaneous sunlight and DTE radio contact occur only *40.50%* of the year, with unbroken radio blackouts lasting up to *374.0 h* (15.6 days). Once a realistic 5° operational mask is enforced, DSN station uptime varies dramatically from *2.13%* to *22.66%* depending on station latitude and lunar declination, simultaneous Sun + DTE $K_3$ availability falls to *14.91%*, and the longest radio silence stretches to *562.0 h* (23.4 days). Sustained operations on Connecting Ridge therefore require either robust onboard autonomy during three-week radio blackouts or an orbital polar communications relay (such as NASA's LunaNet).
+
+// ============================
+// SECTION 6: EMPIRICAL 5m VALIDATION
+// ============================
+= Empirical 5-Meter Validation, Surface Roughness, and PSR Verification
+
+Regional 20 m to 240 m elevation models portray Connecting Ridge as a smooth, forgiving crest. To test SHADOWLINE 4.0 against measured high-resolution surface ground truth, we cross-checked our methodology against the empirical 5 m/pixel Connecting Ridge benchmark dataset centered at 89.439° S, 222.856° E (Coyan et al., 2025 / TerraNova Robotics, 2025). Table 5 documents the sharp illumination cliff created by a 100-meter touchdown scatter.
+
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Empirical 5 m/pixel Connecting Ridge Touchdown Sensitivity (89.439° S, 222.856° E; Coyan et al., 2025).* Drifting 100 m northwest (-4.61 m elevation drop) halves 2 m sunlight and doubles the longest eclipse.],
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    stroke: none,
+    inset: (x: 6pt, y: 4.5pt),
+    align: (left, right, right, right, right),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*Touchdown Offset*], [*2 m Mast Sun*], [*2 m Max Dark*], [*4 m Mast Sun*], [*4 m Max Dark*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [On-Crest Target (0 m)], [89.86%], [236 h (9.8 d)], [94.01%], [99 h (4.1 d)],
+    [100 m West], [88.58%], [168 h (7.0 d)], [93.58%], [138 h (5.8 d)],
+    [100 m Northwest (-4.61 m)], [50.38%], [473 h (19.7 d)], [75.32%], [345 h (14.4 d)],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:empirical>
+
+Moving just 100 meters northwest of the ridge crest drops surface elevation by 4.61 m, cutting 2 m solar illumination from *89.86%* to *50.38%* and doubling the worst continuous darkness from *236 h* to *473 h* (19.7 days). Even with a 4 m mast, the 100 m northwest offset experiences a 345 h (14.4-day) freeze. Precision terrain-relative navigation (< 50 m 3-sigma touchdown ellipse) is therefore essential for polar ridge landings.
+
+Three additional empirical 5 m results directly validate the dual-DEM approach (Figure 5):
+1. *5-Meter Surface Roughness Divergence (+15.9%):* Across the Connecting Ridge survey area, the 5 m LROC SfS model measures a root-mean-square elevation roughness $S(5 " m") = 0.277 " m"$ (Hurst exponent $H = 0.845$), compared with $S(5 " m") = 0.239 " m"$ ($H = 0.854$) in 5 m LOLA altimetry. Optical SfS therefore exposes *15.9% greater meter-scale terrain roughness* that interpolated laser altimetry smooths away, directly affecting rover suspension sizing and wheel slip.
+2. *Refutation of a 20-Meter PSR Artifact:* A coarser 20 m elevation map flagged a candidate Permanently Shadowed Region 590 m from the crest (89.4209° S, 223.5772° E). At 5 m/pixel, direct ray-tracing refutes permanent shadow (`PSR_5m = false`, shadow-persistence ratio `PRO = 0.4475`), preventing a rover from traversing toward a sunlit false-positive ice target.
+3. *Confirmation of Reachable Micro-PSR Cold Traps:* True 5 m permanently shadowed areas occupy *0.05345 km²* (0.594% of the 9 km² survey domain), confirming two scientifically valid water-ice cold traps within rover traverse range at *89.4759° S, 223.2799° E* (1,125 m from crest, `PRO_5m = 0.3679`) and *89.4844° S, 221.4479° E* (1,432 m from crest, `PRO_5m = 0.6614`).
+
+#figure(
+  placement: auto,
+  image("figures_v2/fig5_empirical_5m_connecting_ridge.png", width: 98%),
+  caption: [*Empirical 5 m/pixel Connecting Ridge Validation.* Left: Sharp illumination and max-eclipse cliff across a 100 m touchdown scatter (-4.61 m NW drop). Center: Surface roughness gap (+15.9% higher $S(5" m")$ in SfS than LOLA). Right: 5 m PSR verification refuting the false 20 m artifact at 590 m while confirming reachable micro-PSR cold traps at 1,125 m and 1,432 m.],
+) <fig:empirical>
+
+// ============================
+// SECTION 7: VERIFICATION & LIMITATIONS
+// ============================
+= Software Verification, Limitations, and Scientific Provenance
+
+Every mathematical core in SHADOWLINE 4.0 is backed by an automated deterministic test suite (`scripts/test_scientific_pipeline.py`) running in Python 3.12 with `pytest`, alongside a zero-backend browser WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). Table 6 summarizes the four automated verification gates executed on every repository commit.
+
+#figure(
+  placement: auto,
+  kind: table,
+  caption: [*Deterministic Automated Verification Suite (`pytest scripts/test_scientific_pipeline.py`, 4/4 Passing).*],
+  table(
+    columns: (auto, 1fr, auto),
+    stroke: none,
+    inset: (x: 6pt, y: 4.5pt),
+    align: (left, left, center),
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+    [*Gate*], [*Physical & Numerical Invariant Verified*], [*Status*],
+    table.hline(stroke: 0.5pt + rgb("#141413")),
+    [Gate 1], [Spherical horizon dip on smooth Moon ($R_M = 1737.4$ km) & pole-safe inverse bound ($< 0.22$ m)], [PASS],
+    [Gate 2], [Closed-form linear limb-darkening occultation integral vs. numerical quadrature ($<= 1.10 times 10^(-14)$)], [PASS],
+    [Gate 3], [DE440 `MOON_PA` to `MOON_ME` frame rotation & azimuthal mesh convergence (720 rays)], [PASS],
+    [Gate 4], [Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, and SHA-256 ephemeris integrity], [PASS],
+    table.hline(stroke: 1.0pt + rgb("#141413")),
+  ),
+) <tab:gates>
+
+== Honest Provenance and Current Limitations
+
+Rigorous planetary engineering requires separating verified measurements from modeled approximations and stating current boundaries openly:
+1. *Data Provenance:* All 8,760-hour annual and 720-hour seasonal solar/Earth ephemerides are live SHA-256-verified NASA JPL Horizons DE440 downloads. All 5 m Connecting Ridge touchdown-scatter, roughness, and PSR metrics are drawn directly from the empirical 5 m dataset (Coyan et al., 2025). All orbital imagery is public-domain NASA GSFC (SVS 5013 and PGDA 104).
+2. *Sub-5-Meter Boulders and Thermal Inertia:* Even 5 m/pixel SfS rasters cannot resolve 0.5 m to 2 m boulders that can shadow low rover solar panels, and SHADOWLINE 4.0 currently models direct geometric irradiance rather than full regolith thermal inertia or doubly scattered crater-wall light inside PSRs (Gläser et al., 2018).
+3. *Multi-Site Scaling:* While the browser explorer supports arbitrary user pins across the South Polar cap, full 8,760-hour paired-DEM Monte Carlo runs in this paper focus on Connecting Ridge as the primary benchmark; extending uniform 1-hour paired-DEM audits to all nine October 2024 Artemis III regions (including Mons Mouton, Malapert Massif, and Nobile Rim) is the immediate next milestone.
+4. *AI Tool Disclosure:* In full compliance with NASA Space Apps Challenge 2026 and open-science transparency standards, generative AI tools were used as assistive aids for literature organization, WebGL/TypeScript scaffolding, and Typst typesetting. All astrodynamic equations, ephemeris ingestions, numerical checks, and empirical validations were executed and verified in deterministic Python code against primary NASA PDS and JPL Horizons sources.
+
+// ============================
+// SECTION 8: CONCLUSIONS
+// ============================
+= Conclusions and Operational Mission Recommendations
+
+Pairing 5 m/pixel LOLA laser altimetry (PGDA 78) with 5 m/pixel LROC NAC Shape-from-Shading topography (PGDA 104) through Strong Kleene three-valued logic ($K_3$) exposes meter-scale shadowing risks that single-DEM tools conceal. Across a full 8,760-hour live DE440 annual audit at Connecting Ridge, SHADOWLINE 4.0 demonstrates that mast elevation (0 m to 10 m) is the single highest-leverage design parameter for polar survival, raising guaranteed annual sunlight from 79.08% to 93.16%, shrinking the worst continuous freeze from 405.0 h to 138.0 h, and cutting uncertainty-driven battery mass by 73% (22.5 kWh down to 6.0 kWh at 1.5 kW).
+
+Before approving any lunar South Pole landing site or rover traverse, mission planners should enforce five quantitative rules directly supported by this study:
+1. *Require Dual-DEM $K_3$ PASS:* Never clear a landing window on a single interpolated DEM; treat any LOLA/SfS conflict as UNKNOWN until mitigated by mast height or targeted LROC NAC stereo imaging.
+2. *Size Batteries to the $K_3$ Worst Eclipse Plus Margin:* Size lithium-ion survival reserves against the uniform 1-hour annual worst eclipse plus $Delta E_"batt"$ rather than summer averages.
+3. *Audit the Full 100 m Landing Ellipse:* Require precision terrain-relative navigation (< 50 m 3-sigma scatter) on polar ridges, where a 100 m northwest miss doubles maximum eclipse duration (236 h to 473 h).
+4. *Plan for Multi-Week DTE Silence:* Evaluate Direct-to-Earth links with DSN topocentric parallax and a 5° operational mask (14.91% simultaneous Sun + DTE at Connecting Ridge; up to 23.4 days silent), provisioning either onboard fault autonomy or a LunaNet polar relay.
+5. *Verify Ice Targets at 5-Meter Resolution:* Confirm `PSR_5m = true` before committing a drill rover so mission time is never lost on sunlit 20 m map artifacts.
+
+#note-rule("Connecting Ridge Operational Verdict (89.45° S, 222.69° E)")[
+  *Conditional Go for Elevated-Mast, Precision-Guided Missions.* Connecting Ridge offers 93.16% guaranteed annual sunlight on a 10 m mast and verified micro-PSR water-ice targets 1.1 to 1.4 km away, making it a strong candidate for sustained Artemis IV+ power infrastructure. It is unsuitable for low-deck (0 m to 2 m) landers with wide touchdown scatter (> 50 m) or no lunar relay support.
 ]
 
 // ============================
 // REFERENCES
 // ============================
-= References and Primary NASA Data Sources
+#heading(numbering: none)[References]
 
-#set text(size: 8.8pt)
-#set par(leading: 0.58em, spacing: 0.45em, hanging-indent: 1.4em)
+#set text(size: 8.6pt)
+#set par(leading: 0.54em, spacing: 0.42em, first-line-indent: 0pt, hanging-indent: 1.5em)
 
-1. Barker, M. K., Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Head, J. W. (2021). Improved LOLA elevation maps for South Pole landing sites: Error estimates and their impact on illumination conditions. *Planetary and Space Science*, 203, 105119. NASA GSFC PGDA Product 78 (`https://pgda.gsfc.nasa.gov/products/78`).
-2. Bertone, S., Barker, M. K., Mazarico, E., et al. (2026). High-resolution Lunar South Pole digital elevation models from LROC NAC Shape-from-Shading. *The Planetary Science Journal* (DOI: 10.3847/PSJ/ae5b70). NASA GSFC PGDA Product 104 (`https://pgda.gsfc.nasa.gov/products/104`) and Zenodo archive (`https://doi.org/10.5281/zenodo.17954508`, 14 files, 24.74 GiB).
-3. Coyan, J., et al. / TerraNova Robotics (2025). Empirical 5 m/pixel Connecting Ridge illumination, surface roughness, and micro-PSR verification dataset (89.439° S, 222.856° E).
-4. Gläser, P., Oberst, J., Neumann, G. A., Mazarico, E., Speyerer, E. J., & Robinson, M. S. (2018). Illumination conditions at the lunar poles: Implications for future exploration. *Planetary and Space Science*, 162, 170-178.
-5. Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Torrence, M. H. (2011). Illumination conditions of the lunar polar regions using LOLA topography. *Icarus*, 211(2), 1066-1081.
-6. NASA Artemis III Science Definition Team (2020). *Artemis III Science Definition Report* (NASA/SP-20205009602), and NASA October 2024 Artemis III Candidate Landing Regions Update.
-7. NASA Goddard Space Flight Center Scientific Visualization Studio (SVS 5013). *Artemis III Candidate Landing Regions* (`https://svs.gsfc.nasa.gov/5013/`).
-8. NASA Jet Propulsion Laboratory (JPL) Horizons On-Line Ephemeris System, DE440/DE441 Planetary and Lunar Ephemerides (`https://ssd.jpl.nasa.gov/horizons/`).
+Alexandrov, O., & Beyer, R. A. (2018). Multiview Shape-from-Shading for planetary images. *Earth and Space Science*, 5, 652–666. DOI: 10.1029/2018EA000390.
+
+Barker, M. K., Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Head, J. W. (2021). Improved LOLA elevation maps for South Pole landing sites: Error estimates and their impact on illumination conditions. *Planetary and Space Science*, 203, 105119. DOI: 10.1016/j.pss.2020.105119. (NASA GSFC PGDA Product 78: pgda.gsfc.nasa.gov/products/78).
+
+Bertone, S., Barker, M. K., Mazarico, E., et al. (2026). High-resolution Lunar South Pole digital elevation models from LROC NAC Shape-from-Shading. *The Planetary Science Journal*. DOI: 10.3847/PSJ/ae5b70. (NASA GSFC PGDA Product 104: pgda.gsfc.nasa.gov/products/104; Zenodo dataset DOI: 10.5281/zenodo.17954508, 14 files, 24.74 GiB).
+
+Coyan, J., et al. / TerraNova Robotics (2025). Empirical 5 m/pixel Connecting Ridge illumination, surface roughness, and micro-PSR verification dataset (89.439° S, 222.856° E).
+
+De Rosa, D., Bussey, B., Cahill, J. T., Lutz, T., Crawford, I. A., Hackwill, T., Gasselt, S. v., Neukum, G., Witte, L., McGovern, A., Grindrod, P. M., & Carpenter, J. D. (2012). Characterisation of potential landing sites for the European Space Agency's Lunar Lander project. *Planetary and Space Science*, 74(1), 224–246. DOI: 10.1016/j.pss.2012.08.002.
+
+Gläser, P., Scholten, F., De Rosa, D., Marco Figuera, R., Oberst, J., Mazarico, E., Neumann, G. A., & Robinson, M. S. (2014). Illumination conditions at the lunar south pole using high resolution Digital Terrain Models from LOLA. *Icarus*, 243, 78–90.
+
+Gläser, P., Oberst, J., Neumann, G. A., Mazarico, E., Speyerer, E. J., & Robinson, M. S. (2018). Illumination conditions at the lunar poles: Implications for future exploration. *Planetary and Space Science*, 162, 170–178. DOI: 10.1016/j.pss.2017.07.006.
+
+Hemmi, R., Inoue, H., Kikuchi, H., Sato, H., Miyamoto, H., Otake, H., & Yamamoto, M. (2025). LROC NAC-derived meter-scale topography of the Moon's South Polar landing sites: Digital terrain models and their quality assessments. *The Planetary Science Journal*, 6(11), 264. DOI: 10.3847/PSJ/ae10a4. (Zenodo dataset DOI: 10.5281/zenodo.17153447).
+
+Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Torrence, M. H. (2011). Illumination conditions of the lunar polar regions using LOLA topography. *Icarus*, 211(2), 1066–1081. DOI: 10.1016/j.icarus.2010.10.030.
+
+NASA Artemis III Science Definition Team (2020). *Artemis III Science Definition Report* (NASA/SP-20205009602), and NASA October 2024 Update on Nine Artemis III Candidate Landing Regions.
+
+NASA Goddard Space Flight Center Scientific Visualization Studio (SVS 5013). *Artemis III Candidate Landing Regions* (svs.gsfc.nasa.gov/5013).
+
+NASA Jet Propulsion Laboratory (JPL). *Horizons On-Line Ephemeris System* (DE440/DE441 Planetary and Lunar Ephemerides; ssd.jpl.nasa.gov/horizons).
+
+Noda, H., Araki, H., Goossens, S., Ishihara, Y., Matsumoto, K., Tazawa, S., Kawano, N., & Sasaki, S. (2008). Illumination conditions at the lunar polar regions by KAGUYA (SELENE) laser altimeter. *Geophysical Research Letters*, 35, L24203. DOI: 10.1029/2008GL035692.
+
+Park, R. S., Folkner, W. M., Williams, J. G., & Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. *The Astronomical Journal*, 161, 105 (15 pp). DOI: 10.3847/1538-3881/abd414.
+
+Speyerer, E. J., & Robinson, M. S. (2013). Persistently illuminated regions at the lunar poles: Ideal sites for future exploration. *Icarus*, 222(1), 122–136. DOI: 10.1016/j.icarus.2012.10.010.
