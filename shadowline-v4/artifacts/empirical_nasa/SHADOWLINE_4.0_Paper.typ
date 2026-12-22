@@ -175,7 +175,7 @@ Accurate polar horizon modeling requires every elevation raster and celestial ep
     table.hline(stroke: 1.0pt + rgb("#141413")),
     [*Source / Product*], [*Resolution / Cadence*], [*Reference / Identifier*], [*Role in SHADOWLINE 4.0*],
     table.hline(stroke: 0.5pt + rgb("#141413")),
-    [NASA PGDA Product 78], [5 m/px (~15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) & gap audit],
+    [NASA PGDA Product 78], [5 m/px (approx. 15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) & gap audit],
     [NASA PGDA Product 104], [5 m/px (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
     [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun & Earth topocentric vectors],
     [NASA GSFC SVS 5013], [Orbital elevation plates], [svs.gsfc.nasa.gov/5013], [Regional South Pole & Connecting Ridge context],
@@ -223,7 +223,7 @@ Treating the Sun as a point source creates artificial step-function power cutoff
 
 Let $h_"norm" = (H(psi_sun) - alpha_sun) / R_sun in [-1, 1]$ denote the normalized horizon height across the solar disk (where $h_"norm" <= -1$ is 100% sunlit and $h_"norm" >= +1$ is 0% sunlit). For a locally horizontal horizon, the unocculted limb-darkened flux fraction $F(h_"norm"; u)$ evaluates in exact closed form by separating the uniform disk segment ($1 - u$ term) and the spherical-cap limb-darkened integral ($u$ term):
 $ F(h_"norm"; u) = ((1 - u) A_"seg"(h_"norm") + u L_"cap"(h_"norm")) / (pi (1 - u / 3)) $ <eq:limb>
-Against high-order adaptive numerical quadrature across 1,000 test points, our closed-form implementation achieves a maximum absolute residual of *$1.10 times 10^(-14)$* while running orders of magnitude faster in both Python and browser WebGL. When the local horizon tilts steeply across the solar azimuth ($|d H / d psi| > 0$), SHADOWLINE 4.0 switches to a 2D sloped-horizon numerical quadrature over the circular disk to preserve sub-percent power accuracy.
+Against high-order adaptive numerical quadrature across 1,000 test points, our closed-form implementation achieves a maximum absolute residual of *$1.10 times 10^(-14)$* while running orders of magnitude faster in both Python and browser WebGL. When the local horizon tilts steeply across the solar azimuth ($|dif H \/ dif psi| > 0$), SHADOWLINE 4.0 switches to a 2D sloped-horizon numerical quadrature over the circular disk to preserve sub-percent power accuracy.
 
 == Strong Kleene Three-Valued Logic ($K_3$) and Uncertainty Propagation
 
@@ -276,7 +276,7 @@ To avoid seasonal bias and 6-hour eclipse aliasing, we executed a uniform 1-hour
     inset: (x: 4.5pt, y: 4.5pt),
     align: (left, right, right, right, right, right, right, right),
     table.hline(stroke: 1.0pt + rgb("#141413")),
-    [*Window / Mast*], [*LDEM Sun*], [*SDEM Sun (±1σ)*], [*Max Dark (L/S/K₃)*], [*K₃ PASS*], [*K₃ UNK*], [*K₃ FAIL*], [*ΔE_batt (1.5 kW)*],
+    [*Window / Mast*], [*LDEM Sun*], [*SDEM Sun (±1σ)*], [*Max Dark (L/S/K₃)*], [*K₃ PASS*], [*K₃ UNK*], [*K₃ FAIL*], [*$Delta E_"batt"$ (1.5 kW)*],
     table.hline(stroke: 0.5pt + rgb("#141413")),
     [Annual 0 m], [80.22%], [80.37% ± 0.11%], [405 / 390 / 405 h], [79.08%], [2.43%], [18.49%], [22.5 kWh],
     [Annual 2 m], [84.44%], [84.65% ± 0.10%], [214 / 206 / 214 h], [83.78%], [1.53%], [14.69%], [12.0 kWh],
@@ -290,13 +290,13 @@ To avoid seasonal bias and 6-hour eclipse aliasing, we executed a uniform 1-hour
 
 Three engineering conclusions stand out immediately from Table 3 and Figure 4:
 1. *Non-Linear Mast Leverage:* Elevating solar panels from a 0 m ground deck to a 2 m lander deck cuts the longest continuous eclipse nearly in half (from 405.0 h to 214.0 h) while adding 4.70 percentage points of guaranteed $K_3$ PASS sunlight. Extending to a 10 m deployable mast pushes guaranteed annual sunlight to *93.16%*, trims the worst single eclipse to *138.0 h* (5.75 days), and shrinks the $K_3$ UNKNOWN zone from 2.43% down to 0.63%.
-2. *Battery Mass Savings:* At a 1.5 kW survival draw, the extra lithium-ion battery margin required purely to absorb inter-DEM eclipse disagreement drops from *22.5 kWh* at 0 m to *12.0 kWh* at 2 m and *6.0 kWh* at 10 m. At typical space-qualified battery specific energies (~150 Wh/kg), a 10 m lightweight mast saves roughly 110 kg of uncertainty-driven battery mass compared with a ground-level array.
+2. *Battery Mass Savings:* At a 1.5 kW survival draw, the extra lithium-ion battery margin required purely to absorb inter-DEM eclipse disagreement drops from *22.5 kWh* at 0 m to *12.0 kWh* at 2 m and *6.0 kWh* at 10 m. At typical space-qualified battery specific energies (approx. 150 Wh/kg), a 10 m lightweight mast saves roughly 110 kg of uncertainty-driven battery mass compared with a ground-level array.
 3. *Summer Snapshot Bias:* All three mast heights show 100.0% continuous sunlight during the 30-day peak southern summer window, yet a 0 m package drops to 38.75% (LDEM) / 40.69% (SDEM) in deep winter with 38 hours (5.28%) of direct map disagreement. Mission sizing based on summer-only windows severely underestimates winter survivability requirements.
 
 #figure(
   placement: auto,
   image("figures_v2/fig4_annual_k3_and_battery_trade.png", width: 98%),
-  caption: [*Annual $K_3$ Decision Sensitivity, DSN Parallax, and Battery Margin Trade-Off.* Compares guaranteed PASS, UNKNOWN hold, and FAIL fractions across 0 m, 2 m, and 10 m masts alongside the worst-case single-eclipse battery reserve penalty ($Delta E_{"batt"}$ at 1.5 kW) and DTE communication sensitivity.],
+  caption: [*Annual $K_3$ Decision Sensitivity, DSN Parallax, and Battery Margin Trade-Off.* Compares guaranteed PASS, UNKNOWN hold, and FAIL fractions across 0 m, 2 m, and 10 m masts alongside the worst-case single-eclipse battery reserve penalty ($Delta E_"batt"$ at 1.5 kW) and DTE communication sensitivity.],
 ) <fig:annual>
 
 // ============================
