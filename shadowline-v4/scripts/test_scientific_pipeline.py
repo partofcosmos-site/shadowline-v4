@@ -197,9 +197,7 @@ def test_gate6_manuscript_publishing_gates():
     assert "m/px" not in text, "Informal 'm/px' unit found; use 'm/pixel'"
     assert "3-sigma" not in text, "ASCII '3-sigma' found; use math '$3 sigma$'"
 
-    # Check abstract length <= 250 words
-    m = re.search(r"ABSTRACT.*?
-(.*?)\*Keywords:", text, re.S)
+    m = re.search(r"\[ABSTRACT\]\)(.*?)_Keywords:_", text, re.S)
     assert m, "Could not locate ABSTRACT block"
     abs_clean = re.sub(r"\$[^$]+\$", "X", m.group(1))
     abs_clean = re.sub(r"#[a-zA-Z0-9_]+\([^)]*\)", " ", abs_clean)
