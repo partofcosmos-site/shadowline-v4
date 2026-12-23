@@ -291,8 +291,8 @@ def make_fig6():
     ax1.bar(x - w / 2, m2, width=w, color="#1a1a1a", edgecolor="#111111", lw=0.65, label="2 m mast")
     ax1.bar(x + w / 2, m4, width=w, color="#d9d9d9", edgecolor="#111111", lw=0.65, hatch="///", label="4 m mast")
     for i in range(len(sites)):
-        ax1.text(x[i] - w / 2, m2[i] + 1.8, d2[i], ha="center", va="bottom", fontsize=7.6)
-        ax1.text(x[i] + w / 2, m4[i] + 1.8, d4[i], ha="center", va="bottom", fontsize=7.6)
+        ax1.text(x[i] - w / 2 - 0.04, m2[i] + 2.5, d2[i], ha="center", va="bottom", fontsize=7.0)
+        ax1.text(x[i] + w / 2 + 0.04, m4[i] + 2.5, d4[i], ha="center", va="bottom", fontsize=7.0)
     ax1.set_xticks(x)
     ax1.set_xticklabels(sites)
     ax1.set_ylim(0, 114)
