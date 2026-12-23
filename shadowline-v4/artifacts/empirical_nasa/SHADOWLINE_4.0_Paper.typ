@@ -1,6 +1,8 @@
 #set document(
   title: "SHADOWLINE 4.0: Paired-DEM Spherical-Geodesic Horizon Modeling, Live DE440 Ephemeris Audits, and Kleene K3 Decision Sensitivity at the Lunar South Pole",
   author: ("Debanjan Biswas", "Aryan Anand"),
+  description: "Paired 5 m/pixel LOLA and LROC NAC Shape-from-Shading spherical-geodesic horizon modeling, 8,760-hour live NASA JPL Horizons DE440 ephemeris audits, Strong Kleene K3 decision sensitivity, and empirical 5 m validation at Connecting Ridge, Lunar South Pole.",
+  keywords: ("Lunar South Pole", "Digital Elevation Models", "LOLA", "LROC NAC Shape-from-Shading", "JPL Horizons DE440", "Kleene Three-Valued Logic", "Connecting Ridge"),
 )
 
 #set page(
@@ -179,7 +181,7 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
 
 == Numerical Conditioning of South Polar Stereographic Mapping
 
-NASA Planetary Data System (PDS) LOLA and LROC South Polar GeoTIFFs use a tangent South Polar Stereographic projection centered at latitude $phi_0 = -90 degree$, central meridian $lambda_0 = 0 degree$ E, scale factor $k_0 = 1$, zero false easting and northing, and the LOLA reference sphere radius $R_M = 1737.4$ km (distinct from the mean lunar radius of 1737.151 km). Pixel centers $(i, j)$ map to planar coordinates via $x_0 = x_"ul" + (j + 0.5) Delta x$ and $y_0 = y_"ul" - (i + 0.5) Delta y$, accounting for downward-increasing image rows.
+NASA Planetary Data System (PDS) LOLA and LROC South Polar GeoTIFFs use a tangent South Polar Stereographic projection centered at latitude $phi_0 = -90 degree$, central meridian $lambda_0 = 0 degree$ E, scale factor $k_0 = 1$, zero false easting and northing, and the LOLA reference sphere radius $R_M = 1,737.4$ km (distinct from the mean lunar radius of 1,737.151 km). Pixel centers $(i, j)$ map to planar coordinates via $x_0 = x_"ul" + (j + 0.5) Delta x$ and $y_0 = y_"ul" - (i + 0.5) Delta y$, accounting for downward-increasing image rows.
 
 Standard inverse formulas write $phi = arcsin(-cos c)$ with $c = 2 arctan(rho / (2 R_M k_0))$ and $rho = sqrt(x^2 + y^2)$. Near the pole ($rho << R_M$), $cos c = 1 - c^2 / 2 + O(c^4)$. In IEEE-754 single-precision arithmetic (machine epsilon $epsilon_"f32" = 2^(-24) approx 5.96 times 10^(-8)$, as used in WebGL shaders), $cos c$ rounds to unity whenever $c^2 / 2 < epsilon_"f32"$, introducing angular jitter $Delta phi_"naive" tilde sqrt(2 epsilon_"f32") approx 3.45 times 10^(-4)$ rad, or roughly 600 m on the lunar surface. We eliminate this cancellation by evaluating latitude directly from the half-angle:
 $ phi = -pi / 2 + 2 arctan(rho / (2 R_M k_0)), quad lambda = "atan2"(x, y) $ <eq-stereo>
@@ -418,7 +420,7 @@ Paired 5 m modeling explains the resolution trend across earlier Connecting Ridg
 
 = Software Verification, Provenance, and Limitations
 
-All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, six automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, SHA-256 ephemeris manifests, canonical 450-DPI figure resolution, and AAS/PSJ manuscript publishing gates.
+All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, six automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1,737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, SHA-256 ephemeris manifests, canonical 450-DPI figure resolution, and AAS/PSJ manuscript publishing gates.
 
 All 8,760-hour annual and 720-hour seasonal solar and Earth ephemerides are live SHA-256-verified NASA JPL Horizons DE440 downloads. Empirical 5 m Connecting Ridge touchdown-scatter, roughness, and PSR values come directly from Coyan et al. (2025), and orbital imagery is public-domain NASA GSFC (SVS 5013 and PGDA 104).
 

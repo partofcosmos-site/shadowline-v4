@@ -196,6 +196,8 @@ def test_gate6_manuscript_publishing_gates():
     assert "\u2014" not in text, "Em-dash found in manuscript source"
     assert "m/px" not in text, "Informal 'm/px' unit found; use 'm/pixel'"
     assert "3-sigma" not in text, "ASCII '3-sigma' found; use math '$3 sigma$'"
+    assert "\U0001f728" not in text and "R_earth" not in text, "Use R_(plus.o) to avoid SegoeUISymbol fallback"
+    assert "1737.4" not in text, "Use thousands comma: 1,737.4 km"
 
     m = re.search(r"\[ABSTRACT\]\)(.*?)_Keywords:_", text, re.S)
     assert m, "Could not locate ABSTRACT block"

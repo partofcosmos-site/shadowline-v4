@@ -29,7 +29,7 @@ By default, the standalone browser app loads a deterministic paired-terrain benc
 
 - 720 azimuth bins across 360 degrees (0.5 degree spacing) with spherical lunar curvature drop.
 - Side-by-side 360-degree horizon panorama and interactive Three.js WebGL 3D lunar terrain studio (with automatic 2D software fallback).
-- Co-registered 5 m/px elevation residual maps (`z_SDEM - z_LDEM`) and radial cross-section profiles.
+- Co-registered 5 m/pixel elevation residual maps (`z_SDEM - z_LDEM`) and radial cross-section profiles.
 
 ### 2. Solar illumination and mast solver
 
@@ -75,6 +75,15 @@ To run the Python scientific verification suite:
 ```bash
 python -m pytest scripts/test_scientific_pipeline.py -v
 ```
+
+## Research Paper & Reproducibility
+
+- **Manuscript (PDF, 8 pages, AAS/PSJ two-column format):** [`SHADOWLINE_4.0_Paper.pdf`](SHADOWLINE_4.0_Paper.pdf) (Typst source: `artifacts/empirical_nasa/SHADOWLINE_4.0_Paper.typ`).
+- **Canonical 450-DPI Figures & Live DE440 Ephemeris:** Regenerate Figures 3–6 directly from `public/data/shadowline_v4_bundle.json` and NASA JPL Horizons DE440 solstice tracks via:
+  ```bash
+  python scripts/generate_paper_figures.py
+  ```
+- **Automated Verification Suite (6/6 gates):** Validates spherical horizon dip, 50 m ridge ray-marching, 720 vs. 1,440 azimuth convergence, paired LDEM/SDEM bundle schema, 450-DPI figure & DE440 SHA-256 ephemeris provenance, and AAS/PSJ manuscript publishing gates (`pytest scripts/test_scientific_pipeline.py -v`).
 
 ## Scope and limitations
 
