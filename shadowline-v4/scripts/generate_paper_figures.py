@@ -249,7 +249,7 @@ def make_fig5():
     ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig5_empirical_5m_connecting_ridge.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig6_cadence_aliasing_and_seasonal_dte.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -290,7 +290,7 @@ def make_fig6():
     ax2.set_title("(b) 5 m PSR verification (Coyan et al. 2025)")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig6_cadence_aliasing_and_seasonal_dte.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig5_empirical_5m_connecting_ridge.png", dpi=DPI)
     plt.close(fig)
 
 
