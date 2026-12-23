@@ -303,7 +303,7 @@ Raising the solar array to a 2 m lander deck lifts $K_3$ PASS availability to 83
 
 Stepping ephemerides at coarse 6-hour intervals (1,460 steps/year) instead of uniform 1-hour steps (8,760 steps/year) introduces systematic bias in eclipse duration and reserve sizing. Comparing our live DE440 6-hour run against our 1-hour run across the identical 365-day year (@tab-cadence and @fig-aliasing, panel a) shows that 6-hour stepping understates $Delta E_"batt"$ by 20.0% at 0 m (18.0 kWh vs. 22.5 kWh) and 25.0% at 2 m (9.0 kWh vs. 12.0 kWh), while inflating Monte Carlo $plus.minus 1 sigma$ scatter by a factor of 2.7 (0.30% vs. 0.11% at 0 m). At 10 m, 6-hour quantization rounds a 4-hour inter-DEM eclipse difference up to one 6-hour step, overstating $Delta E_"batt"$ by $+50.0%$ (9.0 kWh vs. 6.0 kWh).
 
-In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambiguity is non-monotonic with mast height (@tab-cadence). Rather than declining smoothly, disagreement peaks at 7.36% (53 h) on a 2 m deck, exceeding 5.28% (38 h) at 0 m before falling to 3.33% (24 h) at 10 m. At 2 m, the winter Sun grazes directly across the near-field ridge crest where $sigma_z / s$ in @eq-sens is largest; only a 10 m mast clears that band, raising guaranteed winter $K_3$ PASS sunlight from 37.08% (0 m) and 49.31% (2 m) to 75.28% (10 m).
+In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambiguity is non-monotonic with mast height (@tab-cadence). Rather than declining smoothly, disagreement peaks at 7.36% (53 h) on a 2 m deck, exceeding 5.28% (38 h) at 0 m before falling to 3.33% (24 h) at 10 m. At 2 m, the winter Sun grazes directly across the near-field ridge crest where $sigma_z / s$ in @eq-sens is largest; only a 10 m mast clears that band, raising guaranteed winter $K_3$ PASS sunlight from 37.08% (0~m) and 49.31% (2 m) to 75.28% (10 m).
 
 #figure(
   placement: top,
@@ -380,9 +380,9 @@ We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge bench
 
 #figure(
   table(
-    columns: (1.55fr, 0.78fr, 0.82fr, 0.78fr, 0.82fr),
+    columns: (1.76fr, 0.72fr, 0.74fr, 0.72fr, 0.74fr),
     stroke: none,
-    inset: (x: 3.2pt, y: 3.5pt),
+    inset: (x: 2.0pt, y: 3.5pt),
     align: (left, right, right, right, right),
     table.hline(stroke: 0.9pt + rgb("#000000")),
     table.header(
@@ -391,7 +391,7 @@ We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge bench
     table.hline(stroke: 0.45pt + rgb("#000000")),
     [On-Crest (0 m)], [89.86%], [236 h], [94.01%], [99 h],
     [100 m W], [88.58%], [168 h], [93.58%], [138 h],
-    [100 m NW ($-4.61$ m)], [50.38%], [473 h], [75.32%], [345 h],
+    [100~m NW ($-4.61$~m)], [50.38%], [473 h], [75.32%], [345 h],
     table.hline(stroke: 0.9pt + rgb("#000000")),
   ),
   caption: [Empirical 5 m/pixel Connecting Ridge touchdown sensitivity ($89.439 degree$ S, $222.856 degree$ E; Coyan et al. 2025).]
