@@ -97,10 +97,17 @@ def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
 
 
 def sort_track_for_plot(az_list, el_list):
+    # Keep strictly one 360-deg synodic revolution (~708 h) with no wraparound step jump
     az = np.asarray(az_list, dtype=float) % 360.0
     el = np.asarray(el_list, dtype=float)
-    order = np.argsort(az)
-    return az[order], el[order]
+    # Find cumulative angular travel and truncate right at 360 deg
+    d_az = np.diff(az)
+    d_az = (d_az + 180.0) % 360.0 - 180.0
+    cum = np.concatenate([[0.0], np.cumsum(np.abs(d_az))])
+    keep = cum <= 359.5
+    az_k, el_k = az[keep], el[keep]
+    order = np.argsort(az_k)
+    return az_k[order], el_k[order]
 
 
 def make_fig3():
@@ -154,7 +161,7 @@ def make_fig3():
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig3_de440_and_limb_darkening.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig3_de440_and_limb_darkening.png", dpi=DPI, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
 
@@ -188,7 +195,7 @@ def make_fig4():
     ax2.fill_between(mh, sdem_dark, k3_dark, color="#b2182b", alpha=0.20, label=r"Inter-DEM margin ($\Delta E_{\mathrm{batt}}$)")
     ax2.plot(mh, k3_dark, "-o", color="#111111", ms=5.0, lw=1.4, label=r"$K_3$ worst eclipse")
     ax2.plot(mh, sdem_dark, "--s", color="#555555", mfc="white", ms=4.5, lw=1.1, label="LROC SfS worst eclipse")
-    ax2.annotate("405 h (22.5 kWh)", xy=(0, 405), xytext=(0.45, 422), fontsize=8.0)
+    ax2.annotate("405 h (22.5 kWh)", xy=(0.1, 403), xytext=(0.65, 355), fontsize=7.8, arrowprops=dict(arrowstyle="->", color="#333333", lw=0.7))
     ax2.annotate("214 h (12.0 kWh)", xy=(2, 214), xytext=(2.45, 224), fontsize=8.0)
     ax2.annotate("138 h (6.0 kWh)", xy=(10, 138), xytext=(6.1, 106), fontsize=8.0)
     ax2.set_xlim(-0.6, 10.8)
@@ -199,7 +206,7 @@ def make_fig4():
     ax2.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig4_annual_k3_and_battery_trade.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig4_annual_k3_and_battery_trade.png", dpi=DPI, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
 
@@ -249,7 +256,7 @@ def make_fig5():
     ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig6_cadence_aliasing_and_seasonal_dte.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig6_cadence_aliasing_and_seasonal_dte.png", dpi=DPI, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
 
@@ -290,7 +297,7 @@ def make_fig6():
     ax2.set_title("(b) 5 m PSR verification (Coyan et al. 2025)")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig5_empirical_5m_connecting_ridge.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig5_empirical_5m_connecting_ridge.png", dpi=DPI, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
 
 
