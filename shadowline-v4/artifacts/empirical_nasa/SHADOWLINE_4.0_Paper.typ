@@ -38,7 +38,7 @@
 
 #set columns(gutter: 0.24in)
 #set text(font: "New Computer Modern", size: 9.2pt, fill: rgb("#000000"), lang: "en")
-#show math.equation: set text(font: "New Computer Modern Math", size: 9.2pt)
+#show math.equation: set text(font: "New Computer Modern Math")
 #set par(justify: true, leading: 0.56em, spacing: 0.42em, first-line-indent: 1.25em)
 
 // Headings: classic AAS / Planetary Science Journal numbering & style
@@ -104,7 +104,7 @@
     ])
     #v(0.45em)
     #align(center)[
-      #text(size: 14.5pt, weight: "bold", hyphenate: false)[
+      #text(size: 13.4pt, weight: "bold", hyphenate: false)[
         Paired-DEM Spherical-Geodesic Horizon Modeling, Live DE440 Ephemeris Audits, and Kleene $K_3$ Decision Sensitivity at the Lunar South Pole
       ]
       #v(0.65em)
@@ -318,11 +318,11 @@ In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambigu
         [*Audit Case / Mast*], [*Step*], [*$K_3$ PASS*], [*$K_3$ UNK*], [*Max Dark*], [*$Delta E_"batt"$ (1.5 kW)*]
       ),
       table.hline(stroke: 0.45pt + rgb("#000000")),
-      [Annual 0 m (Coarse)], [6 h], [79.04%], [2.40% (210 h)], [402.0 h], [18.0 kWh (-20%)],
+      [Annual 0 m (Coarse)], [6 h], [79.04%], [2.40% (210 h)], [402.0 h], [18.0 kWh ($-20%$)],
       [Annual 0 m (Uniform)], [1 h], [79.08%], [2.43% (213 h)], [405.0 h], [22.5 kWh (ref)],
-      [Annual 2 m (Coarse)], [6 h], [83.63%], [1.58% (138 h)], [216.0 h], [9.0 kWh (-25%)],
+      [Annual 2 m (Coarse)], [6 h], [83.63%], [1.58% (138 h)], [216.0 h], [9.0 kWh ($-25%$)],
       [Annual 2 m (Uniform)], [1 h], [83.78%], [1.53% (134 h)], [214.0 h], [12.0 kWh (ref)],
-      [Annual 10 m (Coarse)], [6 h], [93.15%], [0.62% (54 h)], [138.0 h], [9.0 kWh (+50%)],
+      [Annual 10 m (Coarse)], [6 h], [93.15%], [0.62% (54 h)], [138.0 h], [9.0 kWh ($+50%$)],
       [Annual 10 m (Uniform)], [1 h], [93.16%], [0.63% (55 h)], [138.0 h], [6.0 kWh (ref)],
       table.hline(stroke: 0.35pt + rgb("#666666")),
       [Winter 30 d, 0 m], [1 h], [37.08%], [5.28% (38 h)], [405.0 h], [22.5 kWh],
@@ -337,11 +337,11 @@ In the deep-winter 30-day window (720 h at 1-hour cadence), $K_3$ UNKNOWN ambigu
 
 At the lunar South Pole, grazing incidence sharply separates horizontal regolith temperatures from vertical solar-array temperatures. Neglecting subsurface conduction, the radiative equilibrium temperature is $T_"eq" = [((1 - A) S_sun sin alpha) / (epsilon sigma_"SB")]^(1/4)$. Taking Bond albedo $A = 0.12$, infrared emissivity $epsilon = 0.95$, and $S_sun = 1361$ W/m#super[2] at 1 AU, horizontal regolith under grazing sunlight ($alpha = 1.5 degree$, $sin alpha = 0.0262$) equilibrates at 155 K ($-118 degree$C; exact 155.3 K), whereas a vertical tracking solar array normal to the Sun ($sin alpha = 1$) receives full flux ($T_"eq" approx 386$ K). Once eclipsed, shadowed regolith cools toward $approx 40$ K under internal lunar heat flux ($approx 0.018$ W/m#super[2]), requiring active survival heating for electronics and batteries.
 
-For a space-qualified lithium-ion pack with specific energy $epsilon_"pack" = 150$ Wh/kg and 80% usable depth of discharge ($eta_"DoD" = 0.80$, giving 120 Wh/kg usable), survival pack mass is $m_"batt" = (P_"load" dot tau_"dark, K3") / (epsilon_"pack" dot eta_"DoD")$. At a 1.5 kW base load, surviving the 405 h ground-level eclipse requires 607.5 kWh (5,063 kg of batteries), including 22.5 kWh (188 kg) solely for inter-DEM disagreement. Even under a 300 W thermal hibernation bus, 0 m requires 121.5 kWh (1,013 kg) and 2 m requires 64.2 kWh (535 kg). Only on a 10 m mast (138 h worst eclipse) does a 300 W hibernation bus fit within CLPS or Artemis payload mass limits at 41.4 kWh (345 kg total pack mass, including 10 kg of inter-DEM margin). Ground-level solar-only landers therefore cannot survive polar winter at Connecting Ridge without either a tall mast or radioisotope heater units.
+For a space-qualified lithium-ion pack with specific energy $epsilon_"pack" = 150$ Wh/kg and 80% usable depth of discharge ($eta_"DoD" = 0.80$, giving 120 Wh/kg usable), survival pack mass is $m_"batt" = (P_"load" tau_"dark, K3") slash (epsilon_"pack" eta_"DoD")$. At a 1.5 kW base load, surviving the 405 h ground-level eclipse requires 607.5 kWh (5,063 kg of batteries), including 22.5 kWh (188 kg) solely for inter-DEM disagreement. Even under a 300 W thermal hibernation bus, 0 m requires 121.5 kWh (1,013 kg) and 2 m requires 64.2 kWh (535 kg). Only on a 10 m mast (138 h worst eclipse) does a 300 W hibernation bus fit within CLPS or Artemis payload mass limits at 41.4 kWh (345 kg total pack mass, including 10 kg of inter-DEM margin). Ground-level solar-only landers therefore cannot survive polar winter at Connecting Ridge without either a tall mast or radioisotope heater units.
 
 = Direct-to-Earth Communications and DSN Parallax
 
-Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_earth = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_earth / d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
+Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_earth = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_earth slash d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
 
 #figure(
   placement: top,
@@ -380,7 +380,7 @@ We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge bench
 
 #figure(
   table(
-    columns: (1.25fr, 0.85fr, 1.0fr, 0.85fr, 1.0fr),
+    columns: (1.55fr, 0.78fr, 0.82fr, 0.78fr, 0.82fr),
     stroke: none,
     inset: (x: 3.2pt, y: 3.5pt),
     align: (left, right, right, right, right),
@@ -391,7 +391,7 @@ We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge bench
     table.hline(stroke: 0.45pt + rgb("#000000")),
     [On-Crest (0 m)], [89.86%], [236 h], [94.01%], [99 h],
     [100 m W], [88.58%], [168 h], [93.58%], [138 h],
-    [100 m NW (-4.61 m)], [50.38%], [473 h], [75.32%], [345 h],
+    [100 m NW ($-4.61$ m)], [50.38%], [473 h], [75.32%], [345 h],
     table.hline(stroke: 0.9pt + rgb("#000000")),
   ),
   caption: [Empirical 5 m/pixel Connecting Ridge touchdown sensitivity ($89.439 degree$ S, $222.856 degree$ E; Coyan et al. 2025).]
@@ -428,7 +428,7 @@ Pairing 5 m/pixel LOLA laser altimetry (PGDA 78) with 5 m/pixel LROC NAC Shape-f
 
 For mission architecture at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E), our results support a conditional go for elevated-mast, precision-guided assets and argue against low-deck solar-only landers. Planners should require dual-DEM $K_3$ PASS rather than clearing windows on a single interpolated DEM, size lithium-ion survival packs to the uniform 1-hour $K_3$ worst eclipse plus $Delta E_"batt"$ rather than summer snapshots or 6-hour steps, enforce precision terrain-relative navigation ($< 50$ m 3-sigma scatter) where a 100 m northwest miss doubles eclipse length, accommodate multi-week DTE radio silence (up to 23.4 days at a $5 degree$ mask, with northern DSN complexes dropping to 0.0% at solstices) through onboard autonomy or a LunaNet relay, and verify candidate ice targets at 5 m resolution (`PSR_5m = true`) before committing rover traverse time.
 
-= References
+#heading(numbering: none)[References]
 
 #set text(size: 8.1pt)
 #set par(leading: 0.48em, spacing: 0.36em, first-line-indent: 0em, hanging-indent: 1.3em, justify: true)
