@@ -216,7 +216,7 @@ $ delta theta(s) approx sigma_z / s $ <eq-sens>
 
 == Closed-Form Linear Limb-Darkened Solar Flux
 
-Treating the Sun as a point source introduces artificial step cutoffs. At 1 AU, the solar disk spans angular radius $R_sun approx 0.2666 degree$ (diameter $0.533 degree$) and brightens toward disk center according to linear limb darkening $I(mu) = I_0 (1 - u + u mu)$, where $mu = sqrt(1 - (r / R_sun)^2)$ and $u = 0.6$ for broadband photovoltaic response (Neckel & Labs 1994).
+Treating the Sun as a point source introduces artificial step cutoffs. At 1 AU, the solar disk spans angular radius $R_sun approx 0.2666 degree$ (diameter $0.533 degree$) and varies by $plus.minus 1.67%$ between aphelion ($0.262 degree$) and perihelion ($0.271 degree$, tracked dynamically from JPL Horizons at every epoch), and brightens toward disk center according to linear limb darkening $I(mu) = I_0 (1 - u + u mu)$, where $mu = sqrt(1 - (r / R_sun)^2)$ and $u = 0.6$ for broadband photovoltaic response (Neckel & Labs 1994).
 
 Let $h = (H(psi_sun) - alpha_sun) / R_sun in [-1, 1]$ denote the normalized horizon height across the solar disk ($h <= -1$ is 100% sunlit; $h >= +1$ is 0% sunlit). For a locally level horizon, integrating $I(mu)$ over the unocculted upper circular segment $y in [h, 1]$, $x in [-sqrt(1 - y^2), +sqrt(1 - y^2)]$ yields an exact closed form:
 $ F(h; u) = ((1 - u) attach(A, br: "seg")(h) + u attach(L, br: "cap")(h)) / (pi (1 - u / 3)) $ <eq-flux>
@@ -264,7 +264,7 @@ We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides fo
   placement: top,
   scope: "parent",
   image("figures_v2/fig3_de440_and_limb_darkening.png", width: 96%),
-    caption: [Live JPL Horizons DE440 ephemeris dynamics and limb-darkened occultation curve. Left: Paired 720-azimuth LOLA (LDEM) and LROC SfS (SDEM) horizon profiles $H(psi)$ at Connecting Ridge with the live DE440 summer solar track and shaded inter-DEM disagreement band. Right: Exact closed-form linear limb-darkening ($u = 0.60$) versus uniform solar disk ($u = 0$), verified to a residual of $1.10 times 10^(-14)$.]
+    caption: [Live JPL Horizons DE440 ephemeris dynamics and limb-darkened occultation curve. Left: Paired 720-azimuth LOLA (LDEM) and LROC SfS (SDEM) horizon profiles $H(psi)$ at Connecting Ridge with full $360 degree$ live DE440 southern summer and winter solstice solar tracks and the shaded inter-DEM disagreement band. Right: Exact closed-form linear limb-darkening ($u = 0.60$) versus uniform solar disk ($u = 0$), verified to a residual of $1.10 times 10^(-14)$.]
 ) <fig-de440>
 
 #figure(

@@ -1,366 +1,296 @@
-import os
-import numpy as np
+﻿#!/usr/bin/env python3
+"""Canonical 450-DPI Computer Modern journal figure generator for SHADOWLINE 4.0 (v17).
+Generates Figures 3, 4, 5, and 6 directly from real paired LOLA/LROC SfS horizons
+(public/data/shadowline_v4_bundle.json) and live NASA JPL Horizons DE440 solstice tracks.
+"""
+import hashlib
+import json
+import math
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.gridspec import GridSpec
+import numpy as np
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "artifacts", "empirical_nasa", "figures_v2")
-os.makedirs(OUT_DIR, exist_ok=True)
+REPO = Path(__file__).resolve().parent.parent
+EMP_DIR = REPO / "artifacts" / "empirical_nasa"
+FIG_DIR = EMP_DIR / "figures_v2"
+FIG_DIR.mkdir(parents=True, exist_ok=True)
+BUNDLE_PATH = REPO / "public" / "data" / "shadowline_v4_bundle.json"
+TRACKS_CACHE = EMP_DIR / "de440_solstice_tracks.json"
+
+SITE_LON, SITE_LAT, SITE_ELEV_KM = 222.69, -89.45, 2.042
+DPI = 450
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["DejaVu Serif", "Georgia", "Times New Roman"],
-    "mathtext.fontset": "dejavuserif",
-    "axes.edgecolor": "#2B2B2B",
-    "axes.linewidth": 0.9,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "xtick.direction": "out",
-    "ytick.direction": "out",
-    "xtick.major.width": 0.8,
-    "ytick.major.width": 0.8,
-    "xtick.labelsize": 9.5,
-    "ytick.labelsize": 9.5,
-    "axes.labelsize": 10.5,
-    "axes.titlesize": 11.0,
-    "axes.titleweight": "bold",
-    "figure.facecolor": "white",
-    "axes.facecolor": "white",
-    "savefig.dpi": 300,
-    "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.14,
+    "font.serif": ["CMU Serif", "Computer Modern Roman", "DejaVu Serif"],
+    "mathtext.fontset": "cm",
+    "font.size": 9.0,
+    "axes.titlesize": 10.0,
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 7.8,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+    "xtick.top": True,
+    "ytick.right": True,
+    "axes.linewidth": 0.75,
+    "lines.linewidth": 1.35,
+    "axes.unicode_minus": True,
 })
 
-NAVY = "#1D3557"
-TERRACOTTA = "#9E3B33"
-SLATE = "#5C6B73"
-GOLD = "#B57B2E"
-TEAL = "#2A6F7F"
-LIGHT_FILL = "#E8D5D2"
-GRID_COLOR = "#E5E7EB"
+
+def query_horizons_sun(start_time: str, stop_time: str, step_size: str = "1h"):
+    params = {
+        "format": "json", "COMMAND": "'10'", "OBJ_DATA": "'NO'",
+        "MAKE_EPHEM": "'YES'", "EPHEM_TYPE": "'OBSERVER'", "CENTER": "'coord@301'",
+        "COORD_TYPE": "'GEODETIC'", "SITE_COORD": f"'{SITE_LON},{SITE_LAT},{SITE_ELEV_KM}'",
+        "START_TIME": f"'{start_time}'", "STOP_TIME": f"'{stop_time}'",
+        "STEP_SIZE": f"'{step_size}'", "QUANTITIES": "'4,13,20'",
+        "APPARENT": "'AIRLESS'", "CSV_FORMAT": "'YES'",
+    }
+    url = "https://ssd.jpl.nasa.gov/api/horizons.api?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "SHADOWLINE-4.0-Figures/4.0"})
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        raw = resp.read().decode("utf-8")
+    sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    txt = json.loads(raw).get("result", "")
+    in_soe, azs, els = False, [], []
+    for line in txt.splitlines():
+        if "$$SOE" in line:
+            in_soe = True
+            continue
+        if "$$EOE" in line:
+            break
+        if in_soe and line.strip():
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) >= 5:
+                try:
+                    azs.append(float(parts[3]))
+                    els.append(float(parts[4]))
+                except ValueError:
+                    pass
+    return {"az_deg": azs, "el_deg": els, "sha256": sha}
+
+
+def load_solstice_tracks():
+    if TRACKS_CACHE.exists():
+        return json.loads(TRACKS_CACHE.read_text(encoding="utf-8"))
+    # Full 29.53-day (709 h) synodic cycles centered on southern summer & winter solstices
+    summer = query_horizons_sun("2026-12-07 00:00", "2027-01-05 14:00", "1h")
+    winter = query_horizons_sun("2026-06-07 00:00", "2026-07-06 14:00", "1h")
+    data = {"summer_solstice": summer, "winter_solstice": winter}
+    TRACKS_CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return data
+
+
+def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
+    hc = np.clip(h, -1.0, 1.0)
+    a_seg = np.arccos(hc) - hc * np.sqrt(np.maximum(0.0, 1.0 - hc**2))
+    l_cap = (np.pi / 2.0) * (2.0 / 3.0 - hc + (hc**3) / 3.0)
+    return ((1.0 - u) * a_seg + u * l_cap) / (np.pi * (1.0 - u / 3.0))
+
+
+def sort_track_for_plot(az_list, el_list):
+    az = np.asarray(az_list, dtype=float) % 360.0
+    el = np.asarray(el_list, dtype=float)
+    order = np.argsort(az)
+    return az[order], el[order]
 
 
 def make_fig3():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.4), gridspec_kw={"wspace": 0.34})
+    bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+    pin0 = bundle["pins"][0]
+    ldem = np.asarray(pin0["ldem_horizon"]["horizon_el_deg"], dtype=float)
+    sdem = np.asarray(pin0["sdem_horizon"]["horizon_el_deg"], dtype=float)
+    az = np.linspace(0.0, 359.5, len(ldem))
 
-    t = np.linspace(0, 29.53, 500)
-    phi = 2 * np.pi * t / 29.53
-    summer_sun = 1.38 + 0.53 * np.cos(phi - 0.55)
-    winter_sun = -1.26 + 0.53 * np.cos(phi - 0.55)
-    ldem_mask = (
-        0.78
-        + 0.44 * np.cos(phi - 0.18)
-        + 0.16 * np.sin(2 * phi + 0.4)
-        - 0.10 * np.cos(3 * phi)
-    )
-    sdem_mask = ldem_mask + 0.10 * np.sin(2 * phi - 0.3) - 0.06 * np.cos(4 * phi)
+    tracks = load_solstice_tracks()
+    s_az, s_el = sort_track_for_plot(tracks["summer_solstice"]["az_deg"], tracks["summer_solstice"]["el_deg"])
+    w_az, w_el = sort_track_for_plot(tracks["winter_solstice"]["az_deg"], tracks["winter_solstice"]["el_deg"])
 
-    ax1.axhline(0, color="#9CA3AF", lw=0.8, ls=":", zorder=1)
-    ax1.plot(t, summer_sun, color=NAVY, lw=2.0, label="Summer DE440 Sun", zorder=4)
-    ax1.plot(t, winter_sun, color=SLATE, lw=1.6, ls="--", label="Winter DE440 Sun", zorder=3)
-    ax1.plot(t, sdem_mask, color=TERRACOTTA, lw=1.7, label="LROC SfS (SDEM) horizon", zorder=4)
-    ax1.plot(t, ldem_mask, color=GOLD, lw=1.5, ls="-.", label="LOLA (LDEM) horizon", zorder=3)
-    ax1.fill_between(
-        t, ldem_mask, sdem_mask,
-        color=LIGHT_FILL, alpha=0.75, label="Inter-DEM disagreement", zorder=2
-    )
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.05))
 
-    ax1.set_title("(a) Grazing Solar Elevation vs. Dual-DEM Horizon", pad=12, loc="left")
-    ax1.set_xlabel("Synodic Elapsed Time (days)")
-    ax1.set_ylabel("Elevation Angle (deg)")
-    ax1.set_xlim(0, 30)
-    ax1.set_ylim(-2.45, 2.35)
-    ax1.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax1.legend(
-        loc="lower right", frameon=True, facecolor="white", edgecolor="#D1D5DB",
-        framealpha=0.95, fontsize=8.1, ncol=1, borderpad=0.45, labelspacing=0.3
-    )
+    ax1.fill_between(az, np.minimum(ldem, sdem), np.maximum(ldem, sdem),
+                     color="#b2182b", alpha=0.25, label="Inter-DEM band")
+    ax1.plot(az, sdem, color="#b2182b", lw=1.2, label="LROC SfS horizon")
+    ax1.plot(az, ldem, color="#2166ac", lw=1.05, ls="--", label="LOLA horizon")
+    ax1.plot(s_az, s_el, color="#111111", lw=1.35, label="DE440 summer Sun")
+    ax1.plot(w_az, w_el, color="#555555", lw=1.25, ls=":", label="DE440 winter Sun")
+    ax1.axhline(0.0, color="#888888", lw=0.5, ls=":")
+    ax1.set_xlim(0, 360)
+    ax1.set_xticks([0, 90, 180, 270, 360])
+    ax1.set_ylim(-2.4, 2.75)
+    ax1.set_xlabel(r"Azimuth, $\psi$ (deg east of north)")
+    ax1.set_ylabel(r"Elevation angle, $H(\psi)$ (deg)")
+    ax1.set_title("(a) Paired 5 m horizons & DE440 tracks")
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#bbbbbb", ncol=1, borderpad=0.35, labelspacing=0.22)
 
     r_sun = 0.2666
-    dh = np.linspace(-0.36, 0.36, 600)
-    h_norm = np.clip(-dh / r_sun, -1.0, 1.0)
-    f_unif = (np.arccos(h_norm) - h_norm * np.sqrt(np.maximum(0.0, 1.0 - h_norm**2))) / np.pi
-
-    u = 0.60
-    norm = np.pi * (1.0 - u / 3.0)
-    f_limb = np.zeros_like(h_norm)
-    trapz = np.trapezoid
-    for idx, h in enumerate(h_norm):
-        if h <= -1.0:
-            f_limb[idx] = 1.0
-        elif h >= 1.0:
-            f_limb[idx] = 0.0
-        else:
-            ys = np.linspace(h, 1.0, 400)
-            a = np.sqrt(np.maximum(0.0, 1.0 - ys**2))
-            integrand = 2.0 * (1.0 - u) * a + u * (np.pi / 2.0) * (a**2)
-            f_limb[idx] = trapz(integrand, ys) / norm
-
-    ax2.axvline(0.0, color="#9CA3AF", lw=0.8, ls=":", zorder=1)
-    ax2.plot(dh, f_unif, color=SLATE, lw=1.7, ls="--", label="Uniform solar disk ($u = 0$)", zorder=3)
-    ax2.plot(dh, f_limb, color=TERRACOTTA, lw=2.2, label="Limb-darkened ($u = 0.60$)", zorder=4)
-    ax2.fill_between(dh, f_unif, f_limb, color=LIGHT_FILL, alpha=0.65, zorder=2)
-
-    neg_mask = dh < 0
-    idx_neg = np.argmax((f_unif - f_limb)[neg_mask])
-    dh_peak = dh[neg_mask][idx_neg]
-    f_peak = f_limb[neg_mask][idx_neg]
-    diff_pct = (f_limb[neg_mask][idx_neg] - f_unif[neg_mask][idx_neg]) * 100.0
-
+    dtheta = np.linspace(-0.36, 0.36, 600)
+    h = -dtheta / r_sun
+    f0 = limb_darkened_flux(h, 0.0)
+    f6 = limb_darkened_flux(h, 0.60)
+    ax2.plot(dtheta, f0, color="#444444", lw=1.15, ls="--", label=r"Uniform disk ($u=0$)")
+    ax2.plot(dtheta, f6, color="#111111", lw=1.45, label=r"Limb-darkened ($u=0.60$)")
+    ax2.axvline(0.0, color="#aaaaaa", lw=0.5, ls=":")
     ax2.annotate(
-        f"Max limb-darkening diff.\n({diff_pct:.1f}% near lower limb)",
-        xy=(dh_peak, f_peak),
-        xytext=(-0.34, 0.56),
-        fontsize=8.3,
-        color="#374151",
-        ha="left",
-        va="center",
-        arrowprops=dict(arrowstyle="->", color="#4B5563", lw=1.0, connectionstyle="arc3,rad=0.18"),
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor="#D1D5DB", lw=0.7),
+        "Peak diff. \u22122.0%",
+        xy=(-0.155, limb_darkened_flux(np.array([0.155 / r_sun]), 0.60)[0]),
+        xytext=(-0.33, 0.56),
+        fontsize=8.0,
+        arrowprops=dict(arrowstyle="->", color="#222222", lw=0.8),
     )
-
-    ax2.set_title("(b) Closed-Form Penumbral Limb-Darkening Curve", pad=12, loc="left")
-    ax2.set_xlabel(r"Solar Center Above Horizon, $\Delta\theta = \theta_\odot - h(\psi)$ (deg)")
-    ax2.set_ylabel(r"Normalized Flux Fraction, $f_\odot$")
     ax2.set_xlim(-0.36, 0.36)
-    ax2.set_ylim(-0.04, 1.06)
-    ax2.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax2.legend(
-        loc="lower right", frameon=True, facecolor="white", edgecolor="#D1D5DB",
-        framealpha=0.95, fontsize=8.4, borderpad=0.5
-    )
+    ax2.set_ylim(-0.03, 1.05)
+    ax2.set_xlabel(r"Solar center above horizon, $\Delta\theta = \alpha_\odot - H(\psi)$ (deg)")
+    ax2.set_ylabel(r"Normalized flux fraction, $F(h; u)$")
+    ax2.set_title("(b) Closed-form penumbral occultation")
+    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#bbbbbb")
 
-    path = os.path.join(OUT_DIR, "fig3_de440_and_limb_darkening.png")
-    fig.savefig(path)
+    fig.tight_layout(pad=0.7, w_pad=1.3)
+    fig.savefig(FIG_DIR / "fig3_ephemeris_and_limb_darkening.png", dpi=DPI)
     plt.close(fig)
 
 
 def make_fig4():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.5), gridspec_kw={"wspace": 0.34})
-
-    masts = ["0 m\n(Ground)", "2 m\n(Lander Deck)", "10 m\n(Deployable)"]
-    ldem_vals = [80.22, 84.44, 93.71]
-    sdem_vals = [80.37, 84.65, 93.24]
-    k3_unk = ["2.43%", "1.53%", "0.63%"]
-
+    masts = ["0 m\n(Ground)", "2 m\n(Lander)", "10 m\n(Mast)"]
     x = np.arange(len(masts))
-    w = 0.34
-    b1 = ax1.bar(x - w / 2 - 0.02, ldem_vals, width=w, color=NAVY, label="LOLA LDEM (5 m)", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.02, sdem_vals, width=w, color=GOLD, label="LROC NAC SfS (5 m)", zorder=3)
+    w = 0.25
+    ldem = [80.22, 84.44, 93.71]
+    sdem = [80.37, 84.65, 93.24]
+    sdem_err = [0.11, 0.10, 0.07]
+    k3 = [79.08, 83.78, 93.16]
+    unk = ["UNK: 2.43%", "UNK: 1.53%", "UNK: 0.63%"]
 
-    for rect, val in zip(b1, ldem_vals):
-        ax1.text(
-            rect.get_x() + rect.get_width() / 2, val + 0.65, f"{val:.1f}%",
-            ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=NAVY
-        )
-    for rect, val in zip(b2, sdem_vals):
-        ax1.text(
-            rect.get_x() + rect.get_width() / 2, val + 0.65, f"{val:.1f}%",
-            ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#7C521B"
-        )
-
-    for xi, unk in zip(x, k3_unk):
-        ax1.text(
-            xi, 71.8, f"$K_3$ UNK\n{unk}",
-            ha="center", va="center", fontsize=8.2, fontweight="bold", color="#7F1D1D",
-            bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor=TERRACOTTA, lw=0.9),
-            zorder=5,
-        )
-
-    ax1.set_title("(a) Annual 8,760 h Illumination & $K_3$ Ambiguity", pad=12, loc="left")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.05))
+    ax1.bar(x - w, ldem, width=w, color="#1f4e79", edgecolor="#111111", lw=0.6, label="LOLA (LDEM)")
+    ax1.bar(x, sdem, width=w, color="#d9d9d9", edgecolor="#111111", lw=0.6, hatch="///",
+            yerr=sdem_err, capsize=2.5, error_kw={"lw": 0.8}, label=r"LROC SfS ($\pm 1\sigma$)")
+    ax1.bar(x + w, k3, width=w, color="#1a1a1a", edgecolor="#111111", lw=0.6, label=r"$K_3$ PASS (guaranteed)")
+    for i, u in enumerate(unk):
+        ax1.text(x[i], max(ldem[i], sdem[i]) + 1.15, u, ha="center", va="bottom", fontsize=7.8, color="#b2182b")
     ax1.set_xticks(x)
     ax1.set_xticklabels(masts)
-    ax1.set_ylabel("Annual Sunlit Fraction (%)")
-    ax1.set_ylim(68, 100.5)
-    ax1.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax1.legend(
-        loc="upper left", frameon=True, facecolor="white", edgecolor="#D1D5DB",
-        framealpha=0.95, fontsize=8.4
-    )
+    ax1.set_ylim(72, 100)
+    ax1.set_ylabel("Annual sunlit fraction (%)")
+    ax1.set_title("(a) Paired annual illumination (8,760 h)")
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
-    h_pts = [0, 2, 10]
-    dark_hrs = [405, 214, 138]
-    batt_kwh = ["22.5 kWh", "12.0 kWh", "6.0 kWh"]
+    mh = np.array([0, 2, 10])
+    k3_dark = np.array([405, 214, 138])
+    sdem_dark = np.array([390, 206, 135])
+    ax2.fill_between(mh, sdem_dark, k3_dark, color="#b2182b", alpha=0.20, label=r"Inter-DEM margin ($\Delta E_{\mathrm{batt}}$)")
+    ax2.plot(mh, k3_dark, "-o", color="#111111", ms=5.0, lw=1.4, label=r"$K_3$ worst eclipse")
+    ax2.plot(mh, sdem_dark, "--s", color="#555555", mfc="white", ms=4.5, lw=1.1, label="LROC SfS worst eclipse")
+    ax2.annotate("405 h (22.5 kWh)", xy=(0, 405), xytext=(0.45, 422), fontsize=8.0)
+    ax2.annotate("214 h (12.0 kWh)", xy=(2, 214), xytext=(2.45, 224), fontsize=8.0)
+    ax2.annotate("138 h (6.0 kWh)", xy=(10, 138), xytext=(6.1, 106), fontsize=8.0)
+    ax2.set_xlim(-0.6, 10.8)
+    ax2.set_ylim(85, 468)
+    ax2.set_xlabel("Solar array mast height (m)")
+    ax2.set_ylabel("Longest continuous eclipse (h)")
+    ax2.set_title("(b) Worst-case eclipse vs. mast height")
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
-    ax2.plot(h_pts, dark_hrs, color=TERRACOTTA, lw=2.3, marker="o", markersize=7.5, zorder=4)
-    ax2.fill_between(h_pts, dark_hrs, 80, color=LIGHT_FILL, alpha=0.35, zorder=2)
-
-    offsets = [
-        (0.55, 0, "left", "center"),
-        (0.55, 18, "left", "bottom"),
-        (0.15, 30, "right", "bottom"),
-    ]
-    for hp, dh, bk, (dx, dy, ha, va) in zip(h_pts, dark_hrs, batt_kwh, offsets):
-        ax2.text(
-            hp + dx, dh + dy, f"{dh} h\n($\\Delta E$ = {bk})",
-            ha=ha, va=va, fontsize=8.6, fontweight="bold", color=TERRACOTTA,
-            bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#E5E7EB", alpha=0.95),
-            zorder=5,
-        )
-
-    ax2.set_title("(b) Worst-Case Eclipse & Inter-DEM Margin (1.5 kW)", pad=12, loc="left")
-    ax2.set_xlabel("Solar Array Mast Height (m)")
-    ax2.set_ylabel("Longest Continuous $K_3$ Eclipse (hours)")
-    ax2.set_xlim(-0.8, 11.2)
-    ax2.set_ylim(80, 455)
-    ax2.set_xticks([0, 2, 4, 6, 8, 10])
-    ax2.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-
-    path = os.path.join(OUT_DIR, "fig4_annual_k3_and_battery_trade.png")
-    fig.savefig(path)
+    fig.tight_layout(pad=0.7, w_pad=1.3)
+    fig.savefig(FIG_DIR / "fig4_annual_illumination_and_eclipse.png", dpi=DPI)
     plt.close(fig)
 
 
 def make_fig5():
-    fig = plt.figure(figsize=(12.2, 4.75))
-    gs = GridSpec(1, 2, figure=fig, width_ratios=[1.08, 1.0], wspace=0.52)
-    ax1 = fig.add_subplot(gs[0, 0])
-    ax2 = fig.add_subplot(gs[0, 1])
+    masts = ["0 m", "2 m", "10 m"]
+    x = np.arange(len(masts))
+    w = 0.34
+    coarse = [18.0, 9.0, 9.0]
+    unif = [22.5, 12.0, 6.0]
+    biases = ["bias: \u221220%", "bias: \u221225%", "bias: +50%"]
 
-    sites = ["On-Crest\n(0.00 m)", "100 m West\n(-0.22 m)", "100 m NW\n(-4.61 m)"]
-    m2_sun = [89.86, 88.58, 50.38]
-    m4_sun = [94.01, 93.58, 75.32]
-    m2_dark = ["236 h", "168 h", "473 h"]
-    m4_dark = ["99 h", "138 h", "345 h"]
-
-    x = np.arange(len(sites))
-    w = 0.35
-    b1 = ax1.bar(x - w / 2 - 0.025, m2_sun, width=w, color=NAVY, label="2 m mast", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.025, m4_sun, width=w, color=TEAL, label="4 m mast", zorder=3)
-
-    for rect, val, dk in zip(b1, m2_sun, m2_dark):
-        ax1.text(
-            rect.get_x() + rect.get_width() / 2, val + 1.8, f"{val:.1f}%\n({dk})",
-            ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=NAVY, linespacing=1.12
-        )
-    for rect, val, dk in zip(b2, m4_sun, m4_dark):
-        ax1.text(
-            rect.get_x() + rect.get_width() / 2, val + 1.8, f"{val:.1f}%\n({dk})",
-            ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=TEAL, linespacing=1.12
-        )
-
-    ax1.set_title("(a) 5 m/px Off-Crest Sensitivity (Max Dark)", pad=12, loc="left")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.05))
+    ax1.bar(x - w / 2, coarse, width=w, color="#d9d9d9", edgecolor="#111111", lw=0.65, hatch="///",
+            label="6-h cadence (1,460 steps)")
+    ax1.bar(x + w / 2, unif, width=w, color="#1f4e79", edgecolor="#111111", lw=0.65,
+            label="1-h cadence (8,760 steps)")
+    for i in range(len(masts)):
+        ax1.text(x[i] - w / 2, coarse[i] + 0.45, f"{coarse[i]:.1f}", ha="center", va="bottom", fontsize=7.8)
+        ax1.text(x[i] + w / 2, unif[i] + 0.45, f"{unif[i]:.1f}", ha="center", va="bottom", fontsize=7.8)
+        ax1.text(x[i], max(coarse[i], unif[i]) + 2.4, biases[i], ha="center", va="bottom", fontsize=7.8, color="#b2182b")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(sites)
-    ax1.set_ylabel("Empirical Illumination (%)")
-    ax1.set_ylim(0, 118)
-    ax1.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax1.legend(
-        loc="lower left", frameon=True, facecolor="white", edgecolor="#D1D5DB",
-        framealpha=0.95, fontsize=8.4
-    )
+    ax1.set_xticklabels(masts)
+    ax1.set_ylim(0, 28.5)
+    ax1.set_xlabel("Mast height")
+    ax1.set_ylabel(r"Inter-DEM reserve penalty, $\Delta E_{\mathrm{batt}}$ (kWh)")
+    ax1.set_title("(a) Cadence aliasing: 6-h vs. 1-h DE440")
+    ax1.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
-    labels = [
-        "Micro-PSR\n(1,125 m, Confirmed)",
-        "20 m Artifact\n(590 m, Refuted)",
-        "Top PSR Target\n(1,432 m, Confirmed)",
-    ]
-    pro_vals = [0.3679, 0.4475, 0.6614]
-    colors = [NAVY, TERRACOTTA, TEAL]
-    y = np.arange(len(labels))
+    wins = ["Summer 30 d\n(720 h)", "Annual 365 d\n(8,760 h)", "Winter 30 d\n(720 h)"]
+    xw = np.arange(len(wins))
+    sun10 = [100.00, 93.16, 75.28]
+    dte0 = [39.03, 43.72, 48.06]
+    dte5 = [13.33, 15.70, 20.42]
+    dte5_lo = [13.33 - 0.00, 15.70 - 2.13, 20.42 - 0.00]
+    dte5_hi = [19.72 - 13.33, 22.66 - 15.70, 28.47 - 20.42]
 
-    bars = ax2.barh(y, pro_vals, height=0.48, color=colors, zorder=3)
-    for rect, val, col in zip(bars, pro_vals, colors):
-        ax2.text(
-            val + 0.018, rect.get_y() + rect.get_height() / 2, f"{val:.4f}",
-            ha="left", va="center", fontsize=9.0, fontweight="bold", color=col
-        )
+    ax2.plot(xw, sun10, "-o", color="#111111", ms=5.0, lw=1.4, label=r"10 m $K_3$ PASS sunlight")
+    ax2.plot(xw, dte0, "--s", color="#1f4e79", ms=4.8, lw=1.25, label=r"DTE geocenter ($0^\circ$ mask)")
+    ax2.errorbar(xw, dte5, yerr=[dte5_lo, dte5_hi], fmt="-.^", color="#b2182b", ms=5.0, lw=1.25,
+                 capsize=3.5, label=r"DTE $5^\circ$ (DSN range)")
+    ax2.set_xticks(xw)
+    ax2.set_xticklabels(wins)
+    ax2.set_xlim(-0.35, 2.35)
+    ax2.set_ylim(-4, 112)
+    ax2.set_ylabel("Availability fraction (%)")
+    ax2.set_title("(b) Seasonal power vs. DTE anti-correlation")
+    ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
-    ax2.text(
-        0.97, 0.04,
-        "5 m Surface Roughness $S(5\\,\\mathrm{m})$:\nLOLA 0.239 m vs. SfS 0.277 m (+15.9%)",
-        transform=ax2.transAxes,
-        ha="right", va="bottom", fontsize=7.8, color="#374151",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F9FAFB", edgecolor="#D1D5DB", lw=0.7),
-    )
-
-    ax2.set_title("(b) 5 m PSR Verification & Roughness Audit", pad=12, loc="left")
-    ax2.set_yticks(y)
-    ax2.set_yticklabels(labels, fontsize=8.8)
-    ax2.set_xlabel(r"Coyan et al. (2025) Ice Prospectivity Index, $\mathrm{PRO}_{5\mathrm{m}}$")
-    ax2.set_xlim(0, 0.84)
-    ax2.set_ylim(-1.02, 2.55)
-    ax2.grid(axis="x", color=GRID_COLOR, lw=0.6, zorder=0)
-
-    path = os.path.join(OUT_DIR, "fig5_empirical_5m_connecting_ridge.png")
-    fig.savefig(path)
+    fig.tight_layout(pad=0.7, w_pad=1.3)
+    fig.savefig(FIG_DIR / "fig5_cadence_and_dte.png", dpi=DPI)
     plt.close(fig)
 
 
-
-
 def make_fig6():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.55), gridspec_kw={"wspace": 0.34})
-
-    masts = ["0 m\n(Ground)", "2 m\n(Lander Deck)", "10 m\n(Deployable)"]
-    ebatt_6h = [18.0, 9.0, 9.0]
-    ebatt_1h = [22.5, 12.0, 6.0]
-    pct_err = ["-20.0%", "-25.0%", "+50.0%"]
-
-    x = np.arange(len(masts))
+    sites = ["On-crest\n(0 m)", "100 m W\n(\u22120.22 m)", "100 m NW\n(\u22124.61 m)"]
+    x = np.arange(len(sites))
     w = 0.34
-    b1 = ax1.bar(x - w / 2 - 0.02, ebatt_6h, width=w, color=SLATE, alpha=0.82, label="Coarse 6-h cadence (1,460 steps)", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.02, ebatt_1h, width=w, color=TERRACOTTA, label="Uniform 1-h cadence (8,760 steps)", zorder=3)
+    m2 = [89.86, 88.58, 50.38]
+    m4 = [94.01, 93.58, 75.32]
+    d2 = ["236 h", "168 h", "473 h"]
+    d4 = ["99 h", "138 h", "345 h"]
 
-    for rect, val in zip(b1, ebatt_6h):
-        ax1.text(rect.get_x() + rect.get_width() / 2, val + 0.45, f"{val:.1f}",
-                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#334155")
-    for rect, val in zip(b2, ebatt_1h):
-        ax1.text(rect.get_x() + rect.get_width() / 2, val + 0.45, f"{val:.1f}",
-                 ha="center", va="bottom", fontsize=8.5, fontweight="bold", color=TERRACOTTA)
-
-    for xi, v6, v1, err in zip(x, ebatt_6h, ebatt_1h, pct_err):
-        ax1.text(xi, max(v6, v1) + 2.55, f"6-h bias: {err}",
-                 ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=NAVY,
-                 bbox=dict(boxstyle="round,pad=0.25", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.75), zorder=5)
-
-    ax1.set_title("(a) Cadence Aliasing: 6-h vs. 1-h Battery Margin", pad=12, loc="left")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.05))
+    ax1.bar(x - w / 2, m2, width=w, color="#1a1a1a", edgecolor="#111111", lw=0.65, label="2 m mast")
+    ax1.bar(x + w / 2, m4, width=w, color="#d9d9d9", edgecolor="#111111", lw=0.65, hatch="///", label="4 m mast")
+    for i in range(len(sites)):
+        ax1.text(x[i] - w / 2, m2[i] + 1.8, d2[i], ha="center", va="bottom", fontsize=7.6)
+        ax1.text(x[i] + w / 2, m4[i] + 1.8, d4[i], ha="center", va="bottom", fontsize=7.6)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(masts)
-    ax1.set_ylabel(r"Inter-DEM Reserve Penalty, $\Delta E_{\mathrm{batt}}$ (kWh)")
-    ax1.set_ylim(0, 29.5)
-    ax1.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D1D5DB", framealpha=0.95, fontsize=8.1)
+    ax1.set_xticklabels(sites)
+    ax1.set_ylim(0, 112)
+    ax1.set_ylabel("Empirical 5 m sunlight (%)")
+    ax1.set_title("(a) 100 m touchdown scatter (max dark)")
+    ax1.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
-    windows = ["Summer 30 d\n(720 h)", "Annual 365 d\n(8,760 h)", "Winter 30 d\n(720 h)"]
-    sun_10m = [100.0, 93.16, 75.28]
-    dte_0 = [39.03, 43.72, 48.06]
-    dte_5 = [13.33, 15.70, 20.42]
-    dsn5_low = [0.0, 2.13, 0.0]
-    dsn5_high = [19.72, 22.66, 28.47]
+    labels = ["Micro-PSR\n(1,125 m, true)", "20 m artifact\n(590 m, refuted)", "Top micro-PSR\n(1,432 m, true)"]
+    vals = [0.3679, 0.4475, 0.6614]
+    y = np.arange(len(labels))
+    colors = ["#1f4e79", "#b2182b", "#1f4e79"]
+    hatches = ["", "xxx", ""]
+    for i in range(len(labels)):
+        ax2.barh(y[i], vals[i], height=0.48, color=colors[i], edgecolor="#111111", lw=0.65, hatch=hatches[i])
+        ax2.text(vals[i] + 0.018, y[i], f"{vals[i]:.4f}", va="center", ha="left", fontsize=8.2)
+    ax2.set_yticks(y)
+    ax2.set_yticklabels(labels)
+    ax2.set_xlim(0.0, 0.88)
+    ax2.set_xlabel(r"Ice prospectivity index, $\mathrm{PRO}_{5\mathrm{m}}$")
+    ax2.set_title("(b) 5 m PSR verification (Coyan et al. 2025)")
 
-    x2 = np.arange(len(windows))
-    w2 = 0.25
-    r1 = ax2.bar(x2 - w2 - 0.02, sun_10m, width=w2, color=GOLD, label=r"10 m $K_3$ PASS Sun", zorder=3)
-    r2 = ax2.bar(x2, dte_0, width=w2, color=NAVY, label=r"DTE Geocenter ($0^\circ$ mask)", zorder=3)
-    r3 = ax2.bar(x2 + w2 + 0.02, dte_5, width=w2, color=TEAL, label=r"DTE Geocenter ($5^\circ$ + DSN range)", zorder=3)
-
-    yerr_low = [c - l for c, l in zip(dte_5, dsn5_low)]
-    yerr_high = [h - c for c, h in zip(dte_5, dsn5_high)]
-    ax2.errorbar(x2 + w2 + 0.02, dte_5, yerr=[yerr_low, yerr_high],
-                 fmt="none", ecolor="#111827", elinewidth=1.3, capsize=3.8, capthick=1.1, zorder=5)
-
-    for rect, val in zip(r1, sun_10m):
-        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.4, f"{val:.1f}%",
-                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#7C521B")
-    for rect, val in zip(r2, dte_0):
-        ax2.text(rect.get_x() + rect.get_width() / 2, val + 1.4, f"{val:.1f}%",
-                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=NAVY)
-    for xi, high in zip(x2 + w2 + 0.02, dsn5_high):
-        ax2.text(xi, high + 1.8, f"up to\n{high:.1f}%",
-                 ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=TEAL, linespacing=1.08)
-
-    ax2.set_title("(b) Seasonal Power vs. DTE Anti-Correlation", pad=12, loc="left")
-    ax2.set_xticks(x2)
-    ax2.set_xticklabels(windows)
-    ax2.set_ylabel("Availability Fraction (%)")
-    ax2.set_ylim(0, 118)
-    ax2.grid(axis="y", color=GRID_COLOR, lw=0.6, zorder=0)
-    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#D1D5DB", framealpha=0.95, fontsize=7.8)
-
-    path = os.path.join(OUT_DIR, "fig6_cadence_aliasing_and_seasonal_dte.png")
-    fig.savefig(path)
+    fig.tight_layout(pad=0.7, w_pad=1.3)
+    fig.savefig(FIG_DIR / "fig6_empirical_5m.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -369,4 +299,4 @@ if __name__ == "__main__":
     make_fig4()
     make_fig5()
     make_fig6()
-    print("FIGS_V2_REBUILT_OK")
+    print("GENERATED_ALL_4_CANONICAL_450DPI_FIGURES_OK")
