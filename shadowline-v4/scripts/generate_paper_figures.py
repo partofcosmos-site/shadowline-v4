@@ -81,12 +81,12 @@ def query_horizons_sun(start_time: str, stop_time: str, step_size: str = "1h"):
 def load_solstice_tracks():
     if TRACKS_CACHE.exists():
         cached = json.loads(TRACKS_CACHE.read_text(encoding="utf-8"))
-        if len(cached.get("summer_solstice", {}).get("az_deg", [])) >= 850:
+        if len(cached.get("winter_solstice", {}).get("az_deg", [])) >= 1000:
             return cached
     # 38-day (~912 h) windows centered on southern summer & winter solstices so we can slice
     # one exact chronological 0-to-360 deg revolution starting cleanly at the 0/360 plot edge
     summer = query_horizons_sun("2026-12-02 00:00", "2027-01-09 00:00", "1h")
-    winter = query_horizons_sun("2026-06-02 00:00", "2026-07-10 00:00", "1h")
+    winter = query_horizons_sun("2026-05-29 00:00", "2026-07-14 00:00", "1h")
     data = {"summer_solstice": summer, "winter_solstice": winter}
     TRACKS_CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
@@ -100,18 +100,28 @@ def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
 
 
 def sort_track_for_plot(az_list, el_list):
-    # Slice one exact chronological revolution bounded by two consecutive 0/360 azimuth crossings
-    # so the DE440 curve sweeps smoothly from 0 deg to 360 deg with zero mid-plot gap or vertical jump.
+    # Slice strictly ONE chronological 360-deg revolution starting right at the first 0/360 crossing
+    # so both summer & winter DE440 curves sweep smoothly from 0 to 360 deg with zero double-trace or gap.
     az = np.asarray(az_list, dtype=float) % 360.0
     el = np.asarray(el_list, dtype=float)
     wraps = [i for i in range(len(az) - 1) if abs(az[i + 1] - az[i]) > 180.0]
     if len(wraps) >= 2:
         i0, i1 = wraps[0] + 1, wraps[1]
-        seg_az = az[i0:i1 + 1]
-        seg_el = el[i0:i1 + 1]
+        seg_az, seg_el = az[i0:i1 + 1], el[i0:i1 + 1]
+    elif len(wraps) == 1:
+        # Take strictly <= 360 deg forward from wrap (or backward if insufficient points after wrap)
+        w = wraps[0]
+        if len(az) - (w + 1) >= 680:
+            sub_az, sub_el = az[w + 1:], el[w + 1:]
+        else:
+            sub_az, sub_el = az[:w + 1], el[:w + 1]
+        d = np.diff(sub_az)
+        d_wrap = (d + 180.0) % 360.0 - 180.0
+        cum = np.concatenate([[0.0], np.cumsum(np.abs(d_wrap))])
+        keep = cum <= 359.5
+        seg_az, seg_el = sub_az[keep], sub_el[keep]
     else:
         seg_az, seg_el = az, el
-    # Ensure ascending azimuth order (if Moon rotation sweeps 360->0, reverse chronologically)
     if seg_az[0] > seg_az[-1]:
         seg_az = seg_az[::-1]
         seg_el = seg_el[::-1]
