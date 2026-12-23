@@ -206,7 +206,7 @@ Evaluating @eq-horiz and @eq-hmax rather than a flat-plane tangent incorporates 
 #figure(
   placement: top,
   scope: "parent",
-  image("figures_v2/fig2_nasa_pgda104_ldem_sdem.png", width: 92%),
+  image("figures_v2/fig2_nasa_pgda104_ldem_sdem.png", width: 84%),
     caption: [Direct comparison of paired 5 m/pixel NASA elevation products. NASA GSFC PGDA Product 104 plate (Bertone et al. 2026) comparing LOLA laser altimetry (LDEM, left) against LROC NAC Shape-from-Shading (SDEM, right). Optical shading recovers meter-scale ridges and small crater rims inside the interpolation gaps between LOLA laser tracks.]
 ) <fig-sfs-plate>
 

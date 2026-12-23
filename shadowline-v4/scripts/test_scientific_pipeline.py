@@ -150,3 +150,57 @@ def test_gate4_bundle_schema_and_decision_integrity():
     assert "sdem_minus_ldem_m" in data["terrain_diff_grid_64x64"]
     assert len(data["terrain_diff_grid_64x64"]["sdem_minus_ldem_m"]) == 64
     assert len(data["terrain_diff_grid_64x64"]["sdem_minus_ldem_m"][0]) == 64
+
+
+def test_gate5_canonical_figures_and_solstice_ephemeris():
+    """Verify all 4 canonical 450-DPI figures (>=3000 px wide) and cached DE440 solstice tracks exist."""
+    import struct
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parent.parent
+    emp_dir = repo / "artifacts" / "empirical_nasa"
+    fig_dir = emp_dir / "figures_v2"
+    expected_figs = [
+        "fig3_de440_and_limb_darkening.png",
+        "fig4_annual_k3_and_battery_trade.png",
+        "fig5_empirical_5m_connecting_ridge.png",
+        "fig6_cadence_aliasing_and_seasonal_dte.png",
+    ]
+    for name in expected_figs:
+        p = fig_dir / name
+        assert p.exists(), f"Missing canonical figure: {p}"
+        header = p.read_bytes()[:24]
+        assert header[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG header: {p}"
+        width, height = struct.unpack(">II", header[16:24])
+        assert width >= 3000 and height >= 1200, f"Figure {name} below print resolution: {width}x{height}"
+
+    tracks_path = emp_dir / "de440_solstice_tracks.json"
+    assert tracks_path.exists(), f"Missing DE440 solstice tracks cache: {tracks_path}"
+    tracks = json.loads(tracks_path.read_text(encoding="utf-8"))
+    for key in ("summer_solstice", "winter_solstice"):
+        assert key in tracks, f"Missing {key} in DE440 tracks"
+        assert len(tracks[key]["az_deg"]) >= 700, f"{key} has <700 hourly epochs"
+        assert len(tracks[key]["sha256"]) == 64, f"{key} missing SHA-256 provenance hash"
+
+
+def test_gate6_manuscript_publishing_gates():
+    """Verify SHADOWLINE_4.0_Paper.typ satisfies AAS/PSJ anti-slop & formatting gates."""
+    import re
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parent.parent
+    typ_path = repo / "artifacts" / "empirical_nasa" / "SHADOWLINE_4.0_Paper.typ"
+    assert typ_path.exists(), f"Missing manuscript source: {typ_path}"
+    text = typ_path.read_text(encoding="utf-8")
+
+    assert "\u2014" not in text, "Em-dash found in manuscript source"
+    assert "m/px" not in text, "Informal 'm/px' unit found; use 'm/pixel'"
+    assert "3-sigma" not in text, "ASCII '3-sigma' found; use math '$3 sigma$'"
+
+    # Check abstract length <= 250 words
+    m = re.search(r"ABSTRACT\]\s*\n(.*?)\n\s*#v\(", text, re.S)
+    assert m, "Could not locate ABSTRACT block"
+    abs_clean = re.sub(r"\$[^$]+\$", "X", m.group(1))
+    abs_clean = re.sub(r"#[a-zA-Z0-9_]+\([^)]*\)", " ", abs_clean)
+    words = [w for w in re.split(r"\s+", abs_clean.strip()) if w]
+    assert len(words) <= 250, f"Abstract exceeds 250-word AAS/PSJ cap: {len(words)} words"

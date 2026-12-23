@@ -97,23 +97,22 @@ def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
 
 
 def sort_track_for_plot(az_list, el_list):
-    # Plot chronologically over strictly one 360-deg revolution, breaking at 360->0 wrap with NaN
+    # Extract strictly one full 360-deg synodic revolution and sort monotonically in azimuth [0, 360]
+    # so the track sweeps continuously across the full frame with zero mid-plot seam gap.
     az = np.asarray(az_list, dtype=float) % 360.0
     el = np.asarray(el_list, dtype=float)
     d_az = np.diff(az)
     d_az_wrap = (d_az + 180.0) % 360.0 - 180.0
     cum = np.concatenate([[0.0], np.cumsum(np.abs(d_az_wrap))])
-    keep = cum <= 359.0
+    keep = cum <= 360.0
     az_k, el_k = az[keep], el[keep]
-    # Insert NaN wherever azimuth wraps across 0/360 so matplotlib never draws a horizontal/vertical jump
-    out_az, out_el = [az_k[0]], [el_k[0]]
-    for i in range(1, len(az_k)):
-        if abs(az_k[i] - az_k[i - 1]) > 180.0:
-            out_az.append(np.nan)
-            out_el.append(np.nan)
-        out_az.append(az_k[i])
-        out_el.append(el_k[i])
-    return np.asarray(out_az), np.asarray(out_el)
+    order = np.argsort(az_k)
+    az_s, el_s = az_k[order], el_k[order]
+    # Bridge the 0/360 periodic boundary smoothly so endpoints touch 0 deg and 360 deg
+    el_boundary = 0.5 * (el_s[0] + el_s[-1])
+    out_az = np.concatenate([[0.0], az_s, [360.0]])
+    out_el = np.concatenate([[el_boundary], el_s, [el_boundary]])
+    return out_az, out_el
 
 
 def make_fig3():
