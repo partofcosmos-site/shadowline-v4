@@ -121,7 +121,7 @@
         #v(0.2em)
         #set text(size: 8.4pt)
         #set par(justify: true, leading: 0.50em, first-line-indent: 0em)
-        Near the lunar South Pole, the Moon's $1.54 degree$ axial obliquity keeps solar elevation within $2.13 degree$ of the horizon, where a vertical elevation error $sigma_z$ at range $s$ shifts the computed horizon by $delta theta approx sigma_z / s$. Standard site-selection studies evaluate a single digital elevation model (DEM) and often sample short summer windows or 6-hour steps. We present SHADOWLINE 4.0, an open, deterministic pipeline that pairs 5 m/pixel LOLA altimetry (NASA GSFC PGDA 78; Barker et al. 2021) with 5 m/pixel LROC NAC Shape-from-Shading topography (PGDA 104 / Zenodo 17954508; Bertone et al. 2026) under Strong Kleene three-valued logic ($K_3$: PASS, FAIL, UNKNOWN) and Monte Carlo elevation perturbation. We derive pole-safe South Polar Stereographic inverse equations ($< 0.22$ m vs. $approx 600$ m float32 drift), apply the exact DE440 `MOON_PA` to `MOON_ME` rotation (removing a 662.9 m polar offset), march nested 5 m to 300 km spherical-geodesic rays, and verify a closed-form linear limb-darkened occultation integral to $1.10 times 10^(-14)$. Across 8,760 hourly live NASA JPL Horizons DE440 epochs at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E), raising a mast from 0 m to 10 m lifts guaranteed $K_3$ annual sunlight from 79.08% to 93.16%, cuts the worst eclipse from 405.0 h to 138.0 h, lowers inter-DEM battery reserve penalty from 22.5 kWh to 6.0 kWh (1.5 kW), and drops 300 W hibernation battery mass from 1,013 kg to 345 kg. Coarse 6-hour stepping biases reserve penalties by $-25%$ to $+50%$, winter rim grazing creates a non-monotonic $K_3$ UNKNOWN peak of 7.36% (53 h) at 2 m, and Deep Space Network parallax produces Direct-to-Earth blackouts up to 562.0 h ($5 degree$ mask) that anti-correlate seasonally with solar power. Empirical 5 m ground truth confirms a 100 m northwest illumination drop (89.86% to 50.38%), $+15.9%$ higher roughness in SfS, refutation of a 20 m PSR artifact at 590 m, and two reachable micro-PSRs at 1,125 m and 1,432 m.
+        Near the lunar South Pole, the Moon's $1.54 degree$ obliquity keeps solar elevation within $2.13 degree$ of the horizon, where elevation error $sigma_z$ at range $s$ shifts the horizon by $delta theta approx sigma_z / s$. We present SHADOWLINE 4.0, a deterministic pipeline pairing 5 m/pixel LOLA altimetry (Barker et al. 2021) with 5 m/pixel LROC NAC Shape-from-Shading topography (Bertone et al. 2026) under Strong Kleene three-valued logic ($K_3$: PASS, FAIL, UNKNOWN) and Monte Carlo perturbation. We derive pole-safe South Polar Stereographic inverse equations ($< 0.22$ m vs. $approx 600$ m float32 drift), apply the DE440 `MOON_PA` to `MOON_ME` rotation (662.9 m polar offset), march nested 5 m to 300 km geodesic rays, and verify an exact linear limb-darkened occultation integral to $1.10 times 10^(-14)$. Over 8,760 hourly JPL Horizons DE440 epochs at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E), raising a mast from 0 to 10 m lifts $K_3$ guaranteed sunlight from 79.08% to 93.16%, cuts worst eclipse from 405 to 138 h, lowers inter-DEM reserve penalty from 22.5 to 6.0 kWh (1.5 kW), and reduces 300 W pack mass from 1,013 to 345 kg. Six-hour stepping biases reserves by $-25%$ to $+50%$, winter grazing drives a 7.36% $K_3$ UNKNOWN peak at 2 m, and Deep Space Network parallax creates 562 h Direct-to-Earth blackouts ($5 degree$ mask). Empirical 5 m data confirm a 100 m northwest illumination drop (89.86% to 50.38%), refute a 20 m PSR artifact at 590 m, and verify micro-PSRs at 1,125 and 1,432 m.
         #v(0.35em)
         #text(size: 8.1pt)[_Keywords:_ Lunar South Pole; Digital Elevation Models; LOLA; LROC NAC Shape-from-Shading; JPL Horizons DE440; Kleene Three-Valued Logic; Connecting Ridge]
       ]
@@ -167,11 +167,11 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
         [*Source / Product*], [*Resolution / Cadence*], [*Reference / Identifier*], [*Role in Study*]
       ),
       table.hline(stroke: 0.45pt + rgb("#000000")),
-      [NASA PGDA Product 78], [5 m/px (approx. 15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
-      [NASA PGDA Product 104], [5 m/px (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
+      [NASA PGDA Product 78], [5 m/pixel (approx. 15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
+      [NASA PGDA Product 104], [5 m/pixel (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
       [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun and Earth topocentric vectors],
       [NASA GSFC SVS 5013], [Orbital elevation plates], [`svs.gsfc.nasa.gov/5013`], [Regional South Pole and Connecting Ridge context],
-      [Empirical 5 m Benchmark], [5 m/px (9 km#super[2] survey)], [Coyan et al. (2025) / TerraNova], [Touchdown scatter, roughness, and micro-PSR verification],
+      [Empirical 5 m Benchmark], [5 m/pixel (9 km#super[2] survey)], [Coyan et al. (2025) / TerraNova], [Touchdown scatter, roughness, and micro-PSR verification],
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
     caption: [Primary NASA, ephemeris, and empirical validation datasets used in SHADOWLINE 4.0.]
@@ -188,7 +188,7 @@ Because $arctan(u) = u + O(u^3)$ remains well-conditioned as $rho -> 0$, the abs
 == Exact DE440 MOON_PA to MOON_ME Coordinate Frame Rotation
 
 NASA PDS cartographic products (LOLA and LROC) are published in the Mean Earth/Polar Axis frame (`MOON_ME`), whose $z$-axis follows the mean rotational pole and whose $x$-axis points along the mean Earth direction. JPL DE440/DE441 dynamical integrations (Park et al. 2021) operate instead in the Principal Axis frame (`MOON_PA`), aligned with the Moon's principal axes of inertia. Converting `MOON_PA` coordinates to `MOON_ME` requires the constant DE440 3-2-1 Euler rotation (Park et al. 2021):
-$ bold(r)_"ME" = attach(R, br: x)(-0.2785'') attach(R, br: y)(-78.6944'') attach(R, br: z)(-67.8526'') bold(r)_"PA" $ <eq-rot>
+#[#set text(size: 8.6pt); $ bold(r)_"ME" = attach(R, br: x)(-0.2785'') attach(R, br: y)(-78.6944'') attach(R, br: z)(-67.8526'') bold(r)_"PA" $ <eq-rot>]
 Omitting @eq-rot shifts a South Pole target along the $y$-rotation arc by $Delta s_"pole" = R_M dot 78.6944'' = 662.9$ m, and shifts an equatorial target by $Delta s_"eq" = R_M sqrt((78.6944'')^2 + (67.8526'')^2) = 875.2$ m. On a 5 m DEM, a 662.9 m shift exceeds 132 pixels and moves a landing target off a narrow ridge crest into crater shadow.
 
 = Methodology: Horizon Ray-Marching, Limb-Darkened Flux, and Kleene $K_3$ Logic
@@ -230,6 +230,7 @@ Because the limb is darker than the disk center, @eq-flux lags the uniform-disk 
 
 When LOLA (LDEM) and LROC NAC SfS (SDEM) disagree on whether the Sun clears the horizon at epoch $t$, collapsing that conflict into a binary pass/fail masks landing-site risk. We treat each DEM as an independent boolean predicate (threshold $F >= 0.01$) combined under Strong Kleene three-valued logic ($K_3$; Kleene 1952), as defined in @tab-k3.
 
+#v(0.55em)
 #figure(
   table(
     columns: (0.75fr, 0.75fr, 0.95fr, 1.75fr),
@@ -250,6 +251,7 @@ When LOLA (LDEM) and LROC NAC SfS (SDEM) disagree on whether the Sun clears the 
   caption: [Strong Kleene ($K_3$) truth table pairing LOLA and LROC SfS.]
 ) <tab-k3>
 
+#v(0.4em)
 Alongside deterministic paired horizons, we run 100-trial Monte Carlo elevation perturbations on the SfS horizon profile using the PGDA vertical uncertainty distribution to obtain $plus.minus 1 sigma$ illumination scatter. To translate topography disagreement into spacecraft mass, we compute the worst continuous eclipse under LOLA ($tau_"LDEM"$), SfS ($tau_"SDEM"$), and conservative $K_3$ ($tau_"K3"$, treating UNKNOWN epochs as eclipsed). For a lander bus load $P_"load"$, the inter-DEM battery reserve penalty is:
 $ Delta E_"batt" = P_"load" dot (tau_"K3" - min(tau_"LDEM", tau_"SDEM")) $ <eq-batt>
 Evaluating @eq-batt makes elevation disagreement an explicit energy and mass budget item rather than an unquantified caveat.
@@ -266,7 +268,7 @@ We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides fo
 ) <fig-de440>
 
 #figure(
-  placement: top,
+  placement: bottom,
   scope: "parent",
   table(
       columns: (1.45fr, 0.85fr, 1.50fr, 1.40fr, 0.85fr, 0.80fr, 0.85fr, 0.95fr),
@@ -376,8 +378,9 @@ Seasonal synodic windows show a direct power-versus-communications anti-correlat
 
 = Empirical 5-Meter Validation and Literature Comparison
 
-We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge benchmark dataset centered at $89.439 degree$ S, $222.856 degree$ E (Coyan et al. 2025; TerraNova Robotics 2025). @tab-empirical and @fig-empirical record the illumination drop-off across a 100 m landing scatter.
+We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge benchmark dataset centered at $89.439 degree$ S, $222.856 degree$ E (Coyan et al. 2025). @tab-empirical and @fig-empirical record the illumination drop-off across a 100 m landing scatter.
 
+#v(0.55em)
 #figure(
   table(
     columns: (1.76fr, 0.72fr, 0.74fr, 0.72fr, 0.74fr),
@@ -390,14 +393,15 @@ We checked SHADOWLINE 4.0 against the empirical 5 m/pixel Connecting Ridge bench
     ),
     table.hline(stroke: 0.45pt + rgb("#000000")),
     [On-Crest (0 m)], [89.86%], [236 h], [94.01%], [99 h],
-    [100 m W], [88.58%], [168 h], [93.58%], [138 h],
+    [100 m W ($-0.22$ m)], [88.58%], [168 h], [93.58%], [138 h],
     [100~m NW ($-4.61$~m)], [50.38%], [473 h], [75.32%], [345 h],
     table.hline(stroke: 0.9pt + rgb("#000000")),
   ),
   caption: [Empirical 5 m/pixel Connecting Ridge touchdown sensitivity ($89.439 degree$ S, $222.856 degree$ E; Coyan et al. 2025).]
 ) <tab-empirical>
 
-Drifting 100 m northwest drops surface elevation by 4.61 m, cutting 2 m sunlight from 89.86% to 50.38% and doubling the worst eclipse from 236 h to 473 h (19.7 days). Even a 4 m mast at that offset endures a 345 h (14.4-day) freeze, requiring precision terrain-relative navigation ($< 50$ m 3-sigma scatter) on polar ridges.
+#v(0.4em)
+Drifting 100 m northwest drops surface elevation by 4.61 m, cutting 2 m sunlight from 89.86% to 50.38% and doubling the worst eclipse from 236 h to 473 h (19.7 days). Even a 4 m mast at that offset endures a 345 h (14.4-day) freeze, requiring precision terrain-relative navigation ($< 50$ m $3 sigma$ scatter) on polar ridges.
 
 Across the 9 km#super[2] survey domain, 5 m LROC SfS measures an RMS roughness of $S(5 "m") = 0.277$ m (Hurst exponent $H = 0.845$) compared to $S(5 "m") = 0.239$ m ($H = 0.854$) in 5 m LOLA altimetry, a $+15.9%$ roughness deficit in interpolated laser altimetry. In addition, a candidate PSR mapped at 20 m/pixel 590 m from the crest ($89.4209 degree$ S, $223.5772 degree$ E) is refuted at 5 m/pixel (`PSR_5m = false`, shadow-persistence ratio `PRO = 0.4475`). True 5 m PSRs occupy 0.05345 km#super[2] (0.594% of the domain), confirming two reachable cold traps at $89.4759 degree$ S, $223.2799 degree$ E (1,125 m from crest, `PRO_5m = 0.3679`) and $89.4844 degree$ S, $221.4479 degree$ E (1,432 m from crest, `PRO_5m = 0.6614`).
 
@@ -424,9 +428,9 @@ In compliance with NASA Space Apps Challenge 2026 transparency guidelines, gener
 
 = Conclusions
 
-Pairing 5 m/pixel LOLA laser altimetry (PGDA 78) with 5 m/pixel LROC NAC Shape-from-Shading topography (PGDA 104) under Strong Kleene three-valued logic ($K_3$) bounds meter-scale shadowing uncertainty driven by $delta theta approx sigma_z / s$. Across 8,760 hourly live DE440 epochs at Connecting Ridge, raising a solar mast from 0 m to 10 m lifts guaranteed annual sunlight from 79.08% to 93.16%, cuts the worst freeze from 405.0 h to 138.0 h, reduces inter-DEM battery reserve penalties from 22.5 kWh to 6.0 kWh (1.5 kW), and lowers 300 W winter hibernation battery mass from 1,013 kg (0 m) to 345 kg (10 m).
+Pairing 5 m/pixel LOLA laser altimetry (PGDA 78) with 5 m/pixel LROC NAC Shape-from-Shading topography (PGDA 104) under Strong Kleene three-valued logic ($K_3$) bounds meter-scale shadowing uncertainty driven by $delta theta approx sigma_z / s$. Across 8,760 hourly live DE440 epochs at Connecting Ridge, raising a solar mast from 0 m to 10 m lifts guaranteed annual sunlight from 79.08% to 93.16%, cuts the worst freeze from 405 h to 138 h, reduces inter-DEM battery reserve penalties from 22.5 kWh to 6.0 kWh (1.5 kW), and lowers 300 W winter hibernation battery mass from 1,013 kg (0 m) to 345 kg (10 m).
 
-For mission architecture at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E), our results support a conditional go for elevated-mast, precision-guided assets and argue against low-deck solar-only landers. Planners should require dual-DEM $K_3$ PASS rather than clearing windows on a single interpolated DEM, size lithium-ion survival packs to the uniform 1-hour $K_3$ worst eclipse plus $Delta E_"batt"$ rather than summer snapshots or 6-hour steps, enforce precision terrain-relative navigation ($< 50$ m 3-sigma scatter) where a 100 m northwest miss doubles eclipse length, accommodate multi-week DTE radio silence (up to 23.4 days at a $5 degree$ mask, with northern DSN complexes dropping to 0.0% at solstices) through onboard autonomy or a LunaNet relay, and verify candidate ice targets at 5 m resolution (`PSR_5m = true`) before committing rover traverse time.
+For mission architecture at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E), our results support a conditional go for elevated-mast, precision-guided assets and argue against low-deck solar-only landers. Planners should require dual-DEM $K_3$ PASS rather than clearing windows on a single interpolated DEM, size lithium-ion survival packs to the uniform 1-hour $K_3$ worst eclipse plus $Delta E_"batt"$ rather than summer snapshots or 6-hour steps, enforce precision terrain-relative navigation ($< 50$ m $3 sigma$ scatter) where a 100 m northwest miss doubles eclipse length, accommodate multi-week DTE radio silence (up to 23.4 days at a $5 degree$ mask, with northern DSN complexes dropping to 0.0% at solstices) through onboard autonomy or a LunaNet relay, and verify candidate ice targets at 5 m resolution (`PSR_5m = true`) before committing rover traverse time.
 
 #heading(numbering: none)[Data Availability and Author Contributions]
 
@@ -434,6 +438,7 @@ All primary datasets are publicly archived: 5 m/pixel LOLA altimetry (NASA GSFC 
 
 D.B. led conceptualization, astrodynamic methodology, Python verification software, formal analysis, and manuscript drafting. A.A. contributed data curation, empirical 5 m validation, visualization, and manuscript review. The authors declare no competing financial interests.
 
+#colbreak()
 #heading(numbering: none)[References]
 
 #set text(size: 8.1pt)
