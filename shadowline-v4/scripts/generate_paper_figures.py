@@ -295,7 +295,7 @@ def make_fig6():
         ax1.text(x[i] + w / 2, m4[i] + 1.8, d4[i], ha="center", va="bottom", fontsize=7.6)
     ax1.set_xticks(x)
     ax1.set_xticklabels(sites)
-    ax1.set_ylim(0, 112)
+    ax1.set_ylim(0, 114)
     ax1.set_ylabel("Empirical 5 m sunlight (%)")
     ax1.set_title("(a) 100 m touchdown scatter (max dark)")
     ax1.legend(loc="lower left", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
