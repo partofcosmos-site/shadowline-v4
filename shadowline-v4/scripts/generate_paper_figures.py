@@ -80,10 +80,13 @@ def query_horizons_sun(start_time: str, stop_time: str, step_size: str = "1h"):
 
 def load_solstice_tracks():
     if TRACKS_CACHE.exists():
-        return json.loads(TRACKS_CACHE.read_text(encoding="utf-8"))
-    # Full 29.53-day (709 h) synodic cycles centered on southern summer & winter solstices
-    summer = query_horizons_sun("2026-12-07 00:00", "2027-01-05 14:00", "1h")
-    winter = query_horizons_sun("2026-06-07 00:00", "2026-07-06 14:00", "1h")
+        cached = json.loads(TRACKS_CACHE.read_text(encoding="utf-8"))
+        if len(cached.get("summer_solstice", {}).get("az_deg", [])) >= 850:
+            return cached
+    # 38-day (~912 h) windows centered on southern summer & winter solstices so we can slice
+    # one exact chronological 0-to-360 deg revolution starting cleanly at the 0/360 plot edge
+    summer = query_horizons_sun("2026-12-02 00:00", "2027-01-09 00:00", "1h")
+    winter = query_horizons_sun("2026-06-02 00:00", "2026-07-10 00:00", "1h")
     data = {"summer_solstice": summer, "winter_solstice": winter}
     TRACKS_CACHE.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return data
@@ -97,22 +100,22 @@ def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
 
 
 def sort_track_for_plot(az_list, el_list):
-    # Extract strictly one full 360-deg synodic revolution and sort monotonically in azimuth [0, 360]
-    # so the track sweeps continuously across the full frame with zero mid-plot seam gap.
+    # Slice one exact chronological revolution bounded by two consecutive 0/360 azimuth crossings
+    # so the DE440 curve sweeps smoothly from 0 deg to 360 deg with zero mid-plot gap or vertical jump.
     az = np.asarray(az_list, dtype=float) % 360.0
     el = np.asarray(el_list, dtype=float)
-    d_az = np.diff(az)
-    d_az_wrap = (d_az + 180.0) % 360.0 - 180.0
-    cum = np.concatenate([[0.0], np.cumsum(np.abs(d_az_wrap))])
-    keep = cum <= 360.0
-    az_k, el_k = az[keep], el[keep]
-    order = np.argsort(az_k)
-    az_s, el_s = az_k[order], el_k[order]
-    # Bridge the 0/360 periodic boundary smoothly so endpoints touch 0 deg and 360 deg
-    el_boundary = 0.5 * (el_s[0] + el_s[-1])
-    out_az = np.concatenate([[0.0], az_s, [360.0]])
-    out_el = np.concatenate([[el_boundary], el_s, [el_boundary]])
-    return out_az, out_el
+    wraps = [i for i in range(len(az) - 1) if abs(az[i + 1] - az[i]) > 180.0]
+    if len(wraps) >= 2:
+        i0, i1 = wraps[0] + 1, wraps[1]
+        seg_az = az[i0:i1 + 1]
+        seg_el = el[i0:i1 + 1]
+    else:
+        seg_az, seg_el = az, el
+    # Ensure ascending azimuth order (if Moon rotation sweeps 360->0, reverse chronologically)
+    if seg_az[0] > seg_az[-1]:
+        seg_az = seg_az[::-1]
+        seg_el = seg_el[::-1]
+    return seg_az, seg_el
 
 
 def make_fig3():
