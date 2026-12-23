@@ -258,7 +258,7 @@ Evaluating @eq-batt makes elevation disagreement an explicit energy and mass bud
 
 = Annual 8,760-Hour DE440 Illumination and Thermal Analysis
 
-We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides for Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km) directly from NASA JPL Horizons DE440/DE441 (SHA-256 manifests: `s1: 3d7e4ee3`, `s2: db8b268f`, `e1: 3f70a48d`, `e2: 10c1ccb7`), together with dedicated 720-hour summer and winter solstice windows. @fig-de440 shows the paired 720-azimuth LOLA and LROC SfS horizon profiles at Connecting Ridge overlaid with the live DE440 summer solar track alongside the closed-form limb-darkening curve, and @tab-annual and @fig-tradeoff report annual sunlit fractions, $K_3$ uncertainty rates, worst continuous eclipses, and 1.5 kW inter-DEM battery penalties across 0 m, 2 m, and 10 m masts.
+We retrieved 8,760 consecutive hourly topocentric solar and Earth ephemerides for Connecting Ridge ($89.45 degree$ S, $222.69 degree$ E, $h = 2.042$ km) directly from NASA JPL Horizons DE440/DE441 (SHA-256 manifests: `s1: 3d7e4ee3`, `s2: db8b268f`, `e1: 3f70a48d`, `e2: 10c1ccb7`), together with dedicated 720-hour summer and winter solstice windows. @fig-de440 shows the paired 720-azimuth LOLA and LROC SfS horizon profiles at Connecting Ridge overlaid with full $360 degree$ live DE440 summer and winter solstice solar tracks alongside the closed-form limb-darkening curve, and @tab-annual and @fig-tradeoff report annual sunlit fractions, $K_3$ uncertainty rates, worst continuous eclipses, and 1.5 kW inter-DEM battery penalties across 0 m, 2 m, and 10 m masts.
 
 #figure(
   placement: top,

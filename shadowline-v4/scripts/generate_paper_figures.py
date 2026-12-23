@@ -154,7 +154,7 @@ def make_fig3():
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig3_ephemeris_and_limb_darkening.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig3_de440_and_limb_darkening.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -199,7 +199,7 @@ def make_fig4():
     ax2.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig4_annual_illumination_and_eclipse.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig4_annual_k3_and_battery_trade.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -249,7 +249,7 @@ def make_fig5():
     ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), frameon=True, framealpha=0.94, edgecolor="#bbbbbb")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig5_cadence_and_dte.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig5_empirical_5m_connecting_ridge.png", dpi=DPI)
     plt.close(fig)
 
 
@@ -290,7 +290,7 @@ def make_fig6():
     ax2.set_title("(b) 5 m PSR verification (Coyan et al. 2025)")
 
     fig.tight_layout(pad=0.7, w_pad=1.3)
-    fig.savefig(FIG_DIR / "fig6_empirical_5m.png", dpi=DPI)
+    fig.savefig(FIG_DIR / "fig6_cadence_aliasing_and_seasonal_dte.png", dpi=DPI)
     plt.close(fig)
 
 
