@@ -97,17 +97,23 @@ def limb_darkened_flux(h: np.ndarray, u: float) -> np.ndarray:
 
 
 def sort_track_for_plot(az_list, el_list):
-    # Keep strictly one 360-deg synodic revolution (~708 h) with no wraparound step jump
+    # Plot chronologically over strictly one 360-deg revolution, breaking at 360->0 wrap with NaN
     az = np.asarray(az_list, dtype=float) % 360.0
     el = np.asarray(el_list, dtype=float)
-    # Find cumulative angular travel and truncate right at 360 deg
     d_az = np.diff(az)
-    d_az = (d_az + 180.0) % 360.0 - 180.0
-    cum = np.concatenate([[0.0], np.cumsum(np.abs(d_az))])
-    keep = cum <= 359.5
+    d_az_wrap = (d_az + 180.0) % 360.0 - 180.0
+    cum = np.concatenate([[0.0], np.cumsum(np.abs(d_az_wrap))])
+    keep = cum <= 359.0
     az_k, el_k = az[keep], el[keep]
-    order = np.argsort(az_k)
-    return az_k[order], el_k[order]
+    # Insert NaN wherever azimuth wraps across 0/360 so matplotlib never draws a horizontal/vertical jump
+    out_az, out_el = [az_k[0]], [el_k[0]]
+    for i in range(1, len(az_k)):
+        if abs(az_k[i] - az_k[i - 1]) > 180.0:
+            out_az.append(np.nan)
+            out_el.append(np.nan)
+        out_az.append(az_k[i])
+        out_el.append(el_k[i])
+    return np.asarray(out_az), np.asarray(out_el)
 
 
 def make_fig3():
@@ -155,7 +161,7 @@ def make_fig3():
     )
     ax2.set_xlim(-0.36, 0.36)
     ax2.set_ylim(-0.03, 1.05)
-    ax2.set_xlabel(r"Solar center above horizon, $\Delta\theta = \alpha_\odot - H(\psi)$ (deg)")
+    ax2.set_xlabel(r"Solar center above horizon, $\Delta\theta$ (deg)")
     ax2.set_ylabel(r"Normalized flux fraction, $F(h; u)$")
     ax2.set_title("(b) Closed-form penumbral occultation")
     ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#bbbbbb")
