@@ -167,7 +167,7 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
         [*Source / Product*], [*Resolution / Cadence*], [*Reference / Identifier*], [*Role in Study*]
       ),
       table.hline(stroke: 0.45pt + rgb("#000000")),
-      [NASA PGDA Product 78], [5 m/pixel (~15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
+      [NASA PGDA Product 78], [5 m/pixel ($tilde.op$15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
       [NASA PGDA Product 104], [5 m/pixel (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
       [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun and Earth topocentric vectors],
       [NASA GSFC SVS 5013], [Orbital elevation plates], [`svs.gsfc.nasa.gov/5013`], [Regional South Pole and Connecting Ridge context],
