@@ -167,7 +167,7 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
         [*Source / Product*], [*Resolution / Cadence*], [*Reference / Identifier*], [*Role in Study*]
       ),
       table.hline(stroke: 0.45pt + rgb("#000000")),
-      [NASA PGDA Product 78], [5 m/pixel (approx. 15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
+      [NASA PGDA Product 78], [5 m/pixel (~15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
       [NASA PGDA Product 104], [5 m/pixel (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
       [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun and Earth topocentric vectors],
       [NASA GSFC SVS 5013], [Orbital elevation plates], [`svs.gsfc.nasa.gov/5013`], [Regional South Pole and Connecting Ridge context],
@@ -343,7 +343,7 @@ For a space-qualified lithium-ion pack with specific energy $epsilon_"pack" = 15
 
 = Direct-to-Earth Communications and DSN Parallax
 
-Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_earth = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_earth slash d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
+Power alone does not sustain surface operations without telemetry downlink and fault-recovery uplink. Near the South Pole, Earth traces a monthly optical-libration oval of roughly $plus.minus 7.9 degree$ in longitude and $plus.minus 6.7 degree$ in latitude, repeatedly crossing behind crater rims. Because NASA's three Deep Space Network (DSN) complexes (Goldstone at $35.4 degree$ N, Madrid at $40.4 degree$ N, and Canberra at $35.4 degree$ S) sit across Earth's $2 R_(plus.circle) = 12,742$ km diameter, topocentric parallax at mean lunar distance $d_"EM" = 384,400$ km adds $Delta theta_"DSN" approx plus.minus R_(plus.circle) slash d_"EM" approx plus.minus 0.95 degree$ relative to geocenter. Southern-hemisphere Canberra consequently sees systematically higher lunar South Pole elevation than northern Goldstone and Madrid.
 
 #figure(
   placement: top,
@@ -418,7 +418,7 @@ Paired 5 m modeling explains the resolution trend across earlier Connecting Ridg
 
 = Software Verification, Provenance, and Limitations
 
-All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, four automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, and SHA-256 ephemeris manifests.
+All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, six automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, SHA-256 ephemeris manifests, canonical 450-DPI figure resolution, and AAS/PSJ manuscript publishing gates.
 
 All 8,760-hour annual and 720-hour seasonal solar and Earth ephemerides are live SHA-256-verified NASA JPL Horizons DE440 downloads. Empirical 5 m Connecting Ridge touchdown-scatter, roughness, and PSR values come directly from Coyan et al. (2025), and orbital imagery is public-domain NASA GSFC (SVS 5013 and PGDA 104).
 
@@ -444,7 +444,7 @@ D.B. led conceptualization, astrodynamic methodology, Python verification softwa
 #set text(size: 8.1pt)
 #set par(leading: 0.48em, spacing: 0.36em, first-line-indent: 0em, hanging-indent: 1.3em, justify: true)
 
-Alexandrov, O., & Beyer, R. A. 2018, Earth and Space Science, 5, 652, doi: 10.1029/2018EA000390
+Alexandrov, O., & Beyer, R. A. 2018, Earth Space Sci., 5, 652, doi: 10.1029/2018EA000390
 
 Barker, M. K., Mazarico, E., Neumann, G. A., et al. 2021, Planet. Space Sci., 203, 105119, doi: 10.1016/j.pss.2020.105119 (NASA GSFC PGDA Product 78)
 
@@ -454,7 +454,7 @@ Coyan, J., et al. / TerraNova Robotics 2025, Empirical 5 m/pixel Connecting Ridg
 
 De Rosa, D., Bussey, B., Cahill, J. T., et al. 2012, Planet. Space Sci., 74, 224, doi: 10.1016/j.pss.2012.08.002
 
-Gläser, P., Scholten, F., De Rosa, D., et al. 2014, Icarus, 243, 78
+Gläser, P., Scholten, F., De Rosa, D., et al. 2014, Icarus, 243, 78, doi: 10.1016/j.icarus.2014.08.012
 
 Gläser, P., Oberst, J., Neumann, G. A., et al. 2018, Planet. Space Sci., 162, 170, doi: 10.1016/j.pss.2017.07.006
 
@@ -470,7 +470,7 @@ NASA GSFC Scientific Visualization Studio (SVS 5013), Artemis III Candidate Land
 
 NASA JPL Horizons On-Line Ephemeris System (DE440/DE441; `ssd.jpl.nasa.gov/horizons`)
 
-Neckel, H., & Labs, D. 1994, Solar Physics, 153, 91
+Neckel, H., & Labs, D. 1994, Sol. Phys., 153, 91, doi: 10.1007/BF00712494
 
 Noda, H., Araki, H., Goossens, S., et al. 2008, Geophys. Res. Lett., 35, L24203, doi: 10.1029/2008GL035692
 
