@@ -113,7 +113,7 @@
       #text(size: 10pt)[Debanjan Biswas#super[1] and Aryan Anand#super[1]]
       #v(0.2em)
       #text(size: 8.3pt, style: "italic", fill: rgb("#222222"))[
-        #super[1]Team Obsidian Cosmos, India (code and data: #raw("github.com/partofcosmos-site/shadowline-v4"))
+        #super[1]Team Obsidian Cosmos, India (code and data: #link("https://github.com/partofcosmos-site/shadowline-v4")[#raw("github.com/partofcosmos-site/shadowline-v4")])
       ]
     ]
     #v(0.65em)
@@ -139,7 +139,7 @@ Solar-powered lunar landers and rovers, including NASA Commercial Lunar Payload 
 
 Laser altimetry from Kaguya (SELENE) and NASA's Lunar Orbiter Laser Altimeter (LOLA) turned polar illumination assessment into a quantitative geometric calculation. Noda et al. (2008) and Mazarico et al. (2011) mapped polar sunlit fractions and permanently shadowed regions (PSRs) at 240 m/pixel, identifying elevated crests near Shackleton, de Gerlache, and Malapert craters. Subsequent work pushed grid resolution to 20 m and 40 m/pixel (De Rosa et al. 2012; Gläser et al. 2014, 2018) and compared modeled peaks directly against Lunar Reconnaissance Orbiter Camera (LROC) imagery (Speyerer & Robinson 2013). Barker et al. (2021) produced 5 m/pixel LOLA South Pole maps (NASA GSFC PGDA Product 78) with explicit error rasters, showing that even at 5 m/pixel roughly 90% of pixels lie between actual laser tracks and are filled by interpolation.
 
-To recover meter-scale topography inside those LOLA interpolation gaps, planetary cartographers introduced multiview optical Shape-from-Shading (SfS) constrained by LOLA control networks (Alexandrov & Beyer 2018; Hemmi et al. 2025; Bertone et al. 2026). NASA GSFC PGDA Product 104 (Bertone et al. 2026; Zenodo 10.5281/zenodo.17954508) provides 5 m/pixel LROC NAC SfS mosaics across Artemis candidate regions. While SfS restores fine local slopes, it remains tied to an a priori LOLA geodetic frame and can retain low-frequency photometric drift. Neither elevation product is exact.
+To recover meter-scale topography inside those LOLA interpolation gaps, planetary cartographers introduced multiview optical Shape-from-Shading (SfS) constrained by LOLA control networks (Alexandrov & Beyer 2018; Hemmi et al. 2025; Bertone et al. 2026). NASA GSFC PGDA Product 104 (Bertone et al. 2026; Zenodo #link("https://doi.org/10.5281/zenodo.17954508")[10.5281/zenodo.17954508]) provides 5 m/pixel LROC NAC SfS mosaics across Artemis candidate regions. While SfS restores fine local slopes, it remains tied to an a priori LOLA geodetic frame and can retain low-frequency photometric drift. Neither elevation product is exact.
 
 In October 2024, NASA narrowed its Artemis III shortlist from 13 regions to 9, removing Connecting Ridge from the immediate Artemis III downselection. Connecting Ridge (linking Shackleton and de Gerlache craters near $89.45 degree$ S, $222.69 degree$ E, elevation 2.042 km) nonetheless remains the primary inter-comparison benchmark in polar illumination literature (De Rosa et al. 2012; Gläser et al. 2018; Barker et al. 2021) and a leading candidate for sustained Artemis IV+ surface power infrastructure.
 
@@ -172,7 +172,7 @@ Horizon ray-marching requires every elevation raster and ephemeris vector to sha
       [NASA PGDA Product 78], [5 m/pixel ($tilde.op$15 m eff.)], [Barker et al. (2021), PSS 203], [Baseline LOLA laser altimetry (LDEM) and interpolation audit],
       [NASA PGDA Product 104], [5 m/pixel (14 files, 24.74 GiB)], [Bertone et al. (2026), PSJ; Zenodo 17954508], [LROC NAC Shape-from-Shading relief (SDEM)],
       [JPL Horizons DE440/441], [1-hour uniform (8,760 h)], [Park et al. (2021), AJ 161:105], [Live SHA-256 Sun and Earth topocentric vectors],
-      [NASA GSFC SVS 5013], [Orbital elevation plates], [`svs.gsfc.nasa.gov/5013`], [Regional South Pole and Connecting Ridge context],
+      [NASA GSFC SVS 5013], [Orbital elevation plates], [#link("https://svs.gsfc.nasa.gov/5013")[`svs.gsfc.nasa.gov/5013`]], [Regional South Pole and Connecting Ridge context],
       [Empirical 5 m Benchmark], [5 m/pixel (9 km#super[2] survey)], [Coyan et al. (2025) / TerraNova], [Touchdown scatter, roughness, and micro-PSR verification],
       table.hline(stroke: 0.9pt + rgb("#000000")),
     ),
@@ -420,7 +420,7 @@ Paired 5 m modeling explains the resolution trend across earlier Connecting Ridg
 
 = Software Verification, Provenance, and Limitations
 
-All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, six automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (`partofcosmos-site.github.io/shadowline-v4`). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1,737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, SHA-256 ephemeris manifests, canonical 450-DPI figure resolution, and AAS/PSJ manuscript publishing gates.
+All astrodynamic routines in SHADOWLINE 4.0 are verified by a deterministic Python 3.12 test suite (`scripts/test_scientific_pipeline.py`, six automated checks passing on every commit), paired with a browser-based WebGL/Three.js explorer (#link("https://partofcosmos-site.github.io/shadowline-v4")[`partofcosmos-site.github.io/shadowline-v4`]). The suite confirms the spherical horizon dip on a smooth Moon ($R_M = 1,737.4$ km) and the $< 0.22$ m pole-safe inverse bound; the closed-form linear limb-darkening occultation integral against adaptive quadrature ($<= 1.10 times 10^(-14)$); the DE440 `MOON_PA` to `MOON_ME` rotation and 720-ray azimuthal convergence; and Strong Kleene $K_3$ truth-table invariants, JSON bundle schema, SHA-256 ephemeris manifests, canonical 450-DPI figure resolution, and AAS/PSJ manuscript publishing gates.
 
 All 8,760-hour annual and 720-hour seasonal solar and Earth ephemerides are live SHA-256-verified NASA JPL Horizons DE440 downloads. Empirical 5 m Connecting Ridge touchdown-scatter, roughness, and PSR values come directly from Coyan et al. (2025), and orbital imagery is public-domain NASA GSFC (SVS 5013 and PGDA 104).
 
@@ -436,7 +436,7 @@ For mission architecture at Connecting Ridge ($89.45 degree$ S, $222.69 degree$ 
 
 #heading(numbering: none)[Data Availability and Author Contributions]
 
-All primary datasets are publicly archived: 5 m/pixel LOLA altimetry (NASA GSFC PGDA Product 78; Barker et al. 2021), 5 m/pixel LROC NAC Shape-from-Shading mosaics (NASA GSFC PGDA Product 104; Zenodo DOI `10.5281/zenodo.17954508`; Bertone et al. 2026), NASA JPL Horizons DE440/DE441 ephemerides (`ssd.jpl.nasa.gov/horizons`), and the empirical 5 m Connecting Ridge dataset (Coyan et al. 2025). All Python simulation scripts, SHA-256 ephemeris manifests, verification tests (`scripts/test_scientific_pipeline.py`), and the interactive WebGL/Three.js explorer are released under the MIT License at `github.com/partofcosmos-site/shadowline-v4`.
+All primary datasets are publicly archived: 5 m/pixel LOLA altimetry (NASA GSFC PGDA Product 78; Barker et al. 2021), 5 m/pixel LROC NAC Shape-from-Shading mosaics (NASA GSFC PGDA Product 104; Zenodo DOI #link("https://doi.org/10.5281/zenodo.17954508")[`10.5281/zenodo.17954508`]; Bertone et al. 2026), NASA JPL Horizons DE440/DE441 ephemerides (#link("https://ssd.jpl.nasa.gov/horizons")[`ssd.jpl.nasa.gov/horizons`]), and the empirical 5 m Connecting Ridge dataset (Coyan et al. 2025). All Python simulation scripts, SHA-256 ephemeris manifests, verification tests (`scripts/test_scientific_pipeline.py`), and the interactive WebGL/Three.js explorer are released under the MIT License at #link("https://github.com/partofcosmos-site/shadowline-v4")[`github.com/partofcosmos-site/shadowline-v4`].
 
 D.B. led conceptualization, astrodynamic methodology, Python verification software, formal analysis, and manuscript drafting. A.A. contributed data curation, empirical 5 m validation, visualization, and manuscript review. The authors declare no competing financial interests.
 
@@ -446,36 +446,36 @@ D.B. led conceptualization, astrodynamic methodology, Python verification softwa
 #set text(size: 8.1pt)
 #set par(leading: 0.48em, spacing: 0.36em, first-line-indent: 0em, hanging-indent: 1.3em, justify: true)
 
-Alexandrov, O., & Beyer, R. A. 2018, Earth Space Sci., 5, 652, doi: 10.1029/2018EA000390
+Alexandrov, O., & Beyer, R. A. 2018, Earth Space Sci., 5, 652, doi: #link("https://doi.org/10.1029/2018EA000390")[10.1029/2018EA000390]
 
-Barker, M. K., Mazarico, E., Neumann, G. A., et al. 2021, Planet. Space Sci., 203, 105119, doi: 10.1016/j.pss.2020.105119 (NASA GSFC PGDA Product 78)
+Barker, M. K., Mazarico, E., Neumann, G. A., et al. 2021, Planet. Space Sci., 203, 105119, doi: #link("https://doi.org/10.1016/j.pss.2020.105119")[10.1016/j.pss.2020.105119] (NASA GSFC PGDA Product 78)
 
-Bertone, S., Barker, M. K., Mazarico, E., et al. 2026, Planet. Sci. J., doi: 10.3847/PSJ/ae5b70 (NASA GSFC PGDA Product 104; Zenodo 10.5281/zenodo.17954508)
+Bertone, S., Barker, M. K., Mazarico, E., et al. 2026, Planet. Sci. J., doi: #link("https://doi.org/10.3847/PSJ/ae5b70")[10.3847/PSJ/ae5b70] (NASA GSFC PGDA Product 104; Zenodo #link("https://doi.org/10.5281/zenodo.17954508")[10.5281/zenodo.17954508])
 
 Coyan, J., et al. / TerraNova Robotics 2025, Empirical 5 m/pixel Connecting Ridge illumination, surface roughness, and micro-PSR verification dataset ($89.439 degree$ S, $222.856 degree$ E)
 
-De Rosa, D., Bussey, B., Cahill, J. T., et al. 2012, Planet. Space Sci., 74, 224, doi: 10.1016/j.pss.2012.08.002
+De Rosa, D., Bussey, B., Cahill, J. T., et al. 2012, Planet. Space Sci., 74, 224, doi: #link("https://doi.org/10.1016/j.pss.2012.08.002")[10.1016/j.pss.2012.08.002]
 
-Gläser, P., Scholten, F., De Rosa, D., et al. 2014, Icarus, 243, 78, doi: 10.1016/j.icarus.2014.08.012
+Gläser, P., Scholten, F., De Rosa, D., et al. 2014, Icarus, 243, 78, doi: #link("https://doi.org/10.1016/j.icarus.2014.08.012")[10.1016/j.icarus.2014.08.012]
 
-Gläser, P., Oberst, J., Neumann, G. A., et al. 2018, Planet. Space Sci., 162, 170, doi: 10.1016/j.pss.2017.07.006
+Gläser, P., Oberst, J., Neumann, G. A., et al. 2018, Planet. Space Sci., 162, 170, doi: #link("https://doi.org/10.1016/j.pss.2017.07.006")[10.1016/j.pss.2017.07.006]
 
-Hemmi, R., Inoue, H., Kikuchi, H., et al. 2025, Planet. Sci. J., 6, 264, doi: 10.3847/PSJ/ae10a4 (Zenodo 10.5281/zenodo.17153447)
+Hemmi, R., Inoue, H., Kikuchi, H., et al. 2025, Planet. Sci. J., 6, 264, doi: #link("https://doi.org/10.3847/PSJ/ae10a4")[10.3847/PSJ/ae10a4] (Zenodo #link("https://doi.org/10.5281/zenodo.17153447")[10.5281/zenodo.17153447])
 
 Kleene, S. C. 1952, Introduction to Metamathematics (New York: Van Nostrand)
 
-Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Torrence, M. H. 2011, Icarus, 211, 1066, doi: 10.1016/j.icarus.2010.10.030
+Mazarico, E., Neumann, G. A., Smith, D. E., Zuber, M. T., & Torrence, M. H. 2011, Icarus, 211, 1066, doi: #link("https://doi.org/10.1016/j.icarus.2010.10.030")[10.1016/j.icarus.2010.10.030]
 
 NASA Artemis III Science Definition Team 2020, Artemis III Science Definition Report (NASA/SP-20205009602), and NASA October 2024 Update on Nine Artemis III Candidate Landing Regions
 
-NASA GSFC Scientific Visualization Studio (SVS 5013), Artemis III Candidate Landing Regions (`svs.gsfc.nasa.gov/5013`)
+NASA GSFC Scientific Visualization Studio (SVS 5013), Artemis III Candidate Landing Regions (#link("https://svs.gsfc.nasa.gov/5013")[`svs.gsfc.nasa.gov/5013`])
 
-NASA JPL Horizons On-Line Ephemeris System (DE440/DE441; `ssd.jpl.nasa.gov/horizons`)
+NASA JPL Horizons On-Line Ephemeris System (DE440/DE441; #link("https://ssd.jpl.nasa.gov/horizons")[`ssd.jpl.nasa.gov/horizons`])
 
-Neckel, H., & Labs, D. 1994, Sol. Phys., 153, 91, doi: 10.1007/BF00712494
+Neckel, H., & Labs, D. 1994, Sol. Phys., 153, 91, doi: #link("https://doi.org/10.1007/BF00712494")[10.1007/BF00712494]
 
-Noda, H., Araki, H., Goossens, S., et al. 2008, Geophys. Res. Lett., 35, L24203, doi: 10.1029/2008GL035692
+Noda, H., Araki, H., Goossens, S., et al. 2008, Geophys. Res. Lett., 35, L24203, doi: #link("https://doi.org/10.1029/2008GL035692")[10.1029/2008GL035692]
 
-Park, R. S., Folkner, W. M., Williams, J. G., & Boggs, D. H. 2021, AJ, 161, 105, doi: 10.3847/1538-3881/abd414
+Park, R. S., Folkner, W. M., Williams, J. G., & Boggs, D. H. 2021, AJ, 161, 105, doi: #link("https://doi.org/10.3847/1538-3881/abd414")[10.3847/1538-3881/abd414]
 
-Speyerer, E. J., & Robinson, M. S. 2013, Icarus, 222, 122, doi: 10.1016/j.icarus.2012.10.010
+Speyerer, E. J., & Robinson, M. S. 2013, Icarus, 222, 122, doi: #link("https://doi.org/10.1016/j.icarus.2012.10.010")[10.1016/j.icarus.2012.10.010]
