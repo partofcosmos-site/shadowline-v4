@@ -1,11 +1,11 @@
 # Data Provenance and Scientific Scope
-## SHADOWLINE 4.0 — Lunar South Pole Illumination & Decision-Sensitivity Navigator
+## SHADOWLINE 4.0: Lunar South Pole Illumination & Decision-Sensitivity Navigator
 
 This document distinguishes scientific reference resources from data and calculations actually used by the current public prototype.
 
 ## 1. NASA terrain reference products
 
-### NASA GSFC PGDA Product 78 — LOLA South Pole Elevation Model
+### NASA GSFC PGDA Product 78: LOLA South Pole Elevation Model
 
 Official product page: https://pgda.gsfc.nasa.gov/products/78
 
@@ -13,7 +13,7 @@ Product 78 provides LOLA-derived lunar south-polar elevation products and associ
 
 **Current implementation status:** The checked-in builder does not load the original Product 78 GeoTIFF files. Product 78 is cited as a scientific reference; the current scenario bundle is generated from parameterised synthetic terrain.
 
-### NASA GSFC PGDA Product 104 — LROC NAC Shape-from-Shading Elevation Model
+### NASA GSFC PGDA Product 104: LROC NAC Shape-from-Shading Elevation Model
 
 Official product page: https://pgda.gsfc.nasa.gov/products/104
 
@@ -81,3 +81,9 @@ These tests do not establish:
 Future work should replace the synthetic benchmark with documented NASA raster inputs, preserve source metadata, validate coordinate transformations and independently reproduce ephemerides. Terrain-model uncertainty should then be propagated through horizon, illumination and visibility calculations before quantitative conclusions are described as empirical.
 
 **Provenance principle:** SHADOWLINE distinguishes reference data, synthetic demonstration inputs, computed outputs and future integrations. This distinction is necessary for reproducible and scientifically responsible interpretation.
+
+## Research Manuscript & Live DE440 Ephemeris Provenance
+
+- **Manuscript:** `SHADOWLINE_4.0_Paper.pdf` (compiled from `artifacts/empirical_nasa/SHADOWLINE_4.0_Paper.typ`, 8 pages US Letter, AAS/PSJ two-column format, 6/6 figures >= 303 ppi).
+- **Live DE440 Solstice Tracks:** `artifacts/empirical_nasa/de440_solstice_tracks.json` caches live hourly NASA JPL Horizons DE440 topocentric solar azimuth/elevation tracks for Connecting Ridge (`89.45 deg S, 222.69 deg E, h = 2.042 km`) with SHA-256 response hashes, consumed by `scripts/generate_paper_figures.py` (450 DPI Computer Modern figures).
+- **Automated Verification:** `scripts/test_scientific_pipeline.py` enforces 6/6 passing regression gates on every commit.

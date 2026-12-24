@@ -160,8 +160,8 @@
       #v(4pt)
       
       *Primary NASA Data Assets:*
-      - *LOLA LDEM PGDA 78* (Goddard Space Flight Center, 5 m/px)
-      - *LROC NAC SfS PGDA 104* (ASU / SESE, 5 m/px Shape-from-Shading)
+      - *LOLA LDEM PGDA 78* (Goddard Space Flight Center, 5 m/pixel)
+      - *LROC NAC SfS PGDA 104* (ASU / SESE, 5 m/pixel Shape-from-Shading)
       - *JPL Horizons DE421 / IAU_MOON_ME* Topocentric Vectors
       - *QuickMap & Moon Trek* Geodetic Co-Registration
     ]
@@ -200,7 +200,7 @@
       #text(weight: "bold", size: 10pt, fill: slate-800)[The Altimetry Coverage Gap: LOLA LDEC Realities]
       #v(3pt)
       LOLA tracks converge at the pole, but ground track separation widens rapidly at south polar latitudes:
-      - In the official LOLA 5 m/px polar mosaic (PGDA 78), *91.2% of grid cells have laser return count $"LDEC" = 0$*.
+      - In the official LOLA 5 m/pixel polar mosaic (PGDA 78), *91.2% of grid cells have laser return count $"LDEC" = 0$*.
       - These empty cells are reconstructed via spline and Delaunay interpolation across adjacent orbital tracks.
       - Small positive relief features (crests, crater rims, boulders) situated between laser tracks are smoothed out.
       - *LROC NAC SfS (PGDA 104)* utilizes multi-illumination photoclinometry to recover decimeter-scale continuous slopes where altimetry is blind.

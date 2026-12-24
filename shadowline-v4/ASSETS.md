@@ -50,3 +50,14 @@ The included pytest module contains four test functions covering synthetic horiz
 ## 6. Future development
 
 Planned technical extensions include direct ingestion of NASA terrain rasters, independent ephemeris integration, explicit uncertainty propagation and validation against external lunar observations. These are future objectives, not claims about the current implementation.
+
+## Research Manuscript & Reproducibility Assets
+
+| Path | Purpose |
+|---|---|
+| `SHADOWLINE_4.0_Paper.pdf` | Camera-ready 8-page AAS/PSJ research manuscript (synced to `public/` and `artifacts/empirical_nasa/`). |
+| `artifacts/empirical_nasa/SHADOWLINE_4.0_Paper.typ` | Typst 0.15 manuscript source with clickable DOI/URL annotations and embedded metadata. |
+| `artifacts/empirical_nasa/de440_solstice_tracks.json` | Cached live NASA JPL Horizons DE440 solstice ephemerides with SHA-256 provenance hashes. |
+| `scripts/generate_paper_figures.py` | Canonical 450-DPI Computer Modern figure generator for Figures 3 to 6. |
+| `scripts/test_scientific_pipeline.py` | 6-gate pytest suite covering horizon physics, bundle schema, figure DPI, DE440 provenance, and manuscript publishing rules. |
+| `LICENSE` | MIT License (`Copyright (c) 2026 Debanjan Biswas and Aryan Anand`). |
