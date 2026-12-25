@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-light.svg">
-  <img alt="shadowline-v4: Paired 5 m/px Lunar South Pole DEM illumination and line-of-sight tool." src="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-light.svg?v=2">
+  <img alt="shadowline-v4: Paired 5 m/px Lunar South Pole DEM illumination and line-of-sight tool." src="https://raw.githubusercontent.com/partofcosmos-site/shadowline-v4/main/.github/banner-light.svg?v=2" width="100%">
 </picture>
 
 # SHADOWLINE 4.0
